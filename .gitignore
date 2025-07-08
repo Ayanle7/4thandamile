@@ -1,0 +1,11 @@
+#ignore 
+.venv/
+
+# Ignore pytest cache
+.pytest_cache/
+
+# Ignore Python bytecode files
+__pycache__/
+
+
+.DS_Store
