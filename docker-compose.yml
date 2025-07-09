@@ -1,8 +1,10 @@
 services:
   frontend:
+  
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    container_name: nfl_frontend # this goes outside the build or it will result in Additional property error
     ports:
       - "3000:3000"
     depends_on:
@@ -20,18 +22,22 @@ services:
       - db
     volumes:
       - ./backend:/app
+    env_file:
+      - .env
     environment:
       - DEBUG=1
     command: python manage.py runserver 0.0.0.0:4000
 
   db:
     image: postgres:15
+    container_name: nfl_db
     ports:
       - "5432:5432"
     environment:
       - POSTGRES_USER=devuser
       - POSTGRES_PASSWORD=devpass
       - POSTGRES_DB=devdb
+      - DB_HOST=db
     volumes:
       - pgdata:/var/lib/postgresql/data
 
