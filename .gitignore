@@ -12,6 +12,10 @@ __pycache__/
 # But do not ignore __init__.py
 !**/migrations/__init__.py
 
+# Ignore the image directory
+images
+
+
 .DS_Store
 
 .env
