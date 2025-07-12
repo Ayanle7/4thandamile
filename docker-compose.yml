@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: nfl_frontend # this goes outside the build or it will result in Additional property error
     ports:
-      - "3000:3000"
+      - "4000:3000"
     depends_on:
       - backend
     environment:
@@ -17,7 +17,7 @@ services:
       context: ./backend
     container_name: nfl_backend
     ports:
-      - "4000:4000"
+      - "4001:4001"
     depends_on:
       - db
     volumes:
