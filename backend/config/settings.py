@@ -35,6 +35,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    #"admin_interface",
+    #"colorfield",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -44,7 +46,11 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'apps.teams', 
+    'apps.divisions',
 ]
+
+#X_FRAME_OPTIONS = "SAMEORIGIN"     
+#SILENCED_SYSTEM_CHECKS = ["security.W019"] # ignores redundant warning messages
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
