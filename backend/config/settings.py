@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'apps.teams', 
     'apps.divisions',
+    'apps.games'
 ]
 
 #X_FRAME_OPTIONS = "SAMEORIGIN"     

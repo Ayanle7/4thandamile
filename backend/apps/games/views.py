@@ -5,7 +5,7 @@ from django.http import Http404
 from .models import Game 
 from .serializer import GameSerializer
 
-class GameDetailApi(APIView):
+class GameListApi(APIView):
     def get(self, request):
         games = Game.objects.all()
         serializer = GameSerializer(games, many=True)
