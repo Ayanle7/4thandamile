@@ -26,6 +26,24 @@ class DivisionDetailApi(APIView):
             return Division.objects.get(id=division_id)
         except Division.DoesNotExist:
             raise Http404
-            
+    
+    def get(self, request, division_id):
+        division = self.get_object(division_id)
+        serializer = DivisionSerializer(division)
+        return Response(serializer.data)
+    
+    def put(self, request, division_id):
+        division = self.get_object(division_id)
+        serializer = DivisionSerializer(division, data=request.data, partial=True )
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST )
+    
+    def delete(self, request, division_id):
+        division = self.get_object(division_id)
+        division.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     
 
