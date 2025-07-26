@@ -47,7 +47,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'apps.teams', 
     'apps.divisions',
-    'apps.games'
+    'apps.games',
     'apps.coaches'
 ]
 
