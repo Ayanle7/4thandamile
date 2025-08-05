@@ -42,6 +42,44 @@ class UserManager(BaseUserManager):
         
         if password is None:
             raise TypeError('User must have a password')
+        
+    
+        user = self.model(email=self.normalize_email(email), 
+                        **kwargs user.set_password(password) 
+                        user.save(using=self._db))
+        return user
+
+
+    def create_superuser(self, email, password, **kwargs):
+        """
+        Create and return a `User` with superuser (admin)
+        permissions.
+        """
+    
+        if email is None:
+            return TypeError('Superusers must have an Email.')
+    
+        if password is None:
+            raise TypeError('Superusers must have a Password.')
+        
+        user = self.create_user(email, password, **kwargs)
+        user.is_superuser = True 
+        user.is_staff = True
+        user.save(using=self._db)
+
+        return user 
+
+    
+
+        
+    
+
+
+
+
+
+
+
 
 
 
