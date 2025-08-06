@@ -4,26 +4,6 @@ from django.db import models
 from django.http import Http404
 import uuid
 
-class User(AbstractBaseUser, PermissionsMixin):
-    public_id = models.UUIDField(db_index=True, unique=True, default=uuid.uuid4, editable=False)
-    email = models.CharField(db_index=True, max_length=255, unique=True)
-    first_name = models.CharField(max_length=255)
-    last_name = models.CharField(max_length=255)
-    is_active = models.BooleanField(default=False)
-    is_superuser = models.BooleanField(default=False)
-    updated = models.DateTimeField(auto_now_add=True)
-
-    USERNAME_FIELD = 'email' 
-    REQUIRED_FIELDS = ['first_name', 'last_name']
-    objects = BaseUserManager()
-
-    def __str__(self):
-        return f"{self.email}"
-    
-    @property
-    def name(self):
-        return f"{self.first_name} {self.last_name}"
-
 
 class UserManager(BaseUserManager):
     def get_object_by_public_id(self, public_id):
@@ -45,7 +25,7 @@ class UserManager(BaseUserManager):
             raise TypeError('User must have a password')
         
     
-        user = self.model(email=self.normalize_email(email), **kwargs),
+        user = self.model(email=self.normalize_email(email), **kwargs)
         user.set_password(password)
         user.save(using=self._db)
         return user
@@ -69,6 +49,30 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
 
         return user 
+
+
+class User(AbstractBaseUser, PermissionsMixin):
+    public_id = models.UUIDField(db_index=True, unique=True, default=uuid.uuid4, editable=False)
+    email = models.CharField(db_index=True, max_length=255, unique=True)
+    first_name = models.CharField(max_length=255)
+    last_name = models.CharField(max_length=255)
+    is_active = models.BooleanField(default=False)
+    is_superuser = models.BooleanField(default=False)
+    updated = models.DateTimeField(auto_now_add=True)
+
+    USERNAME_FIELD = 'email' 
+    REQUIRED_FIELDS = ['first_name', 'last_name']
+    objects = UserManager()
+
+    def __str__(self):
+        return f"{self.email}"
+    
+    @property
+    def name(self):
+        return f"{self.first_name} {self.last_name}"
+
+
+
 
     
 
