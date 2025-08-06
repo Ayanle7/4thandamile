@@ -48,7 +48,8 @@ INSTALLED_APPS = [
     'apps.teams', 
     'apps.divisions',
     'apps.games',
-    'apps.coaches'
+    'apps.coaches',
+    'apps.users'
 ]
 
 #X_FRAME_OPTIONS = "SAMEORIGIN"     
@@ -98,6 +99,7 @@ DATABASES = {
     }
 }
 
+AUTH_USER_MODEL = 'users.User'
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

@@ -24,6 +24,8 @@ from rest_framework_simplejwt.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('apps.users.urls')),  # Prefix API routes
+
     path('', include('apps.teams.urls')),
     path('', include('apps.games.urls')),
     #path('', include('apps.divisions.urls')),
