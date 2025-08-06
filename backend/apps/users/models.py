@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, Permis
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models 
 from django.http import Http404
+import uuid
 
 class User(AbstractBaseUser, PermissionsMixin):
     public_id = models.UUIDField(db_index=True, unique=True, default=uuid.uuid4, editable=False)
@@ -44,9 +45,9 @@ class UserManager(BaseUserManager):
             raise TypeError('User must have a password')
         
     
-        user = self.model(email=self.normalize_email(email), 
-                        **kwargs user.set_password(password) 
-                        user.save(using=self._db))
+        user = self.model(email=self.normalize_email(email), **kwargs),
+        user.set_password(password)
+        user.save(using=self._db)
         return user
 
 
