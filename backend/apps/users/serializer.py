@@ -9,9 +9,12 @@ class UserSerializer(serializers.ModelSerializer):
     created = serializers.DateTimeField(read_only=True)
     updated = serializers.DateTimeField(read_only=True)
 
-    class Meta: model = User
-    fields = ['id', 'username', 'first_name', 'last_name', 'bio', 'avatar', 'email',
-    'is_active', 'created', 'updated']
-    read_only_field = ['is_active']
+    class Meta:
+        model = User
+        fields = [
+            'id', 'password', 'first_name', 'last_name', 'email',
+            'is_active', 'created', 'updated'
+        ]
+        read_only_fields = ['is_active']
 
     
