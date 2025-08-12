@@ -9,6 +9,6 @@ class CoachAdmin(admin.ModelAdmin):
 
 
     fieldsets = (
-        (None, {"fields":( "name",)})
+        (None, {"fields":( "name",)}),
         ("Coaching postition", {"fields": ("head_coach", "offensive_coordinator", "defensive_coordinator")})
     )
