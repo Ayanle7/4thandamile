@@ -11,6 +11,9 @@ services:
       - backend
     environment:
       - CHOKIDAR_USEPOLLING=true  
+    volumes:
+      - ./frontend:/app           # <-- mount your source code
+      - /app/node_modules         # <-- keep node_modules inside container
 
   backend:
     build:
