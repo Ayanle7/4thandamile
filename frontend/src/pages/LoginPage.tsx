@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { loginUser } from "@/api/users";
 import { useNavigate } from "react-router-dom";
+import { loginUser } from "../api/users";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email:"", password:"" });

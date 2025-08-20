@@ -1,8 +1,7 @@
 // src/App.tsx
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import RegisterPage from "@/pages/RegisterPage";
-import LoginPage from "@/pages/LoginPage";
-import TeamsPage from "@/pages/TeamsPage";
+import RegisterPage from "./pages/RegisterPage";
+import LoginPage from "./pages/LoginPage";
 
 const AuthRoute = ({ children }: { children: JSX.Element }) => {
   const token = localStorage.getItem("access");
@@ -15,8 +14,6 @@ export default function App() {
       <Routes>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/teams" element={<AuthRoute><TeamsPage /></AuthRoute>} />
-        <Route path="*" element={<Navigate to="/teams" replace />} />
       </Routes>
     </BrowserRouter>
   );

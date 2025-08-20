@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { registerUser } from "@/api/users";
+import { registerUser } from "../api/users";
 
 export default function RegisterPage() {
   const [form, setForm] = useState({ email:"", password:"", first_name:"", last_name:"" });
