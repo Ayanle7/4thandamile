@@ -1,5 +1,5 @@
 // src/api/teams/index.ts
-import { apiFetch } from "@/api/apiClient";
+import { apiFetch } from "../apiClient";
 
 export function listTeams(params?: { search?: string; page?: number }) {
   const query = new URLSearchParams(params as any).toString();

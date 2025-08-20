@@ -1,6 +1,6 @@
 // src/api/users/index.ts
-import { apiFetch } from "@/api/apiClient";
-import { tokenStorage } from "@/utils/tokenStorage";
+import { apiFetch } from "../apiClient";
+import { tokenStorage } from "../../utils/tokenStorage";
 
 export type RegisterPayload = {
   email: string;
