@@ -1,19 +1,19 @@
 services:
   frontend:
-  
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: nfl_frontend # this goes outside the build or it will result in Additional property error
     ports:
-      - "4000:3000"
+      - "4000:5173"   # host 4000 → container 5173 (vite dev server)
     depends_on:
       - backend
     environment:
       - CHOKIDAR_USEPOLLING=true  
     volumes:
-      - ./frontend:/app           # <-- mount your source code
-      - /app/node_modules         # <-- keep node_modules inside container
+      - ./frontend:/app           # bind mount source
+      - /app/node_modules         # anonymous volume for node_modules
+      
 
   backend:
     build:

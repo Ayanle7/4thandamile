@@ -1,13 +1,7 @@
 {
-  "compilerOptions": {
-    "target": "es6",                        // or "es2017"
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "jsx": "react-jsx",                     // 👈 this enables JSX
-    "moduleResolution": "node",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
-  },
-  "include": ["src"]
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
 }

@@ -1,5 +1,15 @@
-/* src/index.css */
-body {
-  margin: 0;
-  font-family: sans-serif;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&family=Montserrat:ital@0;1&display=swap');
+@import "tailwindcss";
+
+html,
+body,
+#root,
+.app {
+    height: 100%;
+    width: 100%;
+    font-family: "Dm Sans", sans-serif;
+    @apply text-orange-500;
+    
+
 }
