@@ -1,18 +1,13 @@
 # frontend/Dockerfile
-
 FROM node:20-alpine
-
 WORKDIR /app
 
+# install deps first so they can be cached
 COPY package*.json ./
+RUN npm ci
 
-RUN npm install
-
+# copy source separately
 COPY . .
 
-EXPOSE 3000
-
-CMD ["npm", "start"]  # Or "npm run dev" if using Vite or similar
-
-CMD ["npm", "start"]
-
+EXPOSE 5173
+CMD ["npm", "run", "dev"]
