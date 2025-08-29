@@ -20,7 +20,7 @@ function Link({
         
           `}
           href={`#${lowerCasePage}`}
-          onClick=
+          onClick={() => setSelectedPage(lowerCasePage)}
           
           {page}
     </AnchorLink>

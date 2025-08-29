@@ -24,7 +24,11 @@ const Navbar = (props: Props) => {
             <div className={`${FlexBetween} w-full`}>
 
               <div className={`${FlexBetween} gap-8 text-sm`}>
-                <Linkk page= "Home" >/ 
+                <Linkk
+                  page="Home"
+                  selectedPage={selectedPage}
+                  selectedPage={selectedPage}
+                >/ 
                 <Linkk page= "Schedule" >/  
                 <Linkk page= "Division" >/  
                 <Linkk page= "Contact Us" >/ 
