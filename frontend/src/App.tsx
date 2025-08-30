@@ -1,9 +1,15 @@
 import Navbar from "@/scenes/navbar";
+import { useState } from "react";
 
 export default function App() {
+  const [selectedPage, setSelectedPage] = useState<string>("Home");
+
   return (
     <div>
-      <Navbar />
+      <Navbar
+        selectedPage={selectedPage}
+        setSelectedPage={setSelectedPage}
+      />
     </div>
   );
 }
