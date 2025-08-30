@@ -1,30 +1,25 @@
-import AnchorLink from "react-anchor-link-smooth-scroll"
+import AnchorLink from "react-anchor-link-smooth-scroll";
 
 type Props = {
-    page: string;
-    selectedPage: string;
-    setSelectedPage: (value: string) => void;
-}
+  page: string;
+  selectedPage: string;
+  setSelectedPage: (value: string) => void;
+};
 
-function Link({
-    page,
-    selectedPage, 
-    setSelectedPage,
+function Link({ page, selectedPage, setSelectedPage }: Props) {
+  const lowerCasePage = page.toLowerCase().replace(/ /g, "");
 
-}: Props) {
-    const lowerCasePage = page.toLowerCase().replace(/ /g, "")
   return (
-      <AnchorLink>
-          className={`${selectedPage === lowerCasePage ? "text-primary-500" : ""}
-          transition duration-500 <hover:text-primary-500
-        
-          `}
-          href={`#${lowerCasePage}`}
-          onClick={() => setSelectedPage(lowerCasePage)}
-          
-          {page}
+    <AnchorLink
+      href={`#${lowerCasePage}`}
+      onClick={() => setSelectedPage(lowerCasePage)}
+      className={`${
+        selectedPage === lowerCasePage ? "text-primary-500" : ""
+      } transition duration-500 hover:text-primary-500`}
+    >
+      {page}
     </AnchorLink>
-  )
+  );
 }
 
-export default Link
+export default Link;
