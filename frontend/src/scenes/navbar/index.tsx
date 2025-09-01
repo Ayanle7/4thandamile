@@ -1,11 +1,12 @@
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid"; // Icons (currently unused)
 import Logo from "@/assets/Logo.png"; // Project logo
 import Link from "@/scenes/navbar/Link"; // Custom Link component with smooth-scroll
+import { SelectedPage } from "@/shared/types";
 
 // Props expected by the Navbar component
 type Props = {
-  selectedPage: string; // Current active page
-  setSelectedPage: (value: string) => void; // Function to update active page
+  selectedPage: SelectedPage; // Current active page
+  setSelectedPage: (value: SelectedPage) => void; // Function to update active page
 };
 
 const Navbar = ({ selectedPage, setSelectedPage }: Props) => {
