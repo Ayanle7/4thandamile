@@ -1,15 +1,16 @@
 import AnchorLink from "react-anchor-link-smooth-scroll";
+import { SelectedPage } from "@/shared/types";
 
 // Props define what data this Link component needs
 type Props = {
   page: string; // The text of the link (e.g., "Home")
-  selectedPage: string; // The current active page
-  setSelectedPage: (value: string) => void; // Function to update the active page
+  selectedPage: SelectedPage; // The current active page
+  setSelectedPage: (value: SelectedPage) => void; // Function to update the active page
 };
 
 function Link({ page, selectedPage, setSelectedPage }: Props) {
   // Convert page name to lowercase and remove spaces (for smooth-scroll target IDs)
-  const lowerCasePage = page.toLowerCase().replace(/ /g, "");
+  const lowerCasePage = page.toLowerCase().replace(/ /g, "") as SelectedPage;
 
   return (
     <AnchorLink
