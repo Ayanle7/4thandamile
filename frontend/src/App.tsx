@@ -1,17 +1,33 @@
 import Navbar from "@/scenes/navbar"; // Import the Navbar component
-import { useState } from "react";     // Import React hook for state management
+import { useEffect, useState } from "react"; // React hooks
 import { SelectedPage } from "@/shared/types";
 
 export default function App() {
   // Track which page is currently selected (default = "Home")
   const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
+  const [isTopOfPage, setIsTopOfPage] = useState<boolean>(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY === 0) {
+        setIsTopOfPage(true);
+        setSelectedPage(SelectedPage.Home); 
+      } else {
+        setIsTopOfPage(false); 
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div>
       {/* Pass state and updater function as props to Navbar */}
       <Navbar
-        selectedPage={selectedPage}         // Active page
-        setSelectedPage={setSelectedPage}   // Function to update active page
+        isTopOfPage={isTopOfPage} 
+        selectedPage={selectedPage} // Active page
+        setSelectedPage={setSelectedPage} // Function to update active page
       />
     </div>
   );
