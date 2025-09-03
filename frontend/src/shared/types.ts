@@ -1,8 +1,6 @@
-enum SelectedPage {
-
+export enum SelectedPage {
   Home = "home",
   Schedule = "schedule",
   Division = "division",
-  Contactus = "contactus"
-
+  ContactUs = "contactus"
 }
