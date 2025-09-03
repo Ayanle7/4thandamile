@@ -9,9 +9,14 @@ type Props = {
 
 }
 
-const Home = ({setSelectedPage } : Props) => {
+const Home = ({ setSelectedPage }: Props) => {
+    const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
   return (
-    <div>index</div>
+      <section id="home" className="gap-16 py-10 md:h-full md:-pb-0">
+    
+    
+          {/* IMAGE AND MAIN HEADER */}
+    </section>
   )
 }
 
