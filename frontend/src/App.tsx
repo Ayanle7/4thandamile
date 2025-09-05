@@ -1,6 +1,7 @@
 import Navbar from "@/scenes/navbar"; // Import the Navbar component
 import { useEffect, useState } from "react"; // React hooks
 import { SelectedPage } from "@/shared/types";
+import Home from "@/scenes/home"; 
 
 export default function App() {
   // Track which page is currently selected (default = "Home")
@@ -29,6 +30,7 @@ export default function App() {
         selectedPage={selectedPage} // Active page
         setSelectedPage={setSelectedPage} // Function to update active page
       />
+      <Home setSelectedPage={setSelectedPage} />
     </div>
   );
 }
