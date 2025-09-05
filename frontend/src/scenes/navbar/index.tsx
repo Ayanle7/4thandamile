@@ -20,7 +20,7 @@ const Navbar = ({isTopofPage, selectedPage, setSelectedPage }: Props) => {
 
   const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
 
-  const navbarBackground = isTopofPage ? "" : "bg-yellow-200 drop-shadow";
+  const navbarBackground = isTopofPage ? "" : "";
 
   return (
     <nav>
