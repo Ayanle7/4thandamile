@@ -18,22 +18,23 @@ const Navbar = ({ isTopofPage, selectedPage, setSelectedPage }: Props) => {
 
   const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
 
-  // Background + color behavior
+  // Background + colour behavior
   const navbarBackground = isTopofPage
     ? "bg-transparent"
-    : "bg-white/80 backdrop-blur-md";
+    : "bg-black/80 backdrop-blur-md";
   const linkColor = isTopofPage ? "text-white" : "text-gray-800";
 
   return (
     <nav>
       {/* Fixed navbar at the top of the page */}
       <div
-        className={`${navbarBackground} ${FlexBetween} fixed top-0 z-30 w-full py-4 transition-colors duration-300`}
+       className={`${navbarBackground} ${FlexBetween} fixed top-0 z-30 w-full py-1 md:py-0 transition-all duration-300`}
       >
         <div className={`${FlexBetween} mx-auto w-5/6`}>
           <div className={`${FlexBetween} w-full gap-8`}>
             {/* LEFT SIDE: Logo */}
-            <img alt="logo" src={Logo} className="h-16 md:h-20 w-auto" />
+            
+            <img alt="logo" src={Logo} className="h-28 md:h-28 w-auto" />
 
             {/* RIGHT SIDE */}
             {isAboveMediumScreens ? (
