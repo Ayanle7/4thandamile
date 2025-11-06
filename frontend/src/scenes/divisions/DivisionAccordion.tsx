@@ -1,0 +1,113 @@
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
+
+const divisionsData = {
+  NFC: {
+    North: ["Vikings", "Packers", "Bears", "Lions"],
+    East: ["Eagles", "Cowboys", "Giants", "Commanders"],
+    South: ["Buccaneers", "Saints", "Falcons", "Panthers"],
+    West: ["49ers", "Seahawks", "Rams", "Cardinals"],
+  },
+  AFC: {
+    North: ["Ravens", "Bengals", "Steelers", "Browns"],
+    East: ["Bills", "Dolphins", "Jets", "Patriots"],
+    South: ["Jaguars", "Titans", "Colts", "Texans"],
+    West: ["Chiefs", "Broncos", "Raiders", "Chargers"],
+  },
+};
+
+const DivisionAccordion = () => {
+  const [activeConference, setActiveConference] = useState<string | null>(null);
+  const [activeDivisionIndex, setActiveDivisionIndex] = useState(0);
+
+  const handleNextDivision = () => {
+    if (activeConference) {
+      const total = Object.keys(divisionsData[activeConference]).length;
+      setActiveDivisionIndex((prev) => (prev + 1) % total);
+    }
+  };
+
+  const handlePrevDivision = () => {
+    if (activeConference) {
+      const total = Object.keys(divisionsData[activeConference]).length;
+      setActiveDivisionIndex((prev) => (prev - 1 + total) % total);
+    }
+  };
+
+  return (
+    <section className="max-w-6xl mx-auto py-16 px-4 text-center">
+      {/* No conference selected */}
+      {!activeConference && (
+        <div className="flex flex-col md:flex-row justify-center gap-8">
+          {Object.keys(divisionsData).map((conference) => (
+            <button
+              key={conference}
+              onClick={() => {
+                setActiveConference(conference);
+                setActiveDivisionIndex(0);
+              }}
+              className="w-full md:w-1/2 bg-gray-100 hover:bg-gray-200 text-3xl font-bold py-20 rounded-2xl shadow-md transition"
+            >
+              {conference}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Conference view */}
+      {activeConference && (
+        <div className="relative bg-white rounded-3xl shadow-xl p-8 max-w-3xl mx-auto transition-all duration-500">
+          {/* Back Button */}
+          <button
+            onClick={() => setActiveConference(null)}
+            className="absolute top-4 left-4 text-gray-500 hover:text-gray-700 flex items-center gap-1"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            Back
+          </button>
+
+          {/* Division content */}
+          <div className="mt-8">
+            <h2 className="text-4xl font-extrabold mb-6 text-blue-600">
+              {activeConference} {Object.keys(divisionsData[activeConference])[activeDivisionIndex]}
+            </h2>
+
+            <ul className="grid grid-cols-2 gap-4 text-lg text-gray-700">
+              {Object.values(divisionsData[activeConference])[activeDivisionIndex].map(
+                (team) => (
+                  <li
+                    key={team}
+                    className="bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition"
+                  >
+                    {team}
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+
+          {/* Navigation Arrows */}
+          <div className="flex justify-between items-center mt-10">
+            <button
+              onClick={handlePrevDivision}
+              className="p-3 rounded-full bg-gray-200 hover:bg-gray-300 transition"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <span className="text-gray-500 font-semibold">
+              {activeDivisionIndex + 1} / {Object.keys(divisionsData[activeConference]).length}
+            </span>
+            <button
+              onClick={handleNextDivision}
+              className="p-3 rounded-full bg-gray-200 hover:bg-gray-300 transition"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default DivisionAccordion;
