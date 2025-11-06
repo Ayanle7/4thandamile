@@ -21,9 +21,11 @@ function Link({ page, selectedPage, setSelectedPage }: Props) {
       onClick={() => setSelectedPage(lowerCasePage)}
 
       // Apply "active" style if this is the currently selected page
-      className={`${
-        selectedPage === lowerCasePage ? "text-primary-500" : ""
-      } transition duration-500 hover:text-primary-500`}
+     className={`${
+      selectedPage === lowerCasePage
+          ? "text-yellow-400"   // active link color
+          : "text-white"         // default color
+      } transition duration-300 hover:text-yellow-500`}
     >
       {/* Display link text */}
       {page}

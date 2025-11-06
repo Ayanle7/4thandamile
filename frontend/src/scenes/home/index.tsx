@@ -1,7 +1,10 @@
 import type { SelectedPage } from "../../shared/types";
 import useMediaQuery from "../../hooks/useMediaQuery";
 import ActionButton from "../../shared/ActionButton";
-import HomeHero from "@/assets/hero.jpg"; // <-- Import your hero image
+import HomeHero from "@/assets/hero.jpg";
+import DivisionAccordion from "@/scenes/divisions/DivisionAccordion";
+
+
 
 type Props = {
   setSelectedPage: (value: SelectedPage) => void;
@@ -11,34 +14,50 @@ const Home = ({ setSelectedPage }: Props) => {
   const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
 
   return (
-    <section id="home" className="gap-16 py-10 md:h-full md:pb-0">
-      {/* IMAGE AND MAIN HEADER */}
-      <div>
-        {/* MAIN HEADER */}
-        <div>
-          {/* HEADINGS */}
-          <div>
-            {/* Placeholder for heading text */}
-            <h1 className="text-4xl font-bold">Welcome to 4thandamile</h1>
-            <p className="mt-4 text-lg text-gray-700">
-              NFL stats, schedules, and insights all in one place.
-            </p>
-          </div>
-        </div>
+    <>
+      {/* HOME SECTION */}
+      <section
+        id="home"
+        className="relative bg-cover bg-center h-screen flex flex-col items-center justify-center text-center text-white"
+        style={{ backgroundImage: `url(${HomeHero})` }}
+      >
+        <div className="absolute inset-0 bg-black/50"></div>
 
-        {/* HERO IMAGE */}
-        <div className="mt-8">
-          <img alt="home hero" src={HomeHero} className="w-full h-auto rounded-lg shadow-lg" />
-        </div>
+        <div className="relative z-10 max-w-2xl px-4">
+          <h1 className="text-5xl font-extrabold mb-4 drop-shadow-lg">
+            Welcome to 4thandamile
+          </h1>
+          <p className="text-lg mb-6 text-gray-200">
+            NFL stats, schedules, and insights — all in one place.
+          </p>
 
-        {/* CALL TO ACTION */}
-        <div className="mt-6">
           <ActionButton setSelectedPage={setSelectedPage}>
             Get Started
           </ActionButton>
         </div>
+
+        {isAboveMediumScreens && (
+          <div className="absolute bottom-10 text-sm text-gray-300">
+            Scroll down for more ↓
+          </div>
+        )}
+      </section>
+
+      {/* DIVISION SECTION */}
+    <section
+      id="division"
+      className="relative bg-gray-100 min-h-screen py-20 px-4 md:px-12 text-gray-800"
+    >
+      <div className="max-w-6xl mx-auto text-center mb-16">
+        <h2 className="text-4xl font-extrabold mb-4">NFL Divisions</h2>
+        <p className="text-gray-600">
+          Explore each division and its teams. Click a team for more stats and info.
+        </p>
       </div>
+
+      <DivisionAccordion setSelectedPage={setSelectedPage} />
     </section>
+  </>
   );
 };
 
