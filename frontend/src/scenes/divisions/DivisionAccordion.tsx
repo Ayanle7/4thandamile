@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 
+// ✅ Load all logos (both .png and .svg)
+const teamLogos = import.meta.glob("/src/assets/logos/*.{png,svg}", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+
 const divisionsData = {
   NFC: {
     North: ["Vikings", "Packers", "Bears", "Lions"],
@@ -34,6 +40,14 @@ const DivisionAccordion = () => {
     }
   };
 
+  const conferenceLogos = { NFC: "/src/assets/logos/NFC.png", AFC: "/src/assets/logos/AFC.png" };
+  const getLogo = (team: string) => {
+    const file = Object.keys(teamLogos).find((path) =>
+      path.toLowerCase().includes(team.toLowerCase())
+    );
+    return file ? teamLogos[file] : "";
+  };
+
   return (
     <section className="max-w-6xl mx-auto py-16 px-4 text-center">
       {/* No conference selected */}
@@ -48,7 +62,14 @@ const DivisionAccordion = () => {
               }}
               className="w-full md:w-1/2 bg-gray-100 hover:bg-gray-200 text-3xl font-bold py-20 rounded-2xl shadow-md transition"
             >
-              {conference}
+              <div className="flex flex-col items-center gap-2">
+            <img
+              src={conferenceLogos[conference]}
+              alt={conference}
+              className="w-20 h-20 object-contain"
+            />
+            <span>{conference}</span>
+          </div>
             </button>
           ))}
         </div>
@@ -69,7 +90,8 @@ const DivisionAccordion = () => {
           {/* Division content */}
           <div className="mt-8">
             <h2 className="text-4xl font-extrabold mb-6 text-blue-600">
-              {activeConference} {Object.keys(divisionsData[activeConference])[activeDivisionIndex]}
+              {activeConference}{" "}
+              {Object.keys(divisionsData[activeConference])[activeDivisionIndex]}
             </h2>
 
             <ul className="grid grid-cols-2 gap-4 text-lg text-gray-700">
@@ -77,9 +99,15 @@ const DivisionAccordion = () => {
                 (team) => (
                   <li
                     key={team}
-                    className="bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition"
+                    className="flex items-center justify-center bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition gap-3"
                   >
-                    {team}
+                    <img
+                      src={getLogo(team)}
+                      alt={team}
+                      className="w-10 h-10 object-contain"
+                      loading="lazy"
+                    />
+                    <span>{team}</span>
                   </li>
                 )
               )}
