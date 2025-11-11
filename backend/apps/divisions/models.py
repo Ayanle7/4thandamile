@@ -7,6 +7,6 @@ class Division(models.Model):
     class Meta:
         db_table = "nfl_divisions"
         unique_together = ("conference", "region") # Enforce uniqueness on the pair
-    
+        
     def __str__(self):
         return f"{self.conference}, {self.region}"

@@ -94,7 +94,7 @@ const DivisionAccordion = () => {
               {Object.keys(divisionsData[activeConference])[activeDivisionIndex]}
             </h2>
 
-            <ul className="grid grid-cols-2 gap-4 text-lg text-gray-700">
+            <ul className="grid grid-cols-1 gap-4 text-lg text-gray-700">
               {Object.values(divisionsData[activeConference])[activeDivisionIndex].map(
                 (team) => (
                   <li
