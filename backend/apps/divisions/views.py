@@ -4,8 +4,13 @@ from rest_framework import status
 from django.http import Http404
 from .models import Division
 from .serializer import DivisionSerializer
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
 
 class DivisionListApi(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
         divisions = Division.objects.all()
         serializer = DivisionSerializer(divisions, many=True)
