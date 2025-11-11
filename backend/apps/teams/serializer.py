@@ -3,5 +3,6 @@ from .models import Team
 
 class TeamSerializer(serializers.ModelSerializer):
     class Meta: 
+       
         model = Team
-        fields = ['name', 'abbreviation', 'city']
+        fields = ['name', 'abbreviation', 'city', 'wins', 'loses', 'ties', 'logo', 'primary_color']
