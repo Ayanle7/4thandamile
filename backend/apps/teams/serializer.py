@@ -5,4 +5,6 @@ class TeamSerializer(serializers.ModelSerializer):
     class Meta: 
        
         model = Team
-        fields = ['name', 'abbreviation', 'city', 'wins', 'loses', 'ties', 'logo', 'primary_color']
+        fields = ['name', 'abbreviation', 'city', 'wins', 'losses', 'ties', 'logo', 'primary_color']
+
+    name = serializers.CharField(required=False) # prevents all field being required in put endpoint

@@ -26,6 +26,9 @@ class DivisionListApi(APIView):
 
 
 class DivisionDetailApi(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def get_object(self, division_id):
         try:
             return Division.objects.get(id=division_id)
