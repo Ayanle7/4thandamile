@@ -1,0 +1,66 @@
+[
+    {
+        "model": "divisions.division",
+        "pk": 1,
+        "fields": {
+            "conference": "AFC",
+            "region": "North"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 2,
+        "fields": {
+            "conference": "AFC",
+            "region": "South"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 3,
+        "fields": {
+            "conference": "AFC",
+            "region": "East"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 4,
+        "fields": {
+            "conference": "AFC",
+            "region": "West"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 5,
+        "fields": {
+            "conference": "NFC",
+            "region": "North"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 6,
+        "fields": {
+            "conference": "NFC",
+            "region": "South"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 7,
+        "fields": {
+            "conference": "NFC",
+            "region": "East"
+        }
+    },
+    {
+        "model": "divisions.division",
+        "pk": 8,
+        "fields": {
+            "conference": "NFC",
+            "region": "West"
+        }
+    }
+]
