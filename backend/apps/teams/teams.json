@@ -1,0 +1,482 @@
+[
+  {
+    "model": "teams.team",
+    "pk": 1,
+    "fields": {
+      "name": "Vikings",
+      "abbreviation": "MIN",
+      "city": "Minnesota",
+      "division": 5,
+      "logo": "logos/vikings.png",
+      "primary_color": "#4F2683",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 2,
+    "fields": {
+      "name": "Packers",
+      "abbreviation": "GB",
+      "city": "Green Bay",
+      "division": 5,
+      "logo": "logos/packers.png",
+      "primary_color": "#203731",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 3,
+    "fields": {
+      "name": "Bears",
+      "abbreviation": "CHI",
+      "city": "Chicago",
+      "division": 5,
+      "logo": "logos/bears.png",
+      "primary_color": "#0B162A",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 4,
+    "fields": {
+      "name": "Lions",
+      "abbreviation": "DET",
+      "city": "Detroit",
+      "division": 5,
+      "logo": "logos/lions.png",
+      "primary_color": "#0076B6",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 5,
+    "fields": {
+      "name": "Buccaneers",
+      "abbreviation": "TB",
+      "city": "Tampa Bay",
+      "division": 6,
+      "logo": "logos/buccaneers.png",
+      "primary_color": "#D50A0A",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 6,
+    "fields": {
+      "name": "Saints",
+      "abbreviation": "NO",
+      "city": "New Orleans",
+      "division": 6,
+      "logo": "logos/saints.png",
+      "primary_color": "#D3BC8D",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 7,
+    "fields": {
+      "name": "Falcons",
+      "abbreviation": "ATL",
+      "city": "Atlanta",
+      "division": 6,
+      "logo": "logos/falcons.png",
+      "primary_color": "#A71930",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 8,
+    "fields": {
+      "name": "Panthers",
+      "abbreviation": "CAR",
+      "city": "Carolina",
+      "division": 6,
+      "logo": "logos/panthers.png",
+      "primary_color": "#0085CA",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 9,
+    "fields": {
+      "name": "Eagles",
+      "abbreviation": "PHI",
+      "city": "Philadelphia",
+      "division": 7,
+      "logo": "logos/eagles.png",
+      "primary_color": "#004C54",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 10,
+    "fields": {
+      "name": "Cowboys",
+      "abbreviation": "DAL",
+      "city": "Dallas",
+      "division": 7,
+      "logo": "logos/cowboys.png",
+      "primary_color": "#041E42",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 11,
+    "fields": {
+      "name": "Giants",
+      "abbreviation": "NYG",
+      "city": "New York",
+      "division": 7,
+      "logo": "logos/giants.png",
+      "primary_color": "#0B2265",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 12,
+    "fields": {
+      "name": "Commanders",
+      "abbreviation": "WAS",
+      "city": "Washington",
+      "division": 7,
+      "logo": "logos/commanders.png",
+      "primary_color": "#5A1414",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 13,
+    "fields": {
+      "name": "49ers",
+      "abbreviation": "SF",
+      "city": "San Francisco",
+      "division": 8,
+      "logo": "logos/49ers.png",
+      "primary_color": "#AA0000",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 14,
+    "fields": {
+      "name": "Seahawks",
+      "abbreviation": "SEA",
+      "city": "Seattle",
+      "division": 8,
+      "logo": "logos/seahawks.png",
+      "primary_color": "#002244",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 15,
+    "fields": {
+      "name": "Rams",
+      "abbreviation": "LAR",
+      "city": "Los Angeles",
+      "division": 8,
+      "logo": "logos/rams.png",
+      "primary_color": "#003594",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 16,
+    "fields": {
+      "name": "Cardinals",
+      "abbreviation": "ARI",
+      "city": "Arizona",
+      "division": 8,
+      "logo": "logos/cardinals.png",
+      "primary_color": "#97233F",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 17,
+    "fields": {
+      "name": "Ravens",
+      "abbreviation": "BAL",
+      "city": "Baltimore",
+      "division": 1,
+      "logo": "logos/ravens.png",
+      "primary_color": "#241773",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 18,
+    "fields": {
+      "name": "Bengals",
+      "abbreviation": "CIN",
+      "city": "Cincinnati",
+      "division": 1,
+      "logo": "logos/bengals.png",
+      "primary_color": "#FB4F14",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 19,
+    "fields": {
+      "name": "Steelers",
+      "abbreviation": "PIT",
+      "city": "Pittsburgh",
+      "division": 1,
+      "logo": "logos/steelers.png",
+      "primary_color": "#FFB612",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 20,
+    "fields": {
+      "name": "Browns",
+      "abbreviation": "CLE",
+      "city": "Cleveland",
+      "division": 1,
+      "logo": "logos/browns.png",
+      "primary_color": "#311D00",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 21,
+    "fields": {
+      "name": "Jaguars",
+      "abbreviation": "JAX",
+      "city": "Jacksonville",
+      "division": 2,
+      "logo": "logos/jaguars.png",
+      "primary_color": "#006778",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 22,
+    "fields": {
+      "name": "Titans",
+      "abbreviation": "TEN",
+      "city": "Tennessee",
+      "division": 2,
+      "logo": "logos/titans.png",
+      "primary_color": "#4B92DB",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 23,
+    "fields": {
+      "name": "Colts",
+      "abbreviation": "IND",
+      "city": "Indianapolis",
+      "division": 2,
+      "logo": "logos/colts.png",
+      "primary_color": "#002C5F",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 24,
+    "fields": {
+      "name": "Texans",
+      "abbreviation": "HOU",
+      "city": "Houston",
+      "division": 2,
+      "logo": "logos/texans.png",
+      "primary_color": "#03202F",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 25,
+    "fields": {
+      "name": "Bills",
+      "abbreviation": "BUF",
+      "city": "Buffalo",
+      "division": 3,
+      "logo": "logos/bills.png",
+      "primary_color": "#00338D",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 26,
+    "fields": {
+      "name": "Dolphins",
+      "abbreviation": "MIA",
+      "city": "Miami",
+      "division": 3,
+      "logo": "logos/dolphins.png",
+      "primary_color": "#008E97",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 27,
+    "fields": {
+      "name": "Jets",
+      "abbreviation": "NYJ",
+      "city": "New York",
+      "division": 3,
+      "logo": "logos/jets.png",
+      "primary_color": "#125740",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 28,
+    "fields": {
+      "name": "Patriots",
+      "abbreviation": "NE",
+      "city": "New England",
+      "division": 3,
+      "logo": "logos/patriots.png",
+      "primary_color": "#002244",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 29,
+    "fields": {
+      "name": "Chiefs",
+      "abbreviation": "KC",
+      "city": "Kansas City",
+      "division": 4,
+      "logo": "logos/chiefs.png",
+      "primary_color": "#E31837",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 30,
+    "fields": {
+      "name": "Broncos",
+      "abbreviation": "DEN",
+      "city": "Denver",
+      "division": 4,
+      "logo": "logos/broncos.png",
+      "primary_color": "#FB4F14",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 31,
+    "fields": {
+      "name": "Raiders",
+      "abbreviation": "LV",
+      "city": "Las Vegas",
+      "division": 4,
+      "logo": "logos/raiders.png",
+      "primary_color": "#000000",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  {
+    "model": "teams.team",
+    "pk": 32,
+    "fields": {
+      "name": "Chargers",
+      "abbreviation": "LAC",
+      "city": "Los Angeles",
+      "division": 4,
+      "logo": "logos/chargers.png",
+      "primary_color": "#0072CE",
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  }
+]
