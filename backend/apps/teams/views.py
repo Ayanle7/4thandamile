@@ -4,9 +4,13 @@ from rest_framework import status
 from django.http import Http404
 from .models import Team
 from .serializer import TeamSerializer
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
 
 
 class TeamListApi(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
     def get(self, request):
         teams = Team.objects.all()
         serializer = TeamSerializer(teams, many=True)
@@ -21,6 +25,8 @@ class TeamListApi(APIView):
 
 
 class TeamDetailApi(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
     def get_object(self, team_id):
         try:
             return Team.objects.get(id=team_id)
