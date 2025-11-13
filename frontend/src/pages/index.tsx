@@ -1,9 +1,8 @@
-import type { SelectedPage } from "../../shared/types";
-import useMediaQuery from "../../hooks/useMediaQuery";
-import ActionButton from "../../shared/ActionButton";
+import type { SelectedPage } from "@/shared/types";
+import useMediaQuery from "@/hooks/useMediaQuery";
+import ActionButton from "@/shared/ActionButton";
 import HomeHero from "@/assets/hero.jpg";
-import DivisionAccordion from "@/scenes/divisions/DivisionAccordion";
-
+import DivisionAccordion from "@/components/DivisionAccordion";
 
 
 type Props = {
