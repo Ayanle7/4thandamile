@@ -1,7 +1,9 @@
-import Navbar from "@/scenes/navbar"; // Import the Navbar component
+import Navbar from "@/components/navbar"; // Import the Navbar component
 import { useEffect, useState } from "react"; // React hooks
 import { SelectedPage } from "@/shared/types";
-import Home from "@/scenes/home"; 
+import Home from "@/pages/index";
+
+
 
 export default function App() {
   // Track which page is currently selected (default = "Home")
