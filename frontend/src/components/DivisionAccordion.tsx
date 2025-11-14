@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
-import axios from "axios";
+import { getDivisions } from "@/api/divisions/divisionApi";
 
 // ✅ Load all logos dynamically
 const teamLogos = import.meta.glob("/src/assets/logos/*.{png,svg}", {
@@ -9,45 +9,55 @@ const teamLogos = import.meta.glob("/src/assets/logos/*.{png,svg}", {
 }) as Record<string, string>;
 
 const DivisionAccordion = () => {
-  const [divisions, setDivisions] = useState<Record<string, Record<string, any[]>>>({});
   const [activeConference, setActiveConference] = useState<string | null>(null);
   const [activeDivisionIndex, setActiveDivisionIndex] = useState(0);
+  const [divisions, setDivisions] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  // Fetch divisions and teams
+  // Fetch divisions from backend
   useEffect(() => {
-    const fetchDivisions = async () => {
-      try {
-        const token = localStorage.getItem("access"); // JWT token
-        const res = await axios.get("http://localhost:4001/api/divisions/", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      // Make sure token exists before calling API
+      const token = localStorage.getItem("access");
+      if (!token) throw new Error("No access token found. Please log in.");
 
-        // Organize data by conference → region
-        const structured: Record<string, Record<string, any[]>> = {};
-        res.data.forEach((division: any) => {
-          if (!structured[division.conference]) structured[division.conference] = {};
-          structured[division.conference][division.region] = division.teams || [];
-        });
+      const data = await getDivisions();
+      setDivisions(data);
+    } catch (error) {
+      console.error("Error loading divisions:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        setDivisions(structured);
-      } catch (err) {
-        console.error("Failed to load divisions:", err);
-      }
-    };
+  fetchData();
+}, []);
 
-    fetchDivisions();
-  }, []);
+  // Transform backend JSON → UI-friendly structure
+  const structuredDivisions = divisions.reduce((acc: any, division: any) => {
+    const { conference, region, teams } = division;
+
+    if (!acc[conference]) acc[conference] = {};
+    acc[conference][region] = teams.map((t: any) => t.name);
+
+    return acc;
+  }, {});
+
+  // Loading screen
+  if (loading) return <p>Loading divisions...</p>;
 
   const handleNextDivision = () => {
     if (activeConference) {
-      const total = Object.keys(divisions[activeConference]).length;
+      const total = Object.keys(structuredDivisions[activeConference]).length;
       setActiveDivisionIndex((prev) => (prev + 1) % total);
     }
   };
 
   const handlePrevDivision = () => {
     if (activeConference) {
-      const total = Object.keys(divisions[activeConference]).length;
+      const total = Object.keys(structuredDivisions[activeConference]).length;
       setActiveDivisionIndex((prev) => (prev - 1 + total) % total);
     }
   };
@@ -66,15 +76,10 @@ const DivisionAccordion = () => {
 
   return (
     <section className="max-w-6xl mx-auto py-16 px-4 text-center">
-      {/* Wait for data */}
-      {Object.keys(divisions).length === 0 && (
-        <p className="text-gray-500 text-lg">Loading divisions...</p>
-      )}
-
       {/* No conference selected */}
-      {!activeConference && Object.keys(divisions).length > 0 && (
+      {!activeConference && Object.keys(structuredDivisions).length > 0 && (
         <div className="flex flex-col md:flex-row justify-center gap-8">
-          {Object.keys(divisions).map((conference) => (
+          {Object.keys(structuredDivisions).map((conference) => (
             <button
               key={conference}
               onClick={() => {
@@ -112,23 +117,23 @@ const DivisionAccordion = () => {
           <div className="mt-8">
             <h2 className="text-4xl font-extrabold mb-6 text-blue-600">
               {activeConference}{" "}
-              {Object.keys(divisions[activeConference])[activeDivisionIndex]}
+              {Object.keys(structuredDivisions[activeConference])[activeDivisionIndex]}
             </h2>
 
             <ul className="grid grid-cols-1 gap-4 text-lg text-gray-700">
-              {Object.values(divisions[activeConference])[activeDivisionIndex].map(
+              {Object.values(structuredDivisions[activeConference])[activeDivisionIndex].map(
                 (team: any) => (
                   <li
-                    key={team.name}
+                    key={team}
                     className="flex items-center justify-center bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition gap-3"
                   >
                     <img
-                      src={getLogo(team.name)}
-                      alt={team.name}
+                      src={getLogo(team)}
+                      alt={team}
                       className="w-10 h-10 object-contain"
                       loading="lazy"
                     />
-                    <span>{team.name}</span>
+                    <span>{team}</span>
                   </li>
                 )
               )}
@@ -144,7 +149,7 @@ const DivisionAccordion = () => {
               <ChevronLeft className="w-6 h-6" />
             </button>
             <span className="text-gray-500 font-semibold">
-              {activeDivisionIndex + 1} / {Object.keys(divisions[activeConference]).length}
+              {activeDivisionIndex + 1} / {Object.keys(structuredDivisions[activeConference]).length}
             </span>
             <button
               onClick={handleNextDivision}
