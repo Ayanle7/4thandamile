@@ -2,7 +2,7 @@ import type { SelectedPage } from "@/shared/types";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import ActionButton from "@/shared/ActionButton";
 import HomeHero from "@/assets/hero.jpg";
-import DivisionAccordion from "@/components/DivisionAccordion";
+import DivisionAccordion from "@/components/DivisionAccordion"; 
 
 
 type Props = {
@@ -43,9 +43,10 @@ const Home = ({ setSelectedPage }: Props) => {
       </section>
 
       {/* DIVISION SECTION */}
-    <section
+      <section
       id="division"
-      className="relative bg-gray-100 min-h-screen py-20 px-4 md:px-12 text-gray-800">
+      className="relative bg-gray-100 min-h-screen py-20 px-4 md:px-12 text-gray-800"
+    >
       <div className="max-w-6xl mx-auto text-center mb-16">
         <h2 className="text-4xl font-extrabold mb-4">NFL Divisions</h2>
         <p className="text-gray-600">
@@ -53,6 +54,7 @@ const Home = ({ setSelectedPage }: Props) => {
         </p>
       </div>
 
+      {/* Integrate the live accordion */}
       <DivisionAccordion setSelectedPage={setSelectedPage} />
     </section>
   </>
