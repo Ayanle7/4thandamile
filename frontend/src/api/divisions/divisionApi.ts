@@ -1,0 +1,21 @@
+import api from "@/lib/apiClient"; 
+
+export const getDivisions = async () => {
+  try {
+    const response = await api.get("/divisions/");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching divisions:", error);
+    throw error;
+  }
+};
+
+export const getDivision = async (id: number) => {
+  try {
+    const response = await api.get(`/divisions/${id}/`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching division:", error);
+    throw error;
+  }
+};
