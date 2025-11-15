@@ -20,8 +20,8 @@ const DivisionAccordion = () => {
     setLoading(true);
     try {
       // Make sure token exists before calling API
-      const token = localStorage.getItem("access");
-      if (!token) throw new Error("No access token found. Please log in.");
+      //const token = localStorage.getItem("access");
+      //if (!token) throw new Error("No access token found. Please log in.");
 
       const data = await getDivisions();
       setDivisions(data);
@@ -40,7 +40,11 @@ const DivisionAccordion = () => {
     const { conference, region, teams } = division;
 
     if (!acc[conference]) acc[conference] = {};
-    acc[conference][region] = teams.map((t: any) => t.name);
+    acc[conference][region] = teams.map((t: any) => ({
+      name: t.name,
+      wins: t.wins,
+      losses: t.losses,
+    }));
 
     return acc;
   }, {});
@@ -124,16 +128,16 @@ const DivisionAccordion = () => {
               {Object.values(structuredDivisions[activeConference])[activeDivisionIndex].map(
                 (team: any) => (
                   <li
-                    key={team}
+                    key={team.name}
                     className="flex items-center justify-center bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition gap-3"
                   >
                     <img
-                      src={getLogo(team)}
-                      alt={team}
+                      src={getLogo(team.name)}
+                      alt={team.name}
                       className="w-10 h-10 object-contain"
                       loading="lazy"
                     />
-                    <span>{team}</span>
+                    <span>{team.name} - {team.wins}W - {team.losses}L</span>
                   </li>
                 )
               )}
