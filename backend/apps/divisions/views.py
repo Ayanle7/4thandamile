@@ -4,12 +4,13 @@ from rest_framework import status
 from django.http import Http404
 from .models import Division
 from .serializer import DivisionSerializer
-from rest_framework.permissions import IsAuthenticated
-from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework_simplejwt.authentication import JWTAuthentication 
 
 class DivisionListApi(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
+     # Remove these for public testing
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
     def get(self, request):
         divisions = Division.objects.all()
@@ -26,8 +27,8 @@ class DivisionListApi(APIView):
 
 
 class DivisionDetailApi(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
     def get_object(self, division_id):
         try:
