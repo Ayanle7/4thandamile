@@ -4,7 +4,6 @@ import ActionButton from "@/shared/ActionButton";
 import HomeHero from "@/assets/hero.jpg";
 import DivisionAccordion from "@/components/DivisionAccordion"; 
 
-
 type Props = {
   setSelectedPage: (value: SelectedPage) => void;
 };
