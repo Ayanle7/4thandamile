@@ -1,12 +1,12 @@
-import Navbar from "@/components/navbar"; // Import the Navbar component
-import { useEffect, useState } from "react"; // React hooks
-import { SelectedPage } from "@/shared/types";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+import Navbar from "@/components/navbar";
 import Home from "@/pages/index";
-
-
+import Login from "@/pages/Login";
+import { SelectedPage } from "@/shared/types";
 
 export default function App() {
-  // Track which page is currently selected (default = "Home")
   const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
   const [isTopOfPage, setIsTopOfPage] = useState<boolean>(true);
 
@@ -14,9 +14,9 @@ export default function App() {
     const handleScroll = () => {
       if (window.scrollY === 0) {
         setIsTopOfPage(true);
-        setSelectedPage(SelectedPage.Home); 
+        setSelectedPage(SelectedPage.Home);
       } else {
-        setIsTopOfPage(false); 
+        setIsTopOfPage(false);
       }
     };
 
@@ -25,14 +25,17 @@ export default function App() {
   }, []);
 
   return (
-    <div>
-      {/* Pass state and updater function as props to Navbar */}
+    <Router>
       <Navbar
-        isTopOfPage={isTopOfPage} 
-        selectedPage={selectedPage} // Active page
-        setSelectedPage={setSelectedPage} // Function to update active page
+        isTopOfPage={isTopOfPage}
+        selectedPage={selectedPage}
+        setSelectedPage={setSelectedPage}
       />
-      <Home setSelectedPage={setSelectedPage} />
-    </div>
+
+      <Routes>
+        <Route path="/" element={<Home setSelectedPage={setSelectedPage} />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
+    </Router>
   );
 }
