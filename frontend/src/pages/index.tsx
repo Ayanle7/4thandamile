@@ -1,8 +1,11 @@
 import type { SelectedPage } from "@/shared/types";
 import useMediaQuery from "@/hooks/useMediaQuery";
-import ActionButton from "@/shared/ActionButton";
+import { Button } from "@/components/ui/button"; // Shadcn UI Button
+import { Card, CardContent, CardHeader } from "@/components/ui/card"; // Optional for sections
 import HomeHero from "@/assets/hero.jpg";
-import DivisionAccordion from "@/components/DivisionAccordion"; 
+import DivisionAccordion from "@/components/DivisionAccordion";
+import { cn } from "@/lib/utils";
+
 
 type Props = {
   setSelectedPage: (value: SelectedPage) => void;
@@ -29,9 +32,14 @@ const Home = ({ setSelectedPage }: Props) => {
             NFL stats, schedules, and insights — all in one place.
           </p>
 
-          <ActionButton setSelectedPage={setSelectedPage}>
+          <Button
+            variant="default"
+            size="lg"
+            className="shadow-lg"
+            onClick={() => setSelectedPage(SelectedPage.Division)}
+          >
             Get Started
-          </ActionButton>
+          </Button>
         </div>
 
         {isAboveMediumScreens && (
@@ -43,20 +51,25 @@ const Home = ({ setSelectedPage }: Props) => {
 
       {/* DIVISION SECTION */}
       <section
-      id="division"
-      className="relative bg-gray-100 min-h-screen py-20 px-4 md:px-12 text-gray-800"
-    >
-      <div className="max-w-6xl mx-auto text-center mb-16">
-        <h2 className="text-4xl font-extrabold mb-4">NFL Divisions</h2>
-        <p className="text-gray-600">
-          Explore each division and its teams. Click a team for more stats and info.
-        </p>
-      </div>
-
-      {/* Integrate the live accordion */}
-      <DivisionAccordion setSelectedPage={setSelectedPage} />
-    </section>
-  </>
+        id="division"
+        className="relative bg-gray-50 min-h-screen py-20 px-4 md:px-12 text-gray-800"
+      >
+        <div className="max-w-6xl mx-auto text-center mb-16">
+          <Card className="bg-white shadow-xl">
+            <CardHeader>
+              <h2 className="text-4xl font-extrabold mb-2">NFL Divisions</h2>
+              <p className="text-gray-600">
+                Explore each division and its teams. Click a team for more stats and info.
+              </p>
+            </CardHeader>
+            <CardContent>
+              {/* Integrate the live accordion */}
+              <DivisionAccordion setSelectedPage={setSelectedPage} />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+    </>
   );
 };
 
