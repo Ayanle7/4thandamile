@@ -1,103 +1,119 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react"
+import { useNavigate, Link } from "react-router-dom"
+import { handleLogin as apiLogin } from "@/lib/apiClient"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
-  Container,
-  CssBaseline,
-  Box,
-  Avatar,
-  Typography,
-  TextField,
-  Button,
-  Grid,
-} from "@mui/material";
-import { LockOutlined } from "@mui/icons-material";
-import { handleLogin as apiLogin } from "@/lib/apiClient"; 
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card"
+import { Github, Mail } from "lucide-react"
 
-const Login = () => {
-  const navigate = useNavigate();
+export default function Login() {
+  const navigate = useNavigate()
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
 
-  const handleLogin = async () => {
-    const success = await apiLogin(email, password);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setError("")
+
+    const success = await apiLogin(email, password)
 
     if (!success) {
-      setError("Invalid email or password");
-      return;
+      setError("Invalid email or password")
+      setLoading(false)
+      return
     }
 
-    // Redirect to homepage or divisions page
-    navigate("/");
-  };
+    navigate("/")
+  }
 
   return (
-    <>
-      <Container maxWidth="xs">
-        <CssBaseline />
-        <Box
-          sx={{
-            mt: 20,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
-          <Avatar sx={{ m: 1, bgcolor: "primary.light" }}>
-            <LockOutlined />
-          </Avatar>
+    <div className="flex min-h-svh items-center justify-center p-6">
+      <Card className="w-full max-w-sm shadow-xl">
+        <CardHeader className="text-center">
+          <CardTitle className="text-2xl">Sign in</CardTitle>
+          <CardDescription>
+            Enter your email below to login to your account
+          </CardDescription>
+        </CardHeader>
 
-          <Typography variant="h5">Login</Typography>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
 
-          <Box sx={{ mt: 1, width: "100%" }}>
-            <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="email"
-              label="Email Address"
-              autoFocus
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-
-            <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="password"
-              label="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
 
             {error && (
-              <Typography color="error" sx={{ mt: 1, fontSize: "0.9rem" }}>
-                {error}
-              </Typography>
+              <p className="text-sm text-red-500">{error}</p>
             )}
 
             <Button
-              fullWidth
-              variant="contained"
-              sx={{ mt: 3, mb: 2 }}
-              onClick={handleLogin}
+              type="submit"
+              className="w-full"
+              disabled={loading}
             >
-              Login
+              {loading ? "Signing in..." : "Login"}
             </Button>
+            <div className="flex items-center space-x-2">
+              <Checkbox id="remember" />
+              <Label htmlFor="remember">Remember me</Label>
+            </div>
+            <div className="grid grid-cols-2 gap-2"> 
+              <Button variant="outline" className="w-full">
+                <Github className="mr-2 h-4 w-4">
+                  Github
+                </Github>
+              </Button>
+               <Button variant="outline" className="w-full">
+                <Mail className="mr-2 h-4 w-4">
+                  Google
+                </Mail>
+              </Button>
+            </div>
 
-            <Grid container justifyContent="flex-end">
-              <Grid>
-                <Link to="/register">Don't have an account? Register</Link>
-              </Grid>
-            </Grid>
-          </Box>
-        </Box>
-      </Container>
-    </>
-  );
-};
-
-export default Login;
+             <p className="text-center text-sm text-muted-foreground">
+              Don’t have an account?{" "}
+              <Link
+                to="/register"
+                className="underline underline-offset-4 hover:text-primary"
+              >
+                Register
+              </Link>
+            </p>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
