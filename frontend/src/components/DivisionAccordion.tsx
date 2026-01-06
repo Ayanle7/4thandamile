@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { getDivisions } from "@/api/divisions/divisionApi";
-
+import { Separator } from "@/components/ui/separator";
 // ✅ Load all logos dynamically
 const teamLogos = import.meta.glob("/src/assets/logos/*.{png,svg}", {
   eager: true,
@@ -125,10 +125,10 @@ const DivisionAccordion = () => {
             </h2>
 
             <ul className="grid grid-cols-1 gap-4 text-lg text-gray-700">
-              {Object.values(structuredDivisions[activeConference])[activeDivisionIndex].map(
-                (team: any) => (
+            {Object.values(structuredDivisions[activeConference])[activeDivisionIndex].map(
+              (team: any, index: number, arr: any[]) => (
+                <div key={team.name}>
                   <li
-                    key={team.name}
                     className="flex items-center justify-center bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition gap-3"
                   >
                     <img
@@ -137,11 +137,17 @@ const DivisionAccordion = () => {
                       className="w-10 h-10 object-contain"
                       loading="lazy"
                     />
-                    <span>{team.name} - {team.wins}W - {team.losses}L</span>
+                    <span>
+                      {team.name} – {team.wins}W – {team.losses}L
+                    </span>
                   </li>
-                )
-              )}
-            </ul>
+
+                  {/* Separator BETWEEN items, not after the last */}
+                  {index < arr.length - 1 && <Separator className="my-4" />}
+                </div>
+              )
+            )}
+          </ul>
           </div>
 
           {/* Navigation Arrows */}
