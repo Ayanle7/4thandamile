@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from .models import User
 from django.contrib.auth.password_validation import validate_password
+from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -26,29 +28,30 @@ class UserSerializer(serializers.ModelSerializer):
 
         if not password:
             raise serializers.ValidationError("Password is required")
-        
-        validate_password(password, user)
+
+        # Validate password BEFORE user creation (no user needed)
+        validate_password(password)
 
         user = User.objects.create_user(
             password=password,
             **validated_data
         )
+
         return user
     
     def update(self, instance, validated_data):
-        # Handle password separately
         password = validated_data.pop("password", None)
-        if password:
-            instance.set_password(password)
-        
-        validate_password(password)
 
-        # Update other fields
         for field, value in validated_data.items():
             setattr(instance, field, value)
 
-        # Save the instance
+        if password:
+            validate_password(password)
+            instance.set_password(password)
+
         instance.save()
         return instance
+    
 
-
+class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):
+    username_field = "email"
