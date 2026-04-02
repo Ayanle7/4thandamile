@@ -19,15 +19,21 @@ from django.urls import path, include
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
+
 )
+
+from apps.users.views import EmailTokenObtainPairView
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/users/', include('apps.users.urls')),
+    path('api/users/', include('apps.users.urls')), # user data
+    path('api/auth/', include('apps.users.urls')),
     path('api/', include('apps.teams.urls')),
     path('api/', include('apps.games.urls')),
     path('api/', include('apps.divisions.urls')),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),  # login
-    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),  # refresh
+    path('api/token/', EmailTokenObtainPairView.as_view()),
+    
+
 ]
