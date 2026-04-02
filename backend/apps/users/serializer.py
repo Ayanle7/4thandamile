@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import User
+from django.contrib.auth.password_validation import validate_password
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -13,17 +14,25 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             'id', 'password', 'first_name', 'last_name', 'email',
-            'is_active', 'created', 'updated'
+            'created', 'updated'
         ]
+        extra_kwargs = {
+             'password': {'write_only': True}
+        }
         read_only_fields = ['is_active']
 
     def create(self, validated_data):
-        password = validated_data.pop('password', None)  # remove raw password
-        user = super().create(validated_data)           # create user instance
-        if password:
-            user.set_password(password)                 # hash it
-            user.is_active = True                        # optionally make active
-            user.save()
+        password = validated_data.pop('password', None)
+
+        if not password:
+            raise serializers.ValidationError("Password is required")
+        
+        validate_password(password, user)
+
+        user = User.objects.create_user(
+            password=password,
+            **validated_data
+        )
         return user
     
     def update(self, instance, validated_data):
@@ -31,6 +40,8 @@ class UserSerializer(serializers.ModelSerializer):
         password = validated_data.pop("password", None)
         if password:
             instance.set_password(password)
+        
+        validate_password(password)
 
         # Update other fields
         for field, value in validated_data.items():
