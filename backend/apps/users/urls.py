@@ -3,10 +3,11 @@ from .views import UserViewSet, RegisterView
 from django.urls import path  # not rest_framework.urlpatterns.path
 
 router = DefaultRouter()
-router.register(r'users', UserViewSet, basename='user')
+router.register(r'', UserViewSet, basename='user') 
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
+    
 ]
 
 # ✅ Append router URLs to the list, don’t overwrite
