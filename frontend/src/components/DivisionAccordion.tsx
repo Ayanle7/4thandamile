@@ -128,22 +128,35 @@ const DivisionAccordion = () => {
             {Object.values(structuredDivisions[activeConference])[activeDivisionIndex].map(
               (team: any, index: number, arr: any[]) => (
                 <div key={team.name}>
-                  <li
-                    className="flex items-center justify-center bg-gray-100 rounded-lg py-3 shadow hover:shadow-lg transition gap-3"
-                  >
-                    <img
-                      src={getLogo(team.name)}
-                      alt={team.name}
-                      className="w-10 h-10 object-contain"
-                      loading="lazy"
-                    />
-                    <span>
-                      {team.name} – {team.wins}W – {team.losses}L
+                <li className="flex items-center gap-4 bg-gray-100 rounded-lg py-3 px-4 shadow hover:shadow-lg transition">
+
+                  <img
+                    src={getLogo(team.name)}
+                    alt={team.name}
+                    className="w-10 h-10 object-contain"
+                  />
+                    
+                  <span className="font-medium">
+                    {team.name}
+                  </span>
+
+                  <Separator orientation="vertical" className="h-6" />
+
+                  <span className="text-muted-foreground text-sm">
+                    {team.wins}W
                     </span>
-                  </li>
+                    
+                   <Separator orientation="vertical" className="h-6" />
+                  
+                  <span className="text-muted-foreground text-sm">
+                    {team.losses}L
+                  </span>
+
+
+                </li>
 
                   {/* Separator BETWEEN items, not after the last */}
-                  {index < arr.length - 1 && <Separator className="my-4" />}
+                  
                 </div>
               )
             )}
