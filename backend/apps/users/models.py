@@ -11,7 +11,7 @@ class UserManager(BaseUserManager):
             instance = self.get(public_id=public_id)
             return instance
         except (ObjectDoesNotExist, ValueError, TypeError):
-            return Http404
+            raise Http404
         
     
     def create_user(self, email, password=None, **kwargs):
@@ -38,7 +38,7 @@ class UserManager(BaseUserManager):
         """
     
         if email is None:
-            return TypeError('Superusers must have an Email.')
+            raise TypeError('Superusers must have an Email.')
     
         if password is None:
             raise TypeError('Superusers must have a Password.')
@@ -53,12 +53,13 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
     public_id = models.UUIDField(db_index=True, unique=True, default=uuid.uuid4, editable=False)
-    email = models.CharField(db_index=True, max_length=255, unique=True)
+    email = models.EmailField(db_index=True, max_length=255, unique=True)
     first_name = models.CharField(max_length=255)
     last_name = models.CharField(max_length=255)
     is_active = models.BooleanField(default=False)
-    is_superuser = models.BooleanField(default=False)
-    updated = models.DateTimeField(auto_now_add=True)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    is_staff = models.BooleanField(default=False)
 
     USERNAME_FIELD = 'email' 
     REQUIRED_FIELDS = ['first_name', 'last_name']
