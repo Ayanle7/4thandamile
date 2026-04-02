@@ -5,6 +5,9 @@ from .models import User
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.views import APIView
+from .serializer import EmailTokenObtainPairSerializer
+from rest_framework_simplejwt.views import TokenObtainPairView
+
 
 
 class UserViewSet(viewsets.ModelViewSet):
@@ -29,3 +32,7 @@ class RegisterView(APIView):
             serializer.save()  # This should call a working `create()` in the serializer
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+class EmailTokenObtainPairView(TokenObtainPairView):
+    serializer_class = EmailTokenObtainPairSerializer
