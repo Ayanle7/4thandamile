@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import TeamListApi, TeamDetailApi
+from apps.teams.views import TeamListApi, TeamDetailApi
 
 urlpatterns = [
     path('teams/', TeamListApi.as_view()),             # GET all, POST new
