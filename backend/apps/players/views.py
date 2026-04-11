@@ -24,3 +24,42 @@ class PlayerListApi(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
+
+class PlayerDetailApi(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self, player_id):
+        try:
+            return Player.objects.get(id=player_id)
+        except Player.DoesNotExist:
+            raise Http404
+
+    def get(self, request, player_id):
+        player = self.get_object(player_id)
+        serializer = PlayerSerializer(player)
+        return Response(serializer.data)
+    
+    def put(self, request, player_id):
+        player = self.get_object(player_id)
+        serializer = PlayerSerializer(player, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    def patch(self, request, player_id):
+        player = self.get_object(player_id)
+        serializer = PlayerSerializer(player, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    def delete(self, request, player_id):
+        player = self.get_object(player_id)
+        player.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+       
+    
