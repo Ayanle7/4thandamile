@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     'apps.divisions',
     'apps.games',
     'apps.coaches',
-    'apps.users'
+    'apps.users',
+    'apps.players'
 ]
 
 #X_FRAME_OPTIONS = "SAMEORIGIN"     

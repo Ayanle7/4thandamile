@@ -1,7 +1,7 @@
-from django.urls import path
-from apps.players.views import PlayerDetailApi, PlayerListApi
+from rest_framework.routers import DefaultRouter
+from .views import PlayerViewSet
 
-urlpatterns = [
-    path('players/', PlayerListApi.as_view()),             # GET all, POST new
-    path('players/<int:players_id>/', PlayerDetailApi.as_view())  # GET, PUT, PATCH, DELETE one
-]
+router = DefaultRouter()
+router.register(r'players', PlayerViewSet, basename='player')
+
+urlpatterns = router.urls
