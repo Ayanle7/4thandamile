@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Game
+from apps.games.models import Game
 from apps.teams.models import Team
 
 class TeamSerializer(serializers.ModelSerializer):
@@ -10,6 +10,6 @@ class TeamSerializer(serializers.ModelSerializer):
 class GameSerializer(serializers.ModelSerializer):
     class Meta: 
         model = Game
-        fields = ['id', 'week', 'home_team', 'away_team', 'stadium', 'kickoff' ]
+        fields = ['id', 'season', 'week', 'home_team', 'away_team', 'stadium', 'kickoff', 'home_score', 'away_score' ]
 
         
