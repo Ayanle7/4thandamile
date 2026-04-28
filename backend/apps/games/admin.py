@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Game
+from apps.games.models import Game
 
 @admin.register(Game)
 class GameAdmin(admin.ModelAdmin):
