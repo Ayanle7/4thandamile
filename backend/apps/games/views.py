@@ -1,53 +1,31 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status 
-from django.http import Http404
-from .models import Game 
-from .serializer import GameSerializer
+from rest_framework import viewsets
+from django.db.models import Q
 
-class GameListApi(APIView):
-    def get(self, request):
-        games = Game.objects.all()
-        serializer = GameSerializer(games, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-    
-    def post(self, request):
-        serializer = GameSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+from apps.games.models import Game
+from apps.games.serializer import GameSerializer
+
+
+class GameViewSet(viewsets.ModelViewSet):
+    queryset = Game.objects.select_related('home_team', 'away_team').all()
+    serializer_class = GameSerializer
     
 
-class GameDetailApi(APIView):
-    def get_objects(self, game_id):
-        try:
-            return Game.objects.get(id=game_id)
-        except Game.DoesNotExist:
-            raise Http404
-    
-    def get(self, request, game_id):
-        game = self.get_objects(game_id)
-        serializer = GameSerializer(game)
-        return Response(serializer.data)
-    
-    def put(self, request, game_id):
-        game = self.get_objects(game_id)
-        serializer = GameSerializer(game, data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
-    def patch(self, request, game_id):
-        game = self.get_objects(game_id)
-        serializer = GameSerializer(game, data=request.data, partial=True)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
-    def delete(self, request, game_id):
-        game = self.get_objects(game_id)
-        game.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+    def get_queryset(self):
+        queryset = super().get_queryset().order_by('-season', '-week', 'kickoff')
+
+        season = self.request.query_params.get('season')
+        week = self.request.query_params.get('week')
+        team = self.request.query_params.get('team')
+
+        if season:
+            queryset = queryset.filter(season=season)
+
+        if week:
+            queryset = queryset.filter(week=week)
+
+        if team:
+            queryset = queryset.filter(
+                Q(home_team_id=team) | Q(away_team_id=team)
+            )
+
+        return queryset
