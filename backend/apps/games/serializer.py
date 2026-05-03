@@ -15,7 +15,7 @@ class GameSerializer(serializers.ModelSerializer):
     class Meta:
         model = Game
         fields = [
-            'id', 'season', 'week', 'home_team', 'away_team', 'stadium', 'kickoff', 'home_score', 'away_score'
+            'id', 'season', 'week', 'home_team', 'away_team', 'stadium', 'kickoff', 'home_score', 'away_score', 'status'
         ]
 
     # Core validation layer
