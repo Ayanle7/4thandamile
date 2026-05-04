@@ -4,12 +4,6 @@ from apps.teams.models import Team
 from django.db.models import Q
 
 
-class TeamSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Team
-        fields = ['id', 'name', 'abbreviation', 'city']
-
-
 class GameSerializer(serializers.ModelSerializer):
 
     class Meta:
