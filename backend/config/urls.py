@@ -33,7 +33,7 @@ urlpatterns = [
     path('api/', include('apps.games.urls')),
     path('api/', include('apps.divisions.urls')),
     path('api/', include('apps.players.urls')),
-#    path('api/', include('apps.stats.urls')),
+    path('api/', include('apps.stats.urls')),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),  # login
     path('api/token/', EmailTokenObtainPairView.as_view()),
     
