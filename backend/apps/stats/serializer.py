@@ -1,9 +1,12 @@
 from rest_framework import serializers
-from apps.games.models import Game
-from apps.players.models import Player
 from apps.stats.models import Stat  # adjust path if needed
 
 class StatSerializer(serializers.ModelSerializer):
+      
+    player_name = serializers.CharField(source='player.full_name', read_only=True)
+      
+    team_name = serializers.CharField(source='player.team.name', read_only=True)
+
 
     class Meta:
         model = Stat
