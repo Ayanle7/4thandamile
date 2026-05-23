@@ -1,7 +1,7 @@
-from django.urls import path
-from apps.teams.views import TeamListApi, TeamDetailApi
+from rest_framework.routers import DefaultRouter
+from apps.teams.views import TeamViewSet
 
-urlpatterns = [
-    path('teams/', TeamListApi.as_view()),             # GET all, POST new
-    path('teams/<int:team_id>/', TeamDetailApi.as_view())  # GET, PUT, PATCH, DELETE one
-]
+router = DefaultRouter()
+router.register(r'teams', TeamViewSet, basename='team')
+
+urlpatterns = router.urls

@@ -1,60 +1,35 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-from django.http import Http404
+from rest_framework import viewsets
 from apps.teams.models import Team
 from apps.teams.serializer import TeamSerializer
-from rest_framework.permissions import IsAuthenticated
-from rest_framework_simplejwt.authentication import JWTAuthentication
 
+class TeamViewSet(viewsets.ModelViewSet):
 
-class TeamListApi(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
-    def get(self, request):
-        teams = Team.objects.all()
-        serializer = TeamSerializer(teams, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+    queryset = Team.objects.select_related('division')
+    serializer_class = TeamSerializer
 
-    def post(self, request):
-        serializer = TeamSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    def get_queryset(self):
 
+        queryset = super().get_queryset().order_by('city', 'name')
 
-class TeamDetailApi(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
-    def get_object(self, team_id):
-        try:
-            return Team.objects.get(id=team_id)
-        except Team.DoesNotExist:
-            raise Http404
+        name = self.request.query_params.get('name')
+        city = self.request.query_params.get('city')
+        division = self.request.query_params.get('division')
+        abbreviation = self.request.query_params.get('abbreviation')
 
-    def get(self, request, team_id):
-        team = self.get_object(team_id)
-        serializer = TeamSerializer(team)
-        return Response(serializer.data)
+        if name:
+            queryset = queryset.filter(name__icontains=name)
 
-    def put(self, request, team_id):
-        team = self.get_object(team_id)
-        serializer = TeamSerializer(team, data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        if city:
+            queryset = queryset.filter(city__icontains=city)
 
-    def patch(self, request, team_id):
-        team = self.get_object(team_id)
-        serializer = TeamSerializer(team, data=request.data, partial=True)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        if division:
+            queryset = queryset.filter(division_id=division)
 
-    def delete(self, request, team_id):
-        team = self.get_object(team_id)
-        team.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        if abbreviation:
+            queryset = queryset.filter(
+                abbreviation__iexact=abbreviation
+            )
+
+        return queryset
+    
+
