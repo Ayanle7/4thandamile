@@ -6,6 +6,10 @@ class GameAdmin(admin.ModelAdmin):
     list_display = ('id', 'week', 'home_team', 'away_team', 'stadium', 'kickoff')
     list_filter = ('week', 'home_team', 'away_team', 'kickoff')
 
+    search_fields = [ 'home_team__name', 'away_team__name', 'season', 'week'
+
+    ]
+
     fieldsets = (
         (None, {"fields": ("week", "home_team", "away_team")}),
         ("Location and kickoff time", {"fields": ("stadium", "kickoff")}),
