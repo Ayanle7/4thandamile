@@ -24,7 +24,7 @@ const DivisionAccordion = () => {
       //if (!token) throw new Error("No access token found. Please log in.");
 
       const data = await getDivisions();
-      setDivisions(data);
+      setDivisions(data.results);
     } catch (error) {
       console.error("Error loading divisions:", error);
     } finally {
