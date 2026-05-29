@@ -3,11 +3,12 @@ from apps.stats.serializer import StatSerializer
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.filters import OrderingFilter
+from django.db.models import Q
 
 class StatViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticatedOrReadOnly]
     queryset = Stat.objects.all()
-    serializer = StatSerializer
+    serializer_class = StatSerializer
     
 
     filter_backends = [OrderingFilter]
@@ -15,11 +16,26 @@ class StatViewSet(viewsets.ModelViewSet):
         'passing_yards',
         'receiving_yards',
         'rushing_yards',
+        'passing_touchdown',
+        'rushing_touchdown',
+        'receiving_touchdown',
+        'defensive_touchdown',
+        'interceptions',
+        'sacks',
         'game__season',
-        'game__week'
+        'game__week',
     ]
 
     ordering = ['-game__season', '-game__week']
+
+    http_method_names = [
+    'get',
+    'post',
+    'patch',
+    'delete'
+    ]
+
+    
 
 
     def get_queryset(self):
@@ -32,6 +48,9 @@ class StatViewSet(viewsets.ModelViewSet):
         team = self.request.query_params.get('team')
         season = self.request.query_params.get('season')
         week = self.request.query_params.get('week')
+        position = self.request.query_params.get('position')
+        min_passing_yards = self.request.query_params.get('min_passing_yards')
+        player_name = self.request.query_params.get('player_name')
 
        
         
@@ -50,10 +69,32 @@ class StatViewSet(viewsets.ModelViewSet):
 
         if week:
             queryset = queryset.filter(game__week=week)
+        
+        if position:
 
+            queryset = queryset.filter(
+
+                player__position__iexact=position
+
+            )
+        
+        if min_passing_yards:
+            queryset = queryset.filter(
+                passing_yards__gte=min_passing_yards
+            )
+        
+        if player_name:
+
+            queryset = queryset.filter(
+
+                Q(player__first_name__icontains=player_name) |
+
+                Q(player__last_name__icontains=player_name)
+
+            )
+                    
     
     
-        
-        
+
 
         return queryset
