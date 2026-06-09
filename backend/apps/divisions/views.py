@@ -1,58 +1,22 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-from django.http import Http404
-from .models import Division
-from .serializer import DivisionSerializer
-from rest_framework.permissions import IsAuthenticated, AllowAny
-from rest_framework_simplejwt.authentication import JWTAuthentication 
+from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter, OrderingFilter
 
-class DivisionListApi(APIView):
-     # Remove these for public testing
-    authentication_classes = []
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        divisions = Division.objects.all()
-        serializer = DivisionSerializer(divisions, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-    
-    def post(self, request):
-        serializer = DivisionSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
+from apps.divisions.models import Division
+from apps.divisions.serializer import DivisionSerializer
 
 
-class DivisionDetailApi(APIView):
-    authentication_classes = []
-    permission_classes = [AllowAny]
+class DivisionViewSet(viewsets.ModelViewSet):
+    queryset = Division.objects.all().prefetch_related("teams")
+    serializer_class = DivisionSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
-    def get_object(self, division_id):
-        try:
-            return Division.objects.get(id=division_id)
-        except Division.DoesNotExist:
-            raise Http404
-    
-    def get(self, request, division_id):
-        division = self.get_object(division_id)
-        serializer = DivisionSerializer(division)
-        return Response(serializer.data)
-    
-    def put(self, request, division_id):
-        division = self.get_object(division_id)
-        serializer = DivisionSerializer(division, data=request.data, partial=True )
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST )
-    
-    def delete(self, request, division_id):
-        division = self.get_object(division_id)
-        division.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
 
-    
+    filterset_fields = ["conference"]
 
+    search_fields = ["region", "conference"]
+
+    ordering_fields = ["region", "conference"]
+    ordering = ["region"]  # default ordering

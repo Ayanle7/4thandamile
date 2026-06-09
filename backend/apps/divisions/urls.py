@@ -1,8 +1,8 @@
-from django.urls import path
-from .views import DivisionListApi, DivisionDetailApi
+from rest_framework.routers import DefaultRouter
+from apps.divisions.views import DivisionViewSet
 
-urlpatterns = [
-    path('divisions/', DivisionListApi.as_view()),            
 
-    path('divisions/<int:division_id>/', DivisionDetailApi.as_view())  
-]
+router = DefaultRouter()
+router.register(r'divisions', DivisionViewSet, basename="division")
+
+urlpatterns = router.urls
