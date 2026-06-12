@@ -12,10 +12,7 @@ class TeamSerializer(serializers.ModelSerializer):
             'city',
             'division',
             'logo',
-            'primary_color',
-            'wins',
-            'losses',
-            'ties'
+            'primary_color'
         ]
         read_only_fields = ['id']
 
@@ -27,14 +24,4 @@ class TeamSerializer(serializers.ModelSerializer):
 
         return value
 
-    def validate(self, data):
-        wins = data.get('wins', getattr(self.instance, 'wins', 0))
-        losses = data.get('losses', getattr(self.instance, 'losses', 0))
-        ties = data.get('ties', getattr(self.instance, 'ties', 0))
-
-        if any(x < 0 for x in [wins, losses, ties]):
-            raise serializers.ValidationError(
-                "Record values cannot be negative."
-            )
-
-        return data
+  
