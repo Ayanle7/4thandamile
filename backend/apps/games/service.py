@@ -3,9 +3,7 @@ from django.db.models import Q
 from django.core.exceptions import ValidationError
 from apps.games.models import Game
 from django.db import transaction
-
-
-ALLOWED_FINAL_STATES = {Game.Status.LIVE}
+from apps.divisions.models import Division
 
 @transaction.atomic
 def finalize_game(game_id: int, home_score: int, away_score: int) -> Game:
@@ -13,7 +11,6 @@ def finalize_game(game_id: int, home_score: int, away_score: int) -> Game:
     Finalizes a game by setting the scores and marking it as FINAL.
 
     Rules:
-    - Game must be in LIVE status to be finalized
     - Scores cannot be negative
     - Sets status to FINAL and records the updated timestamp
     """
@@ -22,13 +19,9 @@ def finalize_game(game_id: int, home_score: int, away_score: int) -> Game:
 
     # --- Guard Clauses ---
 
-    if game.status not in ALLOWED_FINAL_STATES:
+    if game.status == Game.Status.FINAL:
 
-        raise ValidationError(
-
-            f"Game cannot be finalized from state: {game.status}"
-
-        )
+        raise ValidationError("Game is already finalized.")
 
     if home_score < 0 or away_score < 0:
         raise ValidationError("Scores cannot be negative.")
@@ -58,3 +51,9 @@ def get_winner(game: Game) -> dict:
         "home_score": game.home_score,
         "away_score": game.away_score,
     }
+
+def validate_week_matches_game_type(week, game_type):
+    pass 
+
+def validate_playoff_conferences(game_type, home_team, away_team):
+    pass
