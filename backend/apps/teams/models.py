@@ -10,18 +10,13 @@ class Team(models.Model):
     division = models.ForeignKey(
         Division,
         on_delete=models.CASCADE,
-        null=True,
-        blank=True,
+        null=False,
         related_name='teams'
     )
 
     logo = models.URLField(blank=True)
 
     primary_color = models.CharField(max_length=7, default="#FFFFFF")
-
-    wins = models.PositiveIntegerField(default=0)
-    losses = models.PositiveIntegerField(default=0)
-    ties = models.PositiveIntegerField(default=0)
 
     class Meta:
         db_table = "nfl_team"
