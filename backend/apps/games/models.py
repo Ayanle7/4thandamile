@@ -7,11 +7,8 @@ class Game(models.Model):
 
     class Status(models.TextChoices):
         SCHEDULED = "scheduled", "Scheduled"
-        LIVE = "live", "Live"
         FINAL = "final", "Final"
     
-
-
     class GameType(models.TextChoices):
         REGULAR_SEASON = "regular_season", "Regular Season" # "regular_season" stored in DB "Regular Season" shown in admin/API
         WILDCARD_WEEKEND = "wildcard_weekend",  "Wildcard Weekend"
@@ -38,7 +35,7 @@ class Game(models.Model):
     kickoff = models.DateTimeField()
 
     status = models.CharField(
-        max_length=10,
+        max_length=15,
         choices=Status.choices,
         default=Status.SCHEDULED
     )
@@ -47,8 +44,6 @@ class Game(models.Model):
     max_length=30,
     choices=GameType.choices,
     default=GameType.REGULAR_SEASON)
-
-    
 
     created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
     updated = models.DateTimeField(auto_now=True)
