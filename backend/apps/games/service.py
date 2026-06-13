@@ -77,25 +77,25 @@ def validate_week_matches_game_type(week, game_type):
     else:
         raise ValidationError(f"Week {week} is not a valid NFL week (must be 1-22).")
 
-    
 def validate_playoff_conferences(game_type, home_team, away_team):
 
-    if game_type == Game.GameType.WILDCARD_WEEKEND:
+    same_conference_rounds = [
+        Game.GameType.WILDCARD_WEEKEND,
+        Game.GameType.DIVISIONAL_ROUND,
+        Game.GameType.CONFERENCE_CHAMPIONSHIP,
+    ]
+
+    if game_type in same_conference_rounds:
         if home_team.division.conference != away_team.division.conference:
-            raise ValidationError("Wildcard Teams must be in the same conference.")
-    
-    elif game_type == Game.GameType.DIVISIONAL_ROUND:
-        if home_team.division.conference != away_team.division.conference:
-            raise ValidationError("Divisional playoff Teams must be in the same conference.")
-    
-    elif game_type == Game.GameType.CONFERENCE_CHAMPIONSHIP:
-        if home_team.division.conference != away_team.division.conference:
-            raise ValidationError("Conference playoff Teams must be in the same conference.")
-    
+            raise ValidationError(
+                f"{game_type} requires both teams to be in the same conference."
+            )
+
     elif game_type == Game.GameType.SUPER_BOWL:
         if home_team.division.conference == away_team.division.conference:
-            raise ValidationError("The Super Bowl cannot have Teams from the same conference.")
-    
+            raise ValidationError(
+                "The Super Bowl cannot have teams from the same conference."
+            )
     
         
     
