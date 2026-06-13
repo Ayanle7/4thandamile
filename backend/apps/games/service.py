@@ -53,7 +53,52 @@ def get_winner(game: Game) -> dict:
     }
 
 def validate_week_matches_game_type(week, game_type):
-    pass 
+     
+    if 1 <= week <= Game.GameType.REGULAR_SEASON:
+        if game_type != "regular_season":
+            raise ValidationError(f"Week {week} must be 'regular_season'. Got '{game_type}'.")
 
+    elif week == Game.GameType.WILDCARD_WEEKEND:
+        if game_type != "wildcard_weekend":
+            raise ValidationError(f"Week 19 must be 'wildcard_weekend'. Got '{game_type}'.")
+
+    elif week == Game.GameType.DIVISIONAL_ROUND:
+        if game_type != "divisional_round":
+            raise ValidationError(f"Week 20 must be 'divisional_round'. Got '{game_type}'.")
+
+    elif week == Game.GameType.CONFERENCE_CHAMPIONSHIP:
+        if game_type != "conference_championship":
+            raise ValidationError(f"Week 21 must be 'conference_championship'. Got '{game_type}'.")
+
+    elif week == Game.GameType.SUPER_BOWL:
+        if game_type != "super_bowl":
+            raise ValidationError(f"Week 22 must be 'super_bowl'. Got '{game_type}'.")
+
+    else:
+        raise ValidationError(f"Week {week} is not a valid NFL week (must be 1-22).")
+
+    
 def validate_playoff_conferences(game_type, home_team, away_team):
-    pass
+
+    if game_type == Game.GameType.WILDCARD_WEEKEND:
+        if home_team.division.conference != away_team.division.conference:
+            raise ValidationError("Wildcard Teams must be in the same conference.")
+    
+    elif game_type == Game.GameType.DIVISIONAL_ROUND:
+        if home_team.division.conference != away_team.division.conference:
+            raise ValidationError("Divisional playoff Teams must be in the same conference.")
+    
+    elif game_type == Game.GameType.CONFERENCE_CHAMPIONSHIP:
+        if home_team.division.conference != away_team.division.conference:
+            raise ValidationError("Conference playoff Teams must be in the same conference.")
+    
+    elif game_type == Game.GameType.SUPER_BOWL:
+        if home_team.division.conference == away_team.division.conference:
+            raise ValidationError("The Super Bowl cannot have Teams from the same conference.")
+    
+    
+        
+    
+        
+
+
