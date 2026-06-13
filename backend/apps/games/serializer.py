@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from apps.games.models import Game
-
+from apps.games.service import validate_week_matches_game_type, validate_playoff_conferences
+from django.core.exceptions import ValidationError 
 
 class GameSerializer(serializers.ModelSerializer):
 
@@ -8,7 +9,7 @@ class GameSerializer(serializers.ModelSerializer):
         model = Game
         fields = [
             'id', 'season', 'week', 'home_team', 'away_team',
-            'stadium', 'kickoff', 'home_score', 'away_score', 'status'
+            'stadium', 'kickoff', 'home_score', 'away_score', 'status', 'game_type'
         ]
 
     def validate(self, data):
@@ -16,22 +17,28 @@ class GameSerializer(serializers.ModelSerializer):
         away = data.get('away_team', getattr(self.instance, 'away_team', None))
         season = data.get('season', getattr(self.instance, 'season', None))
         week = data.get('week', getattr(self.instance, 'week', None))
+        game_type = data.get('game_type', getattr(self.instance, 'game_type', None))
 
         if self.instance is None and not all([home, away, season, week]):
-            raise serializers.ValidationError({
+            raise ValidationError({
                 "non_field_errors": ["Missing required fields."]
             })
 
         if home == away:
-            raise serializers.ValidationError({
+            raise ValidationError({
                 "non_field_errors": ["Home and away teams must be different."]
             })
+        
+        validate_week_matches_game_type(week, game_type)
+        validate_playoff_conferences(game_type, home, away)
 
         return data
 
+    
+
     def validate_week(self, value):
-        if value < 1 or value > 18:
-            raise serializers.ValidationError("Week must be between 1 and 18.")
+        if value < 1 or value > 22:
+            raise serializers.ValidationError("Week must be between 1 and 22.")
         return value
 
     def validate_season(self, value):
