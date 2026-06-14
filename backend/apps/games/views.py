@@ -5,6 +5,7 @@ from apps.games.serializer import GameSerializer
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from apps.games.service import finalize_game
+from rest_framework import status
 
 class GameViewSet(viewsets.ModelViewSet):
     queryset = Game.objects.select_related('home_team', 'away_team').all()
