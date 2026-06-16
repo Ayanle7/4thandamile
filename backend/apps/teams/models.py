@@ -14,8 +14,6 @@ class Team(models.Model):
         related_name='teams'
     )
 
-    logo = models.URLField(blank=True)
-
     primary_color = models.CharField(max_length=7, default="#FFFFFF")
 
     class Meta:
