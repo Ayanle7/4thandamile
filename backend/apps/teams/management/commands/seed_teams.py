@@ -21,7 +21,7 @@ class Command(BaseCommand):
             # AFC NORTH
             Team(name="Ravens", abbreviation="BAL", city="Baltimore",
                  division=division_map[("AFC", "North")],
-                 logo="logos/ravens.png", primary_color="#241773"),
+                 primary_color="#241773"),
 
             Team(name="Bengals", abbreviation="CIN", city="Cincinnati",
                  division=division_map[("AFC", "North")],
