@@ -11,7 +11,6 @@ class TeamSerializer(serializers.ModelSerializer):
             'abbreviation',
             'city',
             'division',
-            'logo',
             'primary_color'
         ]
         read_only_fields = ['id']
