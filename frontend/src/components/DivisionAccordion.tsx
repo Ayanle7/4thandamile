@@ -3,16 +3,14 @@ import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { getDivisions } from "@/api/divisions/divisionApi";
 import { Separator } from "@/components/ui/separator";
 // ✅ Load all logos dynamically
-const teamLogos = import.meta.glob("/src/assets/logos/*.{png,svg}", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
+import { getTeamLogo } from "@/shared/teamLogos";
 
 const DivisionAccordion = () => {
   const [activeConference, setActiveConference] = useState<string | null>(null);
   const [activeDivisionIndex, setActiveDivisionIndex] = useState(0);
   const [divisions, setDivisions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  
 
   // Fetch divisions from backend
   useEffect(() => {
@@ -71,12 +69,6 @@ const DivisionAccordion = () => {
     AFC: "/src/assets/logos/AFC.png",
   };
 
-  const getLogo = (team: string) => {
-    const file = Object.keys(teamLogos).find((path) =>
-      path.toLowerCase().includes(team.toLowerCase())
-    );
-    return file ? teamLogos[file] : "";
-  };
 
   return (
     <section className="max-w-6xl mx-auto py-16 px-4 text-center">
@@ -131,7 +123,7 @@ const DivisionAccordion = () => {
                 <li className="flex items-center gap-4 bg-gray-100 rounded-lg py-3 px-4 shadow hover:shadow-lg transition">
 
                   <img
-                    src={getLogo(team.name)}
+                    src={getTeamLogo(team.name)}
                     alt={team.name}
                     className="w-10 h-10 object-contain"
                   />
