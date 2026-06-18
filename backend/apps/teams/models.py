@@ -14,8 +14,6 @@ class Team(models.Model):
         related_name='teams'
     )
 
-    primary_color = models.CharField(max_length=7, default="#FFFFFF")
-
     class Meta:
         db_table = "nfl_team"
         ordering = ['city', 'name']
