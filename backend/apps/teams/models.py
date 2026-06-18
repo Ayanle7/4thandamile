@@ -4,7 +4,7 @@ from apps.divisions.models import Division
 class Team(models.Model):
 
     name = models.CharField(max_length=100, unique=True)
-    abbreviation = models.CharField(max_length=10, unique=True)
+    abbreviation = models.CharField(max_length=5, unique=True)
     city = models.CharField(max_length=100)
 
     division = models.ForeignKey(
@@ -21,7 +21,6 @@ class Team(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=['city', 'name'],
-                name='unique_city_team'
             )
         ]
 
