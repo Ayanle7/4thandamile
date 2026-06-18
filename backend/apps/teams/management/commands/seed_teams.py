@@ -20,26 +20,21 @@ class Command(BaseCommand):
 
             # AFC NORTH
             Team(name="Ravens", abbreviation="BAL", city="Baltimore",
-                 division=division_map[("AFC", "North")],
-                 primary_color="#241773"),
+                 division=division_map[("AFC", "North")]),
 
             Team(name="Bengals", abbreviation="CIN", city="Cincinnati",
-                 division=division_map[("AFC", "North")],
-                 primary_color="#FB4F14"),
+                 division=division_map[("AFC", "North")]),
 
             Team(name="Steelers", abbreviation="PIT", city="Pittsburgh",
-                 division=division_map[("AFC", "North")],
-                 primary_color="#FFB612"),
+                 division=division_map[("AFC", "North")]),
 
             Team(name="Browns", abbreviation="CLE", city="Cleveland",
-                 division=division_map[("AFC", "North")],
-                 primary_color="#311D00"),
+                 division=division_map[("AFC", "North")]),
 
 
             # AFC SOUTH
             Team(name="Jaguars", abbreviation="JAX", city="Jacksonville",
-                 division=division_map[("AFC", "South")],
-                 primary_color="#006778"),
+                 division=division_map[("AFC", "South")]),
 
             Team(name="Titans", abbreviation="TEN", city="Tennessee",
                  division=division_map[("AFC", "South")],
@@ -68,98 +63,76 @@ class Command(BaseCommand):
                  primary_color="#125740"),
 
             Team(name="Patriots", abbreviation="NE", city="New England",
-                 division=division_map[("AFC", "East")],
-                 primary_color="#002244"),
+                 division=division_map[("AFC", "East")]),
 
 
             # AFC WEST
-            Team(name="Chiefs", abbreviation="KC", city="Kansas City",
-                 division=division_map[("AFC", "West")],
-                 primary_color="#E31837"),
+            Team(name="Chiefs", abbreviation="KC", city="Kansas City"),
 
             Team(name="Broncos", abbreviation="DEN", city="Denver",
-                 division=division_map[("AFC", "West")],
-                 primary_color="#FB4F14"),
+                 division=division_map[("AFC", "West")]),
 
             Team(name="Raiders", abbreviation="LV", city="Las Vegas",
-                 division=division_map[("AFC", "West")],
-                 primary_color="#000000"),
+                 division=division_map[("AFC", "West")]),
 
             Team(name="Chargers", abbreviation="LAC", city="Los Angeles",
-                 division=division_map[("AFC", "West")],
-                 primary_color="#0072CE"),
+                 division=division_map[("AFC", "West")]),
 
 
             # NFC NORTH
             Team(name="Vikings", abbreviation="MIN", city="Minnesota",
-                 division=division_map[("NFC", "North")],
-                 primary_color="#4F2683"),
+                 division=division_map[("NFC", "North")]),
 
             Team(name="Packers", abbreviation="GB", city="Green Bay",
-                 division=division_map[("NFC", "North")],
-                 primary_color="#203731"),
+                 division=division_map[("NFC", "North")]),
 
             Team(name="Bears", abbreviation="CHI", city="Chicago",
-                 division=division_map[("NFC", "North")],
-                 primary_color="#0B162A"),
+                 division=division_map[("NFC", "North")]),
 
             Team(name="Lions", abbreviation="DET", city="Detroit",
-                 division=division_map[("NFC", "North")],
-                 primary_color="#0076B6"),
+                 division=division_map[("NFC", "North")]),
 
 
             # NFC SOUTH
             Team(name="Buccaneers", abbreviation="TB", city="Tampa Bay",
-                 division=division_map[("NFC", "South")],
-                 primary_color="#D50A0A"),
+                 division=division_map[("NFC", "South")]),
 
             Team(name="Saints", abbreviation="NO", city="New Orleans",
-                 division=division_map[("NFC", "South")],
-                 primary_color="#D3BC8D"),
+                 division=division_map[("NFC", "South")]),
 
             Team(name="Falcons", abbreviation="ATL", city="Atlanta",
-                 division=division_map[("NFC", "South")],
-                 primary_color="#A71930"),
+                 division=division_map[("NFC", "South")]),
 
             Team(name="Panthers", abbreviation="CAR", city="Carolina",
-                 division=division_map[("NFC", "South")],
-                 primary_color="#0085CA"),
+                 division=division_map[("NFC", "South")]),
 
 
             # NFC EAST
             Team(name="Eagles", abbreviation="PHI", city="Philadelphia",
-                 division=division_map[("NFC", "East")],
-                 primary_color="#004C54"),
+                 division=division_map[("NFC", "East")]),
 
             Team(name="Cowboys", abbreviation="DAL", city="Dallas",
-                 division=division_map[("NFC", "East")],
-                 primary_color="#041E42"),
+                 division=division_map[("NFC", "East")]),
 
             Team(name="Giants", abbreviation="NYG", city="New York",
-                 division=division_map[("NFC", "East")],
-                 primary_color="#0B2265"),
+                 division=division_map[("NFC", "East")]),
 
             Team(name="Commanders", abbreviation="WAS", city="Washington",
-                 division=division_map[("NFC", "East")],
-                 primary_color="#5A1414"),
+                 division=division_map[("NFC", "East")]),
 
 
             # NFC WEST
             Team(name="49ers", abbreviation="SF", city="San Francisco",
-                 division=division_map[("NFC", "West")],
-                 primary_color="#AA0000"),
+                 division=division_map[("NFC", "West")]),
 
             Team(name="Seahawks", abbreviation="SEA", city="Seattle",
-                 division=division_map[("NFC", "West")],
-                 primary_color="#002244"),
+                 division=division_map[("NFC", "West")]),
 
             Team(name="Rams", abbreviation="LAR", city="Los Angeles",
-                 division=division_map[("NFC", "West")],
-                 primary_color="#003594"),
+                 division=division_map[("NFC", "West")]),
 
             Team(name="Cardinals", abbreviation="ARI", city="Arizona",
-                 division=division_map[("NFC", "West")],
-                 primary_color="#97233F"),
+                 division=division_map[("NFC", "West")]),
         ]
 
         Team.objects.bulk_create(teams)
