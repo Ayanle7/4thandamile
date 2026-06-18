@@ -4,7 +4,7 @@ from apps.divisions.models import Division
 class Team(models.Model):
 
     name = models.CharField(max_length=100, unique=True)
-    abbreviation = models.CharField(max_length=10, unique=True)
+    abbreviation = models.CharField(max_length=5, unique=True)
     city = models.CharField(max_length=100)
 
     division = models.ForeignKey(
@@ -14,8 +14,6 @@ class Team(models.Model):
         related_name='teams'
     )
 
-    primary_color = models.CharField(max_length=7, default="#FFFFFF")
-
     class Meta:
         db_table = "nfl_team"
         ordering = ['city', 'name']
@@ -23,7 +21,6 @@ class Team(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=['city', 'name'],
-                name='unique_city_team'
             )
         ]
 
