@@ -1,8 +1,11 @@
 from rest_framework import viewsets
 from apps.teams.models import Team
 from apps.teams.serializer import TeamSerializer
+from rest_framework.permissions import AllowAny
+
 
 class TeamViewSet(viewsets.ModelViewSet):
+    permission_classes = [AllowAny]
 
     queryset = Team.objects.select_related('division')
     serializer_class = TeamSerializer
@@ -11,24 +14,20 @@ class TeamViewSet(viewsets.ModelViewSet):
 
         queryset = super().get_queryset().order_by('city', 'name')
 
-        name = self.request.query_params.get('name')
-        city = self.request.query_params.get('city')
         division = self.request.query_params.get('division')
-        abbreviation = self.request.query_params.get('abbreviation')
+        conference = self.request.query_params.get('conference')
+        region = self.request.query_params.get('region')
 
-        if name:
-            queryset = queryset.filter(name__icontains=name)
-
-        if city:
-            queryset = queryset.filter(city__icontains=city)
 
         if division:
             queryset = queryset.filter(division_id=division)
 
-        if abbreviation:
-            queryset = queryset.filter(
-                abbreviation__iexact=abbreviation
-            )
+        if conference:
+            queryset = queryset.filter(division__conference= conference)
+        
+        if region:
+            queryset.filter(division__region = region)
+       
 
         return queryset
     
