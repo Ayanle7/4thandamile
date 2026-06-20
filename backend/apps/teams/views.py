@@ -1,11 +1,11 @@
 from rest_framework import viewsets
 from apps.teams.models import Team
 from apps.teams.serializer import TeamSerializer
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
 
 class TeamViewSet(viewsets.ModelViewSet):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticatedOrReadOnly]  # at production: IsAdminOrReadOnly
 
     queryset = Team.objects.select_related('division')
     serializer_class = TeamSerializer
@@ -26,7 +26,7 @@ class TeamViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(division__conference= conference)
         
         if region:
-            queryset.filter(division__region = region)
+            queryset = queryset.filter(division__region = region)
        
 
         return queryset
