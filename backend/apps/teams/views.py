@@ -7,7 +7,6 @@ from rest_framework.filters import OrderingFilter
 
 
 
-
 class TeamViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticatedOrReadOnly]  # at production: IsAdminOrReadOnly
 
@@ -34,7 +33,7 @@ class TeamViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(division__conference__iexact= conference)
         
         if region:
-            queryset = queryset.filter(division__region_iexact= region)
+            queryset = queryset.filter(division__region__iexact= region)
        
 
         return queryset
