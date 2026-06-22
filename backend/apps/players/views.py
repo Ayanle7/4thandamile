@@ -1,8 +1,11 @@
 from apps.players.models import Player
 from apps.players.serializer import PlayerSerializer
 from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+
 
 class PlayerViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticatedOrReadOnly] # at production: IsAdminOrReadOnly
     queryset = Player.objects.all()
     serializer_class = PlayerSerializer
 

@@ -1,10 +1,8 @@
 from django.db import models
 from apps.teams.models import Team
-from django.core.validators import MinValueValidator, MaxValueValidator
-
+from django.db.models import Q 
 
 class Player(models.Model):
-
     class Position(models.TextChoices):
         QB = "QB", "Quarterback"
         RB = "RB", "Running Back"
@@ -13,88 +11,62 @@ class Player(models.Model):
         TE = "TE", "Tight End"
 
         OT = "OT", "Offensive Tackle"
-        OG = "OG", "Offensive Guard"
+        OG = "OG", "Offensive Guard" 
         C = "C", "Center"
 
         EDGE = "EDGE", "Edge Rusher"
         DT = "DT", "Defensive Tackle"
         LB = "LB", "Linebacker"
         CB = "CB", "Cornerback"
-        S = "S", "Safety"
 
+        S = "S", "Safety"
         K = "K", "Kicker"
         P = "P", "Punter"
         LS = "LS", "Long Snapper"
 
-    # 🔹 Fields
-
-    first_name = models.CharField(max_length=100)
-
-    last_name = models.CharField(max_length=100)
-
-    position = models.CharField(
-
-        max_length=10,
-
-        choices=Position.choices
-
-    )
-
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    position = models.CharField(max_length=10, choices=Position.choices)
     team = models.ForeignKey(
-
-        Team,
-
-        on_delete=models.CASCADE,
-
-        related_name="players"
-
+    Team,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="players"
     )
-
-    number = models.IntegerField(
-
-        validators=[MinValueValidator(0), MaxValueValidator(99)]
-
-    )
-
+    jersey_number = models.PositiveSmallIntegerField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
-
-    # Timestamps
-
     created = models.DateTimeField(auto_now_add=True)
-
     updated = models.DateTimeField(auto_now=True)
 
-    # Constraints + Indexes
+    class Meta: 
+        db_table = 'nfl_players'
+        ordering = ['last_name', 'first_name']
+        constraints = [
+            models.CheckConstraint(
+            check=Q(jersey_number__gte=0) & Q(jersey_number__lte=99),
+            name= "valid_jersey_number"
+        ),
 
-    class Meta:
-
-        constraints = [ 
-            models.UniqueConstraint(fields=['team', 'number'], name='unique_team_number')
-            ]
-
-        indexes = [
-
-            models.Index(fields=['position']),
+        models.UniqueConstraint(
+            fields=["team", "jersey_number"],
+            name="unique_jersey_number_per_team"
+        )
+        
 
         ]
-
-        ordering = ['team', 'number']
+        indexes =[
+            models.Index(fields=['last_name', 'first_name']),
+            models.Index(fields=['team', 'last_name']),
+            models.Index(fields=['team', 'position']),
+            models.Index(fields=['team', 'is_active']),
+        ]
     
     def save(self, *args, **kwargs):
         self.first_name = self.first_name.strip()
         self.last_name = self.last_name.strip()
         super().save(*args, **kwargs)
 
-    # String representation
-
-    def __str__(self):
-
-        return f"{self.first_name} {self.last_name} ({self.position})"
-
-    # Computed property
-
     @property
-
-    def full_name(self):
-
-        return f"{self.first_name} {self.last_name}"
+    def __str__(self):
+        return f"{self.first_name} {self.last_name} ({self.position})"

@@ -18,12 +18,6 @@ class Team(models.Model):
         db_table = "nfl_team"
         ordering = ['city', 'name']
 
-        constraints = [
-            models.UniqueConstraint(
-                fields=['city', 'name'],
-            )
-        ]
-
     def __str__(self):
         return f"{self.city} {self.name}"
 
