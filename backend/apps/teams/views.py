@@ -2,7 +2,6 @@ from rest_framework import viewsets
 from apps.teams.models import Team
 from apps.teams.serializer import TeamSerializer
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
-from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import OrderingFilter
 
 
