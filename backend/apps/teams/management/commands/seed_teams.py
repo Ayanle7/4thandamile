@@ -37,37 +37,32 @@ class Command(BaseCommand):
                  division=division_map[("AFC", "South")]),
 
             Team(name="Titans", abbreviation="TEN", city="Tennessee",
-                 division=division_map[("AFC", "South")],
-                 primary_color="#4B92DB"),
+                 division=division_map[("AFC", "South")]),
 
             Team(name="Colts", abbreviation="IND", city="Indianapolis",
-                 division=division_map[("AFC", "South")],
-                 primary_color="#002C5F"),
+                 division=division_map[("AFC", "South")]),
 
             Team(name="Texans", abbreviation="HOU", city="Houston",
-                 division=division_map[("AFC", "South")],
-                 primary_color="#03202F"),
+                 division=division_map[("AFC", "South")]),
 
 
             # AFC EAST
             Team(name="Bills", abbreviation="BUF", city="Buffalo",
-                 division=division_map[("AFC", "East")],
-                 primary_color="#00338D"),
+                 division=division_map[("AFC", "East")]),
 
             Team(name="Dolphins", abbreviation="MIA", city="Miami",
-                 division=division_map[("AFC", "East")],
-                 primary_color="#008E97"),
+                 division=division_map[("AFC", "East")]),
 
             Team(name="Jets", abbreviation="NYJ", city="New York",
-                 division=division_map[("AFC", "East")],
-                 primary_color="#125740"),
+                 division=division_map[("AFC", "East")]),
 
             Team(name="Patriots", abbreviation="NE", city="New England",
                  division=division_map[("AFC", "East")]),
 
 
             # AFC WEST
-            Team(name="Chiefs", abbreviation="KC", city="Kansas City"),
+            Team(name="Chiefs", abbreviation="KC", city="Kansas City",
+                 division=division_map[("AFC", "West")]),
 
             Team(name="Broncos", abbreviation="DEN", city="Denver",
                  division=division_map[("AFC", "West")]),
