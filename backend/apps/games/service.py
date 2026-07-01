@@ -1,9 +1,6 @@
-from apps.teams.models import Team
-from django.db.models import Q
 from django.core.exceptions import ValidationError
 from apps.games.models import Game
 from django.db import transaction
-from apps.divisions.models import Division
 
 @transaction.atomic
 def finalize_game(game_id: int, home_score: int, away_score: int) -> Game:
