@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     'apps.coaches',
     'apps.users',
     'apps.players',
-    'apps.stats',
+    'apps.player_stats',
     'django_filters'
 ]
 
