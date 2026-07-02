@@ -22,8 +22,7 @@ def validate_player_stat_entry(game, player):
     if PlayerStats.objects.filter(game=game, player=player).exists():
         raise ValidationError("Stat entry for this player and game already exists.")
     
-
-
+    
 @transaction.atomic
 def create_player_stat(game, player, stats_data):
     """
