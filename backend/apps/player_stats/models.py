@@ -47,7 +47,6 @@ class PlayerStats(models.Model):
     interceptions = models.PositiveSmallIntegerField(default=0)
     forced_fumbles = models.PositiveSmallIntegerField(default=0)
     fumbles_recovered = models.PositiveSmallIntegerField(default=0)
-    passes_defended = models.PositiveSmallIntegerField(default=0)
     defensive_touchdown = models.PositiveSmallIntegerField(default=0)
 
     field_goals_made =  models.PositiveSmallIntegerField(default=0)
@@ -82,6 +81,7 @@ class PlayerStats(models.Model):
                 name="reception_cannot_exceed_targets"
 
             ),
+
 
             models.CheckConstraint(
                 check = Q(field_goals_made__lte=F('field_goals_attempted')),
