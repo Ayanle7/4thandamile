@@ -94,7 +94,15 @@ def validate_playoff_conferences(game_type, home_team, away_team):
                 "The Super Bowl cannot have teams from the same conference."
             )
     
-        
+def validate_game_is_final(game):
+    """
+    Validates that a game is in FINAL status.
+    Used across multiple apps that require a completed game.
+    """
+    if game.status != Game.Status.FINAL:
+        raise ValidationError(
+            f"Game is not finalized. Current status: {game.status}"
+        )
     
         
 

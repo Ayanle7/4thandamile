@@ -2,6 +2,8 @@ from django.core.exceptions import ValidationError
 from apps.player_stats.models import PlayerStats
 from apps.games.models import Game
 from django.db import transaction
+from apps.games.service import validate_game_is_final
+
 
 
 def validate_player_stat_entry(game, player):
@@ -13,9 +15,9 @@ def validate_player_stat_entry(game, player):
     - The player must be part of the game (either on the home or away team).
     - A stat entry for this player and game must not already exist.
     """
-    if game.status != Game.Status.FINAL:
-        raise ValidationError("Cannot create stats for a game that is not finalized.")
 
+    validate_game_is_final(game) 
+        
     if player.team != game.home_team and player.team != game.away_team:
         raise ValidationError("Player is not part of this game.")
 

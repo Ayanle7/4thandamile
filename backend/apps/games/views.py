@@ -2,14 +2,21 @@ from rest_framework import viewsets
 from django.db.models import Q
 from apps.games.models import Game
 from apps.games.serializer import GameSerializer
-from rest_framework.decorators import action
 from rest_framework.response import Response
-from apps.games.service import finalize_game
-from rest_framework import status
+from apps.games.service import finalize_game, validate_game_is_final
 from django.core.exceptions import ValidationError
+from rest_framework.decorators import action
+from apps.player_stats.models import PlayerStats
+from apps.player_stats.serializer import PlayerStatSerializer
+from rest_framework import status
+from apps.game_stats.models import GameStats
+from apps.game_stats.serializer import GameStatSerializer
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+
 
 
 class GameViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticatedOrReadOnly]
     queryset = Game.objects.select_related('home_team', 'away_team').all()
     serializer_class = GameSerializer
     
@@ -69,3 +76,54 @@ class GameViewSet(viewsets.ModelViewSet):
             )
 
         return Response(GameSerializer(game).data)
+    
+    @action(detail=True, methods=['get'], url_path='boxscore')
+    def boxscore(self, request, pk=None):
+        game = self.get_object()
+        
+        try:
+            validate_game_is_final(game)
+        except ValidationError as e:
+            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+        try:
+            home_team_stats = GameStats.objects.get(game=game, team=game.home_team)
+        except GameStats.DoesNotExist:
+            home_team_stats = None
+        
+        try:
+            away_team_stats = GameStats.objects.get(game=game, team=game.away_team)
+        except GameStats.DoesNotExist:
+            away_team_stats = None
+
+        player_stats = PlayerStats.objects.filter(game=game).select_related('player', 'team')
+
+        home_players = player_stats.filter(team=game.home_team)
+
+        away_players = player_stats.filter(team=game.away_team)
+
+        # serialize each section
+        home_team_data = GameStatSerializer(home_team_stats).data if home_team_stats else None
+
+        away_team_data = GameStatSerializer(away_team_stats).data if away_team_stats else None
+
+        home_player_data = PlayerStatSerializer(home_players, many=True).data
+        away_player_data = PlayerStatSerializer(away_players, many=True).data
+
+        return Response({
+            "game": {
+                "id": game.id,
+                "week": game.week,
+                "season": game.season,
+            },
+            "home_team": {
+                "team": game.home_team.abbreviation,
+                "stats": home_team_data,
+                "players": home_player_data,
+            },
+            "away_team": {
+                "team": game.away_team.abbreviation,
+                "stats": away_team_data,
+                "players": away_player_data,
+            },
+        })
