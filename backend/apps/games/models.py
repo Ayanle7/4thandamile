@@ -21,10 +21,10 @@ class Game(models.Model):
     week = models.PositiveIntegerField()
 
     home_team = models.ForeignKey(
-        Team, related_name="home_games", on_delete=models.CASCADE
+        Team, related_name="home_games", on_delete=models.SET_NULL, null=True,
     )
     away_team = models.ForeignKey(
-        Team, related_name="away_games", on_delete=models.CASCADE
+        Team, related_name="away_games", on_delete=models.SET_NULL, null=True,
     )
 
     stadium = models.CharField(max_length=100)
