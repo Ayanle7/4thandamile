@@ -1,6 +1,7 @@
 from django.core.exceptions import ValidationError
 from apps.games.models import Game
 from django.db import transaction
+from django.db.models import Q, F
 
 @transaction.atomic
 def finalize_game(game_id: int, home_score: int, away_score: int) -> Game:
@@ -103,6 +104,73 @@ def validate_game_is_final(game):
         raise ValidationError(
             f"Game is not finalized. Current status: {game.status}"
         )
+
+def get_team_record(team, season):
+
+    games = Game.objects.filter(
+
+        status=Game.Status.FINAL,
+
+        season=season
+
+    ).filter(
+
+        Q(home_team=team) | Q(away_team=team)
+
+    )
+
+    wins = 0
+
+    losses = 0
+
+    ties = 0
+
+    points_for = 0
+    points_against = 0
+
+    for game in games:
+
+        if game.home_team == team:
+
+            team_score = game.home_score
+
+            opponent_score = game.away_score
+
+        else:
+            team_score = game.away_score
+
+            opponent_score = game.home_score
+        
+        points_for += team_score
+        points_against += opponent_score
+
+        if team_score > opponent_score:
+
+            wins += 1
+
+        elif team_score < opponent_score:
+
+            losses += 1
+
+        else:
+
+            ties += 1
+
+    return {
+
+        "wins": wins,
+
+        "losses": losses,
+
+        "ties": ties,
+
+        "points_for": points_for,
+
+        "points_against": points_against
+
+    }
+
+
     
         
 
