@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/navbar";
 import Home from "@/pages/index";
 import Login from "@/pages/Login";
-import { SelectedPage } from "@/shared/types";
+import { SelectedPage } from "@/types/types";
 
 export default function App() {
   const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
