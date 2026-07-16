@@ -1,5 +1,5 @@
 import AnchorLink from "react-anchor-link-smooth-scroll";
-import { SelectedPage } from "@/shared/types";
+import { SelectedPage } from "@/types/types";
 
 // Props define what data this Link component needs
 type Props = {

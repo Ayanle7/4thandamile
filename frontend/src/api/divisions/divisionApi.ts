@@ -1,4 +1,4 @@
-import api from "@/lib/apiClient"; 
+import api from "@/api/apiClient"; 
 
 export const getDivisions = async () => {
   try {
