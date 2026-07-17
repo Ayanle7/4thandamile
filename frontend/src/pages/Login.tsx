@@ -5,7 +5,6 @@ import { handleLogin as apiLogin } from "@/api/apiClient"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   Card,
   CardContent,
@@ -13,7 +12,6 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card"
-import { Github, Mail } from "lucide-react"
 
 export default function Login() {
   const navigate = useNavigate()
@@ -85,22 +83,6 @@ export default function Login() {
             >
               {loading ? "Signing in..." : "Login"}
             </Button>
-            <div className="flex items-center space-x-2">
-              <Checkbox id="remember" />
-              <Label htmlFor="remember">Remember me</Label>
-            </div>
-            <div className="grid grid-cols-2 gap-2"> 
-              <Button variant="outline" className="w-full">
-                <Github className="mr-2 h-4 w-4">
-                  Github
-                </Github>
-              </Button>
-               <Button variant="outline" className="w-full">
-                <Mail className="mr-2 h-4 w-4">
-                  Google
-                </Mail>
-              </Button>
-            </div>
 
              <p className="text-center text-sm text-muted-foreground">
               Don’t have an account?{" "}
