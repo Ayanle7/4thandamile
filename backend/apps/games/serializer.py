@@ -2,13 +2,30 @@ from rest_framework import serializers
 from apps.games.models import Game
 from apps.games.service import validate_week_matches_game_type, validate_playoff_conferences
 from django.core.exceptions import ValidationError 
+from apps.teams.serializer import TeamSerializer
+from apps.teams.models import Team 
+
 
 class GameSerializer(serializers.ModelSerializer):
+
+    home_team = TeamSerializer(read_only=True)
+    away_team = TeamSerializer(read_only=True)
+    home_team_id = serializers.PrimaryKeyRelatedField(
+        queryset=Team.objects.all(),
+        source='home_team',
+        write_only=True
+    )
+    away_team_id = serializers.PrimaryKeyRelatedField(
+        queryset=Team.objects.all(),
+        source='away_team',
+        write_only=True
+    )
+
 
     class Meta:
         model = Game
         fields = [
-            'id', 'season', 'week', 'home_team', 'away_team',
+            'id', 'season', 'week', 'home_team', 'away_team', 'home_team_id', 'away_team_id', 
             'stadium', 'kickoff', 'home_score', 'away_score', 'status', 'game_type'
         ]
 
