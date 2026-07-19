@@ -4,9 +4,6 @@ import { Button } from "@/components/ui/button"; // Shadcn UI Button
 import { Card, CardContent, CardHeader } from "@/components/ui/card"; // Optional for sections
 import HomeHero from "@/assets/hero.jpg";
 import DivisionAccordion from "@/components/DivisionAccordion";
-import { Separator } from "@radix-ui/react-separator";
-import { cn } from "@/utils/utils";
-
 
 
 type Props = {
