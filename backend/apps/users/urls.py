@@ -10,5 +10,4 @@ urlpatterns = [
     
 ]
 
-# ✅ Append router URLs to the list, don’t overwrite
 urlpatterns += router.urls
