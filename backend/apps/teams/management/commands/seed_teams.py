@@ -123,7 +123,7 @@ class Command(BaseCommand):
             Team(name="Seahawks", abbreviation="SEA", city="Seattle",
                  division=division_map[("NFC", "West")]),
 
-            Team(name="Rams", abbreviation="LAR", city="Los Angeles",
+            Team(name="Rams", abbreviation="LA", city="Los Angeles",
                  division=division_map[("NFC", "West")]),
 
             Team(name="Cardinals", abbreviation="ARI", city="Arizona",

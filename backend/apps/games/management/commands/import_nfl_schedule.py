@@ -1,6 +1,7 @@
 # apps/games/management/commands/import_nfl_schedule.py
 from django.core.management.base import BaseCommand
 import nfl_data_py as nfl
+from apps.teams.models import Team
 
 
 class Command(BaseCommand):
@@ -11,14 +12,27 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         season = options["season"]
+        
+        # 1. Fetch schedule
 
-        self.stdout.write(f"Fetching the {season} NFL schedule...")
+        self.stdout.write(f"Fetching schedule for {season}...")
         schedule = nfl.import_schedules([season])
 
-        self.stdout.write(str(schedule.columns.tolist()))
-        self.stdout.write(f"Game types: {schedule['game_type'].unique().tolist()}")
-        self.stdout.write(f"Game day: {schedule['gameday'].unique().tolist()}")
-        self.stdout.write(f"Home team: {schedule['home_team'].unique().tolist()}")
-        self.stdout.write(self.style.SUCCESS(
-            f"Fetched {len(schedule)} games."
-    ))
+        
+        # 2. Define game_type mapping
+        GAME_TYPE_MAP = { 'REG': 'regular_season', 'WK':'wildcard_weekend', 'DIV': 'divisional_round', 
+                         'CON': 'conference_championship', 'SB': 'super_bowl'}
+        
+        # 3. Track counters (created, skipped)
+        created_games = 0
+        updated_games = 0
+        skipped_games = 0
+       
+        
+        # 4. Loop through each row
+        for _, row in schedule.iterrows():
+            
+            home_team = Team.objects.get(abbreviation=row["home_team"])
+            away_team = Team.objects.get(abbreviation=row["away_team"])
+
+            pass
