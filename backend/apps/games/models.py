@@ -29,10 +29,11 @@ class Game(models.Model):
 
     stadium = models.CharField(max_length=100)
 
-    home_score = models.PositiveIntegerField(default=0)
-    away_score = models.PositiveIntegerField(default=0)
+    home_score = models.PositiveIntegerField(null=True, blank=True)
+    away_score = models.PositiveIntegerField(null=True, blank=True)
 
-    kickoff = models.DateTimeField()
+    kickoff = models.DateTimeField(null=True, blank=True)
+    
 
     status = models.CharField(
         max_length=15,
