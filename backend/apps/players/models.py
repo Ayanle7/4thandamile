@@ -10,22 +10,19 @@ class Player(models.Model):
         WR = "WR", "Wide Receiver"
         TE = "TE", "Tight End"
 
-        OT = "OT", "Offensive Tackle"
-        OG = "OG", "Offensive Guard" 
-        C = "C", "Center"
-
-        EDGE = "EDGE", "Edge Rusher"
-        DT = "DT", "Defensive Tackle"
+        OL = "OL", "Offensive Line"
+        DL = "DL", "Defensive Line"
+    
         LB = "LB", "Linebacker"
-        CB = "CB", "Cornerback"
+        DB = "DB", "Defensive Back"
 
-        S = "S", "Safety"
         K = "K", "Kicker"
         P = "P", "Punter"
         LS = "LS", "Long Snapper"
+        KR = "KR","Kick Returner"
 
-    first_name = models.CharField(max_length=30)
-    last_name = models.CharField(max_length=30)
+    first_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50)
     position = models.CharField(max_length=10, choices=Position.choices)
     team = models.ForeignKey(
     Team,
@@ -35,6 +32,10 @@ class Player(models.Model):
     related_name="players"
     )
     jersey_number = models.PositiveSmallIntegerField(null=True, blank=True)
+    headshot_url = models.URLField(blank=True, null=True)
+    height = models.PositiveSmallIntegerField(blank=True, null=True)
+    college = models.CharField(max_length=255, blank=True, null=True)
+    birth_date = models.DateField(blank=True, null=True)
     is_active = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
@@ -67,6 +68,5 @@ class Player(models.Model):
         self.last_name = self.last_name.strip()
         super().save(*args, **kwargs)
 
-    @property
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.position})"
