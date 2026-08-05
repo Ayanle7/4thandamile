@@ -7,7 +7,6 @@ class PlayerFilter(django_filters.FilterSet):
         field_name="team__abbreviation",
         lookup_expr="iexact"
     )
-    
 
     height = django_filters.NumberFilter()
     birth_date = django_filters.DateFilter()
