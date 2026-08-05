@@ -15,6 +15,6 @@ class PlayerViewSet(viewsets.ModelViewSet):
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     filterset_class = PlayerFilter
 
-    search_fields = ["first_name", "last_name", 'college', 'height', 'birth_date']
-    ordering_fields = ["last_name", "jersey_number", "position",]
+    search_fields = ["first_name", "last_name", 'college']
+    ordering_fields = ["last_name", "jersey_number", "position", "height", "birth_date"]
     ordering = ["last_name", "first_name"]
