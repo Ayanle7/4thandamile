@@ -23,6 +23,8 @@ class Player(models.Model):
 
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
+    nfl_player_id = models.CharField( max_length=50, unique=True, null=True, blank=True
+    )
     position = models.CharField(max_length=10, choices=Position.choices)
     team = models.ForeignKey(
     Team,
