@@ -2,6 +2,7 @@ from django.core.management.base import BaseCommand
 import nfl_data_py as nfl
 from apps.players.models import Player
 import pandas as pd 
+from apps.teams.models import Team
 
 class Command(BaseCommand):
     help = "Imports NFL players"
@@ -23,8 +24,18 @@ class Command(BaseCommand):
         created = 0
         skipped = 0
 
-#        self.stdout.write(f"Skipping {row['player_name']}: team {row['team']} not found")
-#        skipped += 1
+
+        for _, row in rosters.iterrows():
+
+            try:
+                home_team = Team.objects.get(abbreviation=row["home_team"]])
+                away_team = Team.objects.get(abbreviation=row["away_team"])
+
+
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Import complete. Created: {created}, Skipped: {skipped}"
+        ))
 
 
         print(rosters.columns)
@@ -36,5 +47,6 @@ class Command(BaseCommand):
         print(rosters['college'].iloc[0])
         print(rosters['headshot_url'].iloc[0])
         print(rosters['height'].iloc[0])
+        
 
     
