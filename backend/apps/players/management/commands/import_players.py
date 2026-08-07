@@ -20,6 +20,13 @@ class Command(BaseCommand):
             rosters["status"].isin(ACTIVE_STATUSES)
         ]
 
+        created = 0
+        skipped = 0
+
+#        self.stdout.write(f"Skipping {row['player_name']}: team {row['team']} not found")
+#        skipped += 1
+
+
         print(rosters.columns)
         print(rosters["status"].unique())
         print(rosters["position"].unique())
