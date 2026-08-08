@@ -15,38 +15,56 @@ class Command(BaseCommand):
 
         rosters = nfl.import_seasonal_rosters([season])
 
-        ACTIVE_STATUSES = ["ACT", "INA", "RES", "PUP"]
+        ROSTER_STATUSES = ["ACT", "INA", "RES", "PUP"]
 
         rosters = rosters[
-            rosters["status"].isin(ACTIVE_STATUSES)
+            rosters["status"].isin(ROSTER_STATUSES)
         ]
 
         created = 0
         skipped = 0
-
+        updated = 0
 
         for _, row in rosters.iterrows():
 
             try:
-                home_team = Team.objects.get(abbreviation=row["home_team"]])
-                away_team = Team.objects.get(abbreviation=row["away_team"])
+                team = Team.objects.get(abbreviation=row["team"])
+            except Team.DoesNotExist:
+                self.stdout.write(f"Team {row['team']} not found, skipping")
+                skipped +=1
+                continue
 
+            height = int(row['height']) if pd.notna(row['height']) else None
+            birth_date = pd.to_datetime(row['birth_date']).date() if pd.notna(row['birth_date']) else None
+            
+            is_active = row["status"] == "ACT"
 
+            player, created_flag = Player.objects.update_or_create(
+            nfl_player_id=row["player_id"],
+                defaults={
+                    "first_name": row["first_name"],
+                    "last_name": row["last_name"],
+                    "position": row["position"],
+                    "height": height,
+                    "birth_date": birth_date,
+                    "is_active": is_active,
+                    "team": team,
+                    "jersey_number": int(row['jersey_number']) if pd.notna(row['jersey_number']) else None,
+                    "college": row['college'] if pd.notna(row['college']) else None,
+                    "headshot_url": row['headshot_url'] if pd.notna(row['headshot_url']) else None,
+
+                }
+            )
+            if created_flag:
+                created += 1
+            else:
+                updated += 1
 
         self.stdout.write(self.style.SUCCESS(
-            f"Import complete. Created: {created}, Skipped: {skipped}"
+            f"Import complete. Created: {created}, Updated: {updated}, Skipped: {skipped}"
         ))
 
 
-        print(rosters.columns)
-        print(rosters["status"].unique())
-        print(rosters["position"].unique())
-        print(rosters.head())
-        print(rosters['height'].iloc[0])
-        print(rosters['birth_date'].iloc[0])
-        print(rosters['college'].iloc[0])
-        print(rosters['headshot_url'].iloc[0])
-        print(rosters['height'].iloc[0])
         
 
     
