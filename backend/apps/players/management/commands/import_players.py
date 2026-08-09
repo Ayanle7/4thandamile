@@ -21,17 +21,28 @@ class Command(BaseCommand):
             rosters["status"].isin(ROSTER_STATUSES)
         ]
 
+        TEAM_ABBREVIATION_MAP = {
+                        'AZ': 'ARI',
+                    }
+
         created = 0
         skipped = 0
         updated = 0
 
         for _, row in rosters.iterrows():
 
+            team_abbreviation = TEAM_ABBREVIATION_MAP.get(
+                row["team"],
+                row["team"]
+            )
+
             try:
-                team = Team.objects.get(abbreviation=row["team"])
+                team = Team.objects.get(abbreviation=team_abbreviation)
             except Team.DoesNotExist:
-                self.stdout.write(f"Team {row['team']} not found, skipping")
-                skipped +=1
+                self.stdout.write(
+                    f"Team {row['team']} not found, skipping"
+                )
+                skipped += 1
                 continue
 
             height = int(row['height']) if pd.notna(row['height']) else None
@@ -63,6 +74,7 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"Import complete. Created: {created}, Updated: {updated}, Skipped: {skipped}"
         ))
+
 
 
         
