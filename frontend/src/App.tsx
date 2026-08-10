@@ -5,6 +5,8 @@ import Navbar from "@/components/navbar";
 import Home from "@/pages/index";
 import Login from "@/pages/Login";
 import { SelectedPage } from "@/types/types";
+import Schedule from "@/pages/schedule"
+
 
 export default function App() {
   const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
