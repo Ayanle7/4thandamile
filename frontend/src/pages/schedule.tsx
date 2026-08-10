@@ -7,10 +7,18 @@ export default function Schedule() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    getGames().then((data) => {
-      setGames(data)
-      setLoading(false)
-    })
+    const fetchGames = async () => {
+      try {
+        const data = await getGames()
+        setGames(data)
+      } catch (error) {
+        console.error("Failed to fetch games:", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchGames()
   }, [])
 
   if (loading) return <p>Loading...</p>
@@ -19,7 +27,7 @@ export default function Schedule() {
     <div>
       {games.map((game) => (
         <div key={game.id}>
-          {game.home_team} vs {game.away_team}
+          {game.away_team.abbreviation} @ {game.home_team.abbreviation}
         </div>
       ))}
     </div>
