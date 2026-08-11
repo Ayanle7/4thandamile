@@ -8,6 +8,7 @@ import { SelectedPage } from "@/types/types";
 import Schedule from "@/pages/schedule"
 
 
+
 export default function App() {
   const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
   const [isTopOfPage, setIsTopOfPage] = useState<boolean>(true);
@@ -37,6 +38,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home setSelectedPage={setSelectedPage} />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/schedule" element={<Schedule />} />
       </Routes>
     </Router>
   );
