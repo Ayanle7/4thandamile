@@ -6,6 +6,8 @@ from apps.games.models import Game
 from datetime import datetime
 import pandas as pd
 from django.utils import timezone
+import pytz
+
 
 
 class Command(BaseCommand):
@@ -58,8 +60,9 @@ class Command(BaseCommand):
             else:
                 game_date = datetime.strptime(row["gameday"], "%Y-%m-%d").date()
                 game_time = datetime.strptime(row["gametime"], "%H:%M").time()
+                eastern = pytz.timezone('America/New_York')
                 kickoff = datetime.combine(game_date, game_time)
-                kickoff = timezone.make_aware(kickoff)
+                kickoff = eastern.localize(kickoff)
 
             # Determine status
             if pd.isna(row["home_score"]) and pd.isna(row["away_score"]):

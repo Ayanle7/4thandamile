@@ -50,11 +50,6 @@ class Player(models.Model):
             check=Q(jersey_number__gte=0) & Q(jersey_number__lte=99),
             name= "valid_jersey_number"
         ),
-
-        models.UniqueConstraint(
-            fields=["team", "jersey_number"],
-            name="unique_jersey_number_per_team"
-        )
         
 
         ]
