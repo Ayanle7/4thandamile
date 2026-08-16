@@ -28,7 +28,7 @@ const Navbar = ({ isTopofPage, selectedPage, setSelectedPage }: Props) => {
     <nav>
       {/* Fixed navbar at the top of the page */}
       <div
-       className={`${navbarBackground} ${FlexBetween} fixed top-0 z-30 w-full py-1 md:py-0 transition-all duration-300`}
+       className={`${navbarBackground} ${FlexBetween} fixed top-0 z-30 w-full h-20  py-1 md:py-0 transition-all duration-300`}
       >
         <div className={`${FlexBetween} mx-auto w-5/6`}>
           <div className={`${FlexBetween} w-full gap-8`}>
