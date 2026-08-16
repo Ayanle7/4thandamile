@@ -5,11 +5,17 @@ import { getGames } from "@/api/schedules/scheduleApi"
 import { Game } from "@/types/game"
 import { Card } from "@/components/ui/card"
 import { getTeamLogo } from "@/assets/teamLogos"
+import { Team } from "@/types/team"
+import { getTeams } from "@/api/teams/teamApi"
+
 
 export default function Schedule() {
   const [games, setGames] = useState<Game[]>([])
   const [loading, setLoading] = useState(true)
   const [week, setWeek] = useState(1)
+  const [selectedTeam, setSelectedTeam] = useState("")
+  const [selectedConference, setSelectedConference] = useState("")
+  const [teams, setTeams] = useState<Team[]>([])
 
   const weeks = Array.from({ length: 18 }, (_, index) => index + 1)
 
@@ -29,6 +35,34 @@ export default function Schedule() {
 
     fetchGames()
   }, [week])
+
+  const filteredGames = games.filter((game) => {
+  const matchesTeam =
+    !selectedTeam ||
+    game.home_team.abbreviation === selectedTeam ||
+    game.away_team.abbreviation === selectedTeam
+
+  const matchesConference =
+    !selectedConference ||
+    game.home_team.conference === selectedConference ||
+    game.away_team.conference === selectedConference
+
+  return matchesTeam && matchesConference
+  })
+
+  useEffect(() => {
+  const fetchTeams = async () => {
+    try {
+      const data = await getTeams()
+      setTeams(data)
+    } catch (error) {
+      console.error("Failed to fetch teams:", error)
+    }
+  }
+
+  fetchTeams()
+  }, [])
+  
 
   if (loading) {
     return (
@@ -144,7 +178,7 @@ export default function Schedule() {
               </h2>
 
               <p className="text-sm text-gray-500">
-                {games.length} games
+                {filteredGames.length} games
               </p>
             </div>
 
@@ -153,6 +187,8 @@ export default function Schedule() {
 
               {/* Team filter */}
               <select
+                value={selectedTeam}
+                onChange={(event) => setSelectedTeam(event.target.value)}
                 className="
                   rounded-md
                   border
@@ -167,14 +203,18 @@ export default function Schedule() {
                 "
               >
                 <option value="">All Teams</option>
-                <option value="MIN">Minnesota Vikings</option>
-                <option value="GB">Green Bay Packers</option>
-                <option value="CHI">Chicago Bears</option>
-                <option value="DET">Detroit Lions</option>
+                {teams.map((team) => (
+                  <option key={team.id} value={team.abbreviation}>
+                    {team.name}
+                  </option>
+                ))}
+                            
               </select>
 
               {/* Conference filter */}
               <select
+                value={selectedConference}
+                onChange={(event) => setSelectedConference(event.target.value)}
                 className="
                   rounded-md
                   border
@@ -199,7 +239,7 @@ export default function Schedule() {
 
           {/* Fixtures */}
           <div>
-            {games.map((game) => (
+            {filteredGames.map((game) => (
               <div
                 key={game.id}
                 className="
