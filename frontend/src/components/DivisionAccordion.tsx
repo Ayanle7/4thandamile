@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { getDivisions } from "@/api/divisions/divisionApi";
 import { Separator } from "@/components/ui/separator";
-// ✅ Load all logos dynamically
 import { getTeamLogo } from "@/assets/teamLogos";
 
 const DivisionAccordion = () => {

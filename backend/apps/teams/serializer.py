@@ -2,6 +2,10 @@ from rest_framework import serializers
 from apps.teams.models import Team
 
 class TeamSerializer(serializers.ModelSerializer):
+    conference = serializers.CharField(
+        source="division.conference",
+        read_only=True
+    )
 
     class Meta:
         model = Team
@@ -10,7 +14,9 @@ class TeamSerializer(serializers.ModelSerializer):
             'name',
             'abbreviation',
             'city',
-            'division'
+            'division',
+            'conference'
+            
         ]
         read_only_fields = ['id']
 
