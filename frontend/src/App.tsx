@@ -5,7 +5,8 @@ import Navbar from "@/components/navbar";
 import Home from "@/pages/index";
 import Login from "@/pages/Login";
 import { SelectedPage } from "@/types/types";
-import Schedule from "@/pages/schedule/schedule"
+import Schedule from "@/pages/Schedule/Schedule"
+import Division from "./pages/Division/Division";
 
 
 
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/" element={<Home setSelectedPage={setSelectedPage} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/schedule" element={<Schedule />} />
+        <Route path="/division" element={<Division />} />
       </Routes>
     </Router>
   );
