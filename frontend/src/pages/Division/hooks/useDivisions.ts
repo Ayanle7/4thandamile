@@ -15,6 +15,7 @@ export function useDivisions() {
         setError(null)
 
         const data = await getDivisions()
+
         setDivisions(data.results)
       } catch (error) {
         console.error("Failed to load divisions:", error)
