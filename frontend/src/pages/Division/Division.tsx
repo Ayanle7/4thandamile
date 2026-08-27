@@ -1,5 +1,7 @@
 import { useState } from "react"
 
+import { Card } from "@/components/ui/card"
+
 import ConferenceTabs from "./components/ConferenceTabs"
 import DivisionTabs from "./components/DivisionTabs"
 import StandingsTable from "./components/StandingsTable"
@@ -12,15 +14,28 @@ export default function Division() {
   const [activeDivision, setActiveDivision] = useState("North")
 
   if (loading) {
-    return <div>Loading standings...</div>
+    return (
+      <main className="min-h-screen bg-gray-200 px-4 pt-24">
+        <p className="text-center">
+          Loading standings...
+        </p>
+      </main>
+    )
   }
 
   if (error) {
-    return <div>{error}</div>
+    return (
+      <main className="min-h-screen bg-gray-200 px-4 pt-24">
+        <p className="text-center">
+          {error}
+        </p>
+      </main>
+    )
   }
 
   const conferenceDivisions = divisions.filter(
-    (division) => division.conference === activeConference
+    (division) =>
+      division.conference === activeConference
   )
 
   const divisionNames = conferenceDivisions.map(
@@ -28,27 +43,58 @@ export default function Division() {
   )
 
   const selectedDivision = conferenceDivisions.find(
-    (division) => division.region === activeDivision
+    (division) =>
+      division.region === activeDivision
   )
 
   return (
-    <main>
-      <h1>Division Standings</h1>
+    <main className="min-h-screen bg-gray-200 px-4 pt-24 pb-12">
+      <div className="mx-auto w-full max-w-5xl min-h-[500px] p-10">
 
-      <ConferenceTabs
-        activeConference={activeConference}
-        onConferenceChange={setActiveConference}
-      />
+        {/* Page heading */}
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold">
+            Division Standings
+          </h1>
 
-      <DivisionTabs
-        divisions={divisionNames}
-        activeDivision={activeDivision}
-        onDivisionChange={setActiveDivision}
-      />
+          <p className="mt-2 text-gray-600">
+            View NFL standings by conference and division.
+          </p>
+        </div>
 
-      {selectedDivision && (
-        <StandingsTable teams={selectedDivision.teams} />
-      )}
+        {/* Main card */}
+        <Card className="overflow-hidden bg-white shadow-lg">
+
+         <ConferenceTabs
+            activeConference={activeConference}
+            onConferenceChange={setActiveConference}
+          />
+
+          <DivisionTabs
+            divisions={divisionNames}
+            activeDivision={activeDivision}
+            onDivisionChange={setActiveDivision}
+          />
+
+          <div className="p-6">
+
+            {selectedDivision && (
+              <>
+                <h2 className="mb-5 text-center text-xl font-bold">
+                  {activeConference} {activeDivision}
+                </h2>
+
+                <StandingsTable
+                  teams={selectedDivision.teams}
+                />
+              </>
+            )}
+
+          </div>
+
+        </Card>
+
+      </div>
     </main>
   )
 }
