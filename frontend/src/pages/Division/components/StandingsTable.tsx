@@ -1,5 +1,5 @@
-import { getTeamLogo } from "@/assets/teamLogos"
 import { DivisionTeam } from "@/types/division"
+import { getTeamLogo } from "@/assets/teamLogos"
 
 type StandingsTableProps = {
   teams: DivisionTeam[]
@@ -9,9 +9,9 @@ export default function StandingsTable({
   teams,
 }: StandingsTableProps) {
   return (
-    <div className="overflow-hidden rounded-lg border bg-white">
-      {/* Table header */}
-      <div className="grid grid-cols-[1fr_80px_80px] border-b bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-500">
+    <div className="overflow-hidden rounded-lg border">
+      {/* Header */}
+      <div className="grid grid-cols-[1fr_60px_60px] border-b bg-gray-50 px-4 py-3 text-sm font-semibold">
         <span>Team</span>
         <span className="text-center">W</span>
         <span className="text-center">L</span>
@@ -21,16 +21,7 @@ export default function StandingsTable({
       {teams.map((team) => (
         <div
           key={team.name}
-          className="
-            grid
-            grid-cols-[1fr_80px_80px]
-            items-center
-            border-b
-            px-4
-            py-3
-            last:border-b-0
-            hover:bg-gray-50
-          "
+          className="grid grid-cols-[1fr_60px_60px] items-center border-b px-4 py-3 last:border-b-0"
         >
           <div className="flex items-center gap-3">
             <img
@@ -39,16 +30,16 @@ export default function StandingsTable({
               className="h-8 w-8 object-contain"
             />
 
-            <span className="font-medium">
+            <span className="text-sm font-semibold">
               {team.name}
             </span>
           </div>
 
-          <span className="text-center font-semibold">
+          <span className="text-center text-sm">
             {team.wins}
           </span>
 
-          <span className="text-center font-semibold">
+          <span className="text-center text-sm">
             {team.losses}
           </span>
         </div>
