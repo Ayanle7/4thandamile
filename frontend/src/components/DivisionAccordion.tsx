@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { getDivisions } from "@/api/divisions/divisionApi";
 import { Separator } from "@/components/ui/separator";
 import { getTeamLogo } from "@/assets/teamLogos";
+import { Division } from "@/types/division"
+
 
 const DivisionAccordion = () => {
   const [activeConference, setActiveConference] = useState<string | null>(null);
@@ -98,7 +100,7 @@ const DivisionAccordion = () => {
 
       {/* Conference view */}
       {activeConference && (
-        <div className="relative bg-white rounded-3xl shadow-xl p-8 max-w-3xl mx-auto transition-all duration-500">
+        <div className="relative bg-white rounded-3xl shadow-xl p-8 max-w-3xl mx-auto">
           {/* Back Button */}
           <button
             onClick={() => setActiveConference(null)}
@@ -178,4 +180,3 @@ const DivisionAccordion = () => {
   );
 };
 
-export default DivisionAccordion;
