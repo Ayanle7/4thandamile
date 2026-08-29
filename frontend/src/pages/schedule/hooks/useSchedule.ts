@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { getGames } from "@/api/schedules/scheduleApi"
+import { getGames } from "@/api/schedules/schedulesApi"
 import { Game } from "@/types/game"
 
 export function useSchedule(week: number) {

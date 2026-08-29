@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { getTeams } from "@/api/teams/teamApi"
+import { getTeams } from "@/api/teams/teamsApi"
 import { Team } from "@/types/team"
 
 export function useTeams() {

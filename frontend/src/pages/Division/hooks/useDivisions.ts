@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { getDivisions } from "@/api/divisions/divisionApi"
+import { getDivisions } from "@/api/divisions/divisionsApi"
 import { Division } from "@/types/division"
 
 export function useDivisions() {
