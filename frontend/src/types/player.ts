@@ -1,6 +1,7 @@
 import { Team } from "./team"
 
 export interface Player {
+  id: number
   position: string
   first_name: string
   last_name: string
