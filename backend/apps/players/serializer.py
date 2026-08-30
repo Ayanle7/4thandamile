@@ -1,7 +1,9 @@
 from rest_framework import serializers
 from apps.players.models import Player
+from apps.teams.serializer import TeamSerializer
 
 class PlayerSerializer(serializers.ModelSerializer):
+    team = TeamSerializer(read_only=True)
     class Meta:
         model = Player
         fields = ['id', 'first_name', 'last_name', 'position', 'team', 'is_active', 'jersey_number', 
