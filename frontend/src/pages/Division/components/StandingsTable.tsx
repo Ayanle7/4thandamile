@@ -1,5 +1,7 @@
 import { DivisionTeam } from "@/types/division"
 import { getTeamLogo } from "@/assets/teamLogos"
+import { Link } from "react-router-dom"
+
 
 type StandingsTableProps = {
   teams: DivisionTeam[]
@@ -23,7 +25,10 @@ export default function StandingsTable({
           key={team.name}
           className="grid grid-cols-[1fr_60px_60px] items-center border-b px-4 py-3 last:border-b-0"
         >
-          <div className="flex items-center gap-3">
+         <Link
+            to={`/teams/${team.abbreviation.toLowerCase()}`}
+            className="flex items-center gap-3 transition-opacity hover:opacity-70"
+          >
             <img
               src={getTeamLogo(team.name)}
               alt={team.name}
@@ -33,7 +38,7 @@ export default function StandingsTable({
             <span className="text-sm font-semibold">
               {team.name}
             </span>
-          </div>
+          </Link>
 
           <span className="text-center text-sm">
             {team.wins}

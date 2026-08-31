@@ -3,6 +3,7 @@ import { Player } from "@/types/player"
 
 interface GetPlayersParams {
   page?: number
+  page_size?: number
   team?: string
   position?: string
   status?: string
@@ -17,6 +18,7 @@ interface PlayersResponse {
 
 export const getPlayers = async ({
   page = 1,
+  page_size,
   team = "",
   position = "",
   status = "",
@@ -24,6 +26,7 @@ export const getPlayers = async ({
   const response = await api.get("/players/", {
     params: {
       page,
+      page_size,
       team: team || undefined,
       position: position || undefined,
       status: status || undefined,

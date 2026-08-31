@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
 
 import { Player } from "@/types/player"
@@ -8,6 +9,8 @@ interface PlayerCardProps {
 }
 
 export default function PlayerCard({ player }: PlayerCardProps) {
+  const [imageLoaded, setImageLoaded] = useState(false)
+
   return (
     <Link
       to={`/players/${player.id}`}
@@ -56,7 +59,7 @@ export default function PlayerCard({ player }: PlayerCardProps) {
           </div>
         </div>
 
-        {/* Team logo badge */}
+        {/* Team logo */}
         {player.team && (
           <div className="absolute right-4 top-4 z-10">
             <div
@@ -86,6 +89,7 @@ export default function PlayerCard({ player }: PlayerCardProps) {
         {/* Player headshot */}
         <div
           className="
+            relative
             flex
             h-64
             items-end
@@ -94,18 +98,29 @@ export default function PlayerCard({ player }: PlayerCardProps) {
             pt-10
           "
         >
+          {/* Loading state */}
+          {!imageLoaded && player.headshot_url && (
+            <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
+              Loading...
+            </div>
+          )}
+
           {player.headshot_url ? (
             <img
               src={player.headshot_url}
               alt={`${player.first_name} ${player.last_name}`}
-              className="
+              loading="lazy"
+              decoding="async"
+              onLoad={() => setImageLoaded(true)}
+              className={`
                 h-full
                 max-w-full
                 object-contain
-                transition-transform
+                transition-opacity
                 duration-300
+                ${imageLoaded ? "opacity-100" : "opacity-0"}
                 group-hover:scale-105
-              "
+              `}
             />
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-gray-400">
@@ -132,17 +147,13 @@ export default function PlayerCard({ player }: PlayerCardProps) {
           {/* Additional information */}
           <div className="mt-3 space-y-1 text-sm text-gray-600">
 
+            {/* College */}
             {player.college && (
               <p>
-                <span className="font-medium">College:</span>{" "}
+                <span className="font-medium">
+                  College:
+                </span>{" "}
                 {player.college}
-              </p>
-            )}
-
-            {player.height !== null && (
-              <p>
-                <span className="font-medium">Height:</span>{" "}
-                {player.height} cm
               </p>
             )}
 

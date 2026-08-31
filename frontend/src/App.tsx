@@ -8,6 +8,7 @@ import { SelectedPage } from "@/types/types";
 import Schedule from "@/pages/Schedule/Schedule"
 import Division from "./pages/Division/Division"
 import Player from "./pages/Players/Player";
+import Team from "@/pages/Teams/Team"
 
 export default function App() {
   const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/division" element={<Division />} />
         <Route path="/players" element={<Player />} />
+        <Route path="/teams/:teamAbbreviation" element={<Team />} />
       </Routes>
     </Router>
   );
