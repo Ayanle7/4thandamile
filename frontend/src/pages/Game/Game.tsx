@@ -6,7 +6,7 @@ import TeamSelector from "./components/TeamSelector"
 import GameStats from "./components/GameStats"
 
 import { useGame } from "./hooks/useGame"
-import { useGameStats } from "./components/useGameStats"
+import { useGameStats } from "./hooks/useGameStats"
 
 export default function Game() {
   const { gameId } = useParams()
