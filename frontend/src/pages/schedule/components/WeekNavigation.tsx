@@ -15,7 +15,7 @@ export default function WeekNavigation({
   )
 
   return (
-    <div className="flex items-center border-b">
+    <div className="flex items-center border-b scrollbar-hide">
 
       {/* Previous */}
       <button
