@@ -19,20 +19,21 @@ export default function GameCard({ game }: Props) {
         justify-center
         gap-1
         border-b
+        border-slate-700
+        bg-slate-800
         px-4
-        py-4
+        py-5
         transition-colors
         last:border-b-0
-        hover:bg-gray-100
+        hover:bg-slate-700
       "
     >
-
       {/* Matchup */}
       <div className="flex items-center justify-center gap-4">
 
         {/* Away */}
         <div className="flex w-32 items-center justify-end gap-3">
-          <span className="text-sm font-semibold">
+          <span className="text-sm font-semibold text-white">
             {game.away_team.abbreviation}
           </span>
 
@@ -44,7 +45,7 @@ export default function GameCard({ game }: Props) {
         </div>
 
         {/* @ */}
-        <span className="text-sm font-bold text-gray-400">
+        <span className="text-sm font-bold text-orange-500">
           @
         </span>
 
@@ -56,7 +57,7 @@ export default function GameCard({ game }: Props) {
             className="h-8 w-8 object-contain"
           />
 
-          <span className="text-sm font-semibold">
+          <span className="text-sm font-semibold text-white">
             {game.home_team.abbreviation}
           </span>
         </div>
@@ -64,7 +65,7 @@ export default function GameCard({ game }: Props) {
       </div>
 
       {/* Date */}
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-slate-400">
         {kickoff.toLocaleDateString("en-US", {
           weekday: "short",
           month: "short",
@@ -73,13 +74,12 @@ export default function GameCard({ game }: Props) {
       </p>
 
       {/* Time */}
-      <p className="text-xs font-medium text-gray-600">
+      <p className="text-xs font-medium text-slate-300">
         {kickoff.toLocaleTimeString("en-US", {
           hour: "numeric",
           minute: "2-digit",
         })}
       </p>
-
     </div>
   )
 }
