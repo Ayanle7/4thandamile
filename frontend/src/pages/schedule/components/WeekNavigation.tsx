@@ -15,7 +15,7 @@ export default function WeekNavigation({
   )
 
   return (
-    <div className="flex items-center border-b scrollbar-hide">
+    <div className="flex items-center border-b border-slate-700 bg-slate-900">
 
       {/* Previous */}
       <button
@@ -28,11 +28,14 @@ export default function WeekNavigation({
           flex
           h-12
           w-12
+          cursor-pointer
           shrink-0
           items-center
           justify-center
+          text-slate-400
           transition-colors
-          hover:bg-gray-100
+          hover:bg-slate-800
+          hover:text-white
           disabled:cursor-not-allowed
           disabled:opacity-30
         "
@@ -41,12 +44,13 @@ export default function WeekNavigation({
       </button>
 
       {/* Weeks */}
-      <div className="flex flex-1 overflow-x-auto">
+      <div className="flex flex-1 overflow-x-auto scrollbar-hide">
         {weeks.map((weekNumber) => (
           <button
             key={weekNumber}
             onClick={() => setWeek(weekNumber)}
             className={`
+              cursor-pointer
               whitespace-nowrap
               px-4
               py-4
@@ -55,8 +59,8 @@ export default function WeekNavigation({
               transition-colors
               ${
                 week === weekNumber
-                  ? "border-b-2 border-black text-black"
-                  : "text-gray-500 hover:text-black"
+                  ? "border-b-2 border-orange-500 text-orange-500"
+                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
               }
             `}
           >
@@ -77,10 +81,13 @@ export default function WeekNavigation({
           h-12
           w-12
           shrink-0
+          cursor-pointer
           items-center
           justify-center
+          text-slate-400
           transition-colors
-          hover:bg-gray-100
+          hover:bg-slate-800
+          hover:text-white
           disabled:cursor-not-allowed
           disabled:opacity-30
         "
