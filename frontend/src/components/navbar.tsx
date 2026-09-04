@@ -1,126 +1,176 @@
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
-import Logo from "@/assets/Logo.png";
-import Link from "@/components/Link";
-import { SelectedPage } from "@/types/types";
-import useMediaQuery from "@/hooks/useMediaQuery";
-import { useState } from "react";
-import ActionButton from "@/components/ActionButton";
+import { useState } from "react"
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid"
+
+import Logo from "@/assets/Logo.png"
+import ActionButton from "@/components/ActionButton"
+import Link from "@/components/Link"
+import useMediaQuery from "@/hooks/useMediaQuery"
+import { SelectedPage } from "@/types/types"
 
 type Props = {
-  isTopofPage: boolean;
-  selectedPage: SelectedPage;
-  setSelectedPage: (value: SelectedPage) => void;
-};
+  isTopofPage: boolean
+  selectedPage: SelectedPage
+  setSelectedPage: (value: SelectedPage) => void
+}
 
 const Navbar = ({ isTopofPage, selectedPage, setSelectedPage }: Props) => {
-  const FlexBetween = "flex items-center justify-between";
-  const [isMenuToggled, setIsMenuToggled] = useState<boolean>(false);
+  const [isMenuToggled, setIsMenuToggled] = useState<boolean>(false)
+  const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)")
 
-  const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
-
-  // Background + colour behavior
-  const navbarBackground = isTopofPage
-    ? "bg-transparent"
-    : "bg-black/80 backdrop-blur-md";
-  const linkColor = isTopofPage ? "text-white" : "text-gray-800";
+  const navLinks = ["Home", "Schedule", "Division", "Contact Us"] as const
 
   return (
-    <nav>
-      {/* Fixed navbar at the top of the page */}
-      <div
-       className={`${navbarBackground} ${FlexBetween} fixed top-0 z-30 w-full h-20  py-1 md:py-0 transition-all duration-300`}
+    <nav className="font-sans">
+      {/* Main Sticky Container */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-out ${
+          isTopofPage
+            ? "bg-transparent py-5"
+            : "bg-slate-950/85 py-3 backdrop-blur-xl border-b border-slate-800/60 shadow-xl"
+        }`}
       >
-        <div className={`${FlexBetween} mx-auto w-5/6`}>
-          <div className={`${FlexBetween} w-full gap-8`}>
-            {/* LEFT SIDE: Logo */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-8">
             
-            <img alt="logo" src={Logo} className="h-28 md:h-28 w-auto" />
+            {/* 1. ENLARGED LOGO */}
+            <div className="flex shrink-0 items-center">
+              <a
+                href="#home"
+                onClick={() => setSelectedPage(SelectedPage.Home)}
+                className="group flex items-center transition-transform active:scale-95"
+              >
+                <img
+                  alt="logo"
+                  src={Logo}
+                  /* Increased height from h-10 to h-14 (mobile) / h-16 (desktop) */
+                  className="h-14 md:h-16 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
+                />
+              </a>
+            </div>
 
-            {/* RIGHT SIDE */}
+            {/* 2. DESKTOP NAVIGATION (CENTER & RIGHT) */}
             {isAboveMediumScreens ? (
-              <div className={`${FlexBetween} w-full`}>
-                {/* Nav Links */}
-                <div className={`${FlexBetween} gap-8 text-sm ${linkColor}`}>
-                  <Link
-                    page="Home"
-                    selectedPage={selectedPage}
-                    setSelectedPage={setSelectedPage}
-                  />
-                  <Link
-                    page="Schedule"
-                    selectedPage={selectedPage}
-                    setSelectedPage={setSelectedPage}
-                  />
-                  <Link
-                    page="Division"
-                    selectedPage={selectedPage}
-                    setSelectedPage={setSelectedPage}
-                  />
-                  <Link
-                    page="Contact Us"
-                    selectedPage={selectedPage}
-                    setSelectedPage={setSelectedPage}
-                  />
+              <div className="flex flex-1 items-center justify-between">
+                
+                {/* Floating Centered Nav Links Pill */}
+                <div className="mx-auto flex items-center gap-1 rounded-full border border-slate-800/90 bg-slate-900/80 px-6 py-2 shadow-inner backdrop-blur-md">
+                  {navLinks.map((page) => (
+                    <div
+                      key={page}
+                      className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-300 transition-colors hover:text-orange-500"
+                    >
+                      <Link
+                        page={page}
+                        selectedPage={selectedPage}
+                        setSelectedPage={setSelectedPage}
+                      />
+                    </div>
+                  ))}
                 </div>
 
-                {/* Auth Buttons */}
-                <div className={`${FlexBetween} gap-6 text-sm ${linkColor}`}>
-                  <p className="cursor-pointer">Sign In</p>
-                  <ActionButton setSelectedPage={setSelectedPage}>
-                    Register
-                  </ActionButton>
+                {/* Right Action Buttons */}
+                <div className="flex items-center gap-6">
+                  <button
+                    type="button"
+                    className="text-xs font-bold uppercase tracking-wider text-slate-300 transition-colors hover:text-white"
+                  >
+                    Sign In
+                  </button>
+
+                  <div className="transition-transform duration-200 hover:scale-105 active:scale-95">
+                    <ActionButton setSelectedPage={setSelectedPage}>
+                      Register
+                    </ActionButton>
+                  </div>
                 </div>
+
               </div>
             ) : (
-              // Mobile hamburger
+              /* MOBILE HAMBURGER BUTTON */
               <button
-                className="rounded-full bg-yellow-500 p-2"
+                type="button"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-slate-200 transition hover:bg-slate-800 hover:text-white active:scale-95"
                 onClick={() => setIsMenuToggled(!isMenuToggled)}
+                aria-label="Toggle Menu"
               >
-                <Bars3Icon className="h-6 w-6 text-white" />
+                <Bars3Icon className="h-7 w-7" />
               </button>
             )}
+
           </div>
         </div>
-      </div>
+      </header>
 
-      {/*  MOBILE MENU */}
-      {!isAboveMediumScreens && isMenuToggled && (
-        <div className="fixed right-0 bottom-0 z-40 h-full w-[300px] bg-gray-900 text-white drop-shadow-xl transition-transform">
-          {/* CLOSE ICON */}
-          <div className="flex justify-end p-12">
-            <button onClick={() => setIsMenuToggled(!isMenuToggled)}>
-              <XMarkIcon className="h-6 w-6 text-gray-300" />
-            </button>
-          </div>
+      {/* 3. MOBILE MENU SLIDE-OVER DRAWER */}
+      {!isAboveMediumScreens && (
+        <>
+          {/* Backdrop */}
+          <div
+            onClick={() => setIsMenuToggled(false)}
+            className={`fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md transition-opacity duration-300 ${
+              isMenuToggled
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
+          />
 
-          {/* MENU ITEMS */}
-          <div className="ml-[25%] flex flex-col gap-10 text-2xl">
-            <Link
-              page="Home"
-              selectedPage={selectedPage}
-              setSelectedPage={setSelectedPage}
-            />
-            <Link
-              page="Schedule"
-              selectedPage={selectedPage}
-              setSelectedPage={setSelectedPage}
-            />
-            <Link
-              page="Division"
-              selectedPage={selectedPage}
-              setSelectedPage={setSelectedPage}
-            />
-            <Link
-              page="Contact Us"
-              selectedPage={selectedPage}
-              setSelectedPage={setSelectedPage}
-            />
-          </div>
-        </div>
+          {/* Side Drawer */}
+          <aside
+            className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col border-l border-slate-800/80 bg-slate-950 px-6 py-6 text-white shadow-2xl transition-transform duration-300 ease-in-out ${
+              isMenuToggled ? "translate-x-0" : "translate-x-full"
+            }`}
+          >
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between border-b border-slate-800/80 pb-6">
+              <img alt="logo" src={Logo} className="h-12 w-auto object-contain" />
+
+              <button
+                type="button"
+                onClick={() => setIsMenuToggled(false)}
+                className="rounded-xl border border-slate-800 p-2.5 text-slate-400 transition hover:bg-slate-900 hover:text-white"
+                aria-label="Close menu"
+              >
+                <XMarkIcon className="h-6 w-6" />
+              </button>
+            </div>
+
+            {/* Mobile Nav Links */}
+            <div className="flex flex-1 flex-col gap-6 py-8">
+              {navLinks.map((page) => (
+                <div
+                  key={page}
+                  onClick={() => setIsMenuToggled(false)}
+                  className="rounded-xl px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-slate-300 transition hover:bg-slate-900 hover:text-orange-500"
+                >
+                  <Link
+                    page={page}
+                    selectedPage={selectedPage}
+                    setSelectedPage={setSelectedPage}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Mobile Footer Buttons */}
+            <div className="flex flex-col gap-3 border-t border-slate-800/80 pt-6">
+              <button
+                type="button"
+                className="w-full rounded-xl border border-slate-800 bg-slate-900 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-slate-200 transition hover:bg-slate-800 hover:text-white"
+              >
+                Sign In
+              </button>
+
+              <div onClick={() => setIsMenuToggled(false)} className="w-full">
+                <ActionButton setSelectedPage={setSelectedPage}>
+                  Register
+                </ActionButton>
+              </div>
+            </div>
+          </aside>
+        </>
       )}
     </nav>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar
