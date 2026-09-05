@@ -1,8 +1,9 @@
 export enum SelectedPage {
   Home = "home",
   Schedule = "schedule",
-  Divisions = "divisions",  // plural to match /divisions/ route
+  Divisions = "divisions", 
   Teams = "teams",
+  Rosters = "Rosters",
   Players = "players",
   Game = "game"
 }

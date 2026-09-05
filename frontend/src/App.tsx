@@ -2,17 +2,22 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Navbar from "@/components/navbar";
+import Footer from "@/components/Footer";
+
 import Home from "@/pages/index";
 import Login from "@/pages/Login";
+import Schedule from "@/pages/Schedule/Schedule";
+import Division from "@/pages/Division/Division";
+import Player from "@/pages/Players/Player";
+import Team from "@/pages/Teams/Team";
+import Game from "@/pages/Game/Game";
+
 import { SelectedPage } from "@/types/types";
-import Schedule from "@/pages/Schedule/Schedule"
-import Division from "./pages/Division/Division"
-import Player from "./pages/Players/Player";
-import Team from "@/pages/Teams/Team"
-import Game from "./pages/Game/Game";
 
 export default function App() {
-  const [selectedPage, setSelectedPage] = useState<SelectedPage>(SelectedPage.Home);
+  const [selectedPage, setSelectedPage] = useState<SelectedPage>(
+    SelectedPage.Home
+  );
   const [isTopOfPage, setIsTopOfPage] = useState<boolean>(true);
 
   useEffect(() => {
@@ -26,6 +31,7 @@ export default function App() {
     };
 
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -38,7 +44,10 @@ export default function App() {
       />
 
       <Routes>
-        <Route path="/" element={<Home setSelectedPage={setSelectedPage} />} />
+        <Route
+          path="/"
+          element={<Home setSelectedPage={setSelectedPage} />}
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/division" element={<Division />} />
@@ -46,6 +55,8 @@ export default function App() {
         <Route path="/teams/:teamAbbreviation" element={<Team />} />
         <Route path="/games/:gameId" element={<Game />} />
       </Routes>
+
+      <Footer />
     </Router>
   );
 }
