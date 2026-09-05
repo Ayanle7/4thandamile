@@ -1,36 +1,54 @@
-import AnchorLink from "react-anchor-link-smooth-scroll";
-import { SelectedPage } from "@/types/types";
+import { Link as RouterLink, useLocation } from "react-router-dom"
+import { SelectedPage } from "@/types/types"
 
-// Props define what data this Link component needs
 type Props = {
-  page: string; // The text of the link (e.g., "Home")
-  selectedPage: SelectedPage; // The current active page
-  setSelectedPage: (value: SelectedPage) => void; // Function to update the active page
-};
-
-function Link({ page, selectedPage, setSelectedPage }: Props) {
-  // Convert page name to lowercase and remove spaces (for smooth-scroll target IDs)
-  const lowerCasePage = page.toLowerCase().replace(/ /g, "") as SelectedPage;
-
-  return (
-    <AnchorLink
-      // Smooth-scroll target (must match section IDs, e.g., <section id="home">)
-      href={`#${lowerCasePage}`}
-
-      // Update selected page state when clicked
-      onClick={() => setSelectedPage(lowerCasePage)}
-
-      // Apply "active" style if this is the currently selected page
-     className={`${
-      selectedPage === lowerCasePage
-          ? "text-yellow-400"   // active link color
-          : "text-white"         // default color
-      } transition duration-300 hover:text-yellow-500`}
-    >
-      {/* Display link text */}
-      {page}
-    </AnchorLink>
-  );
+  page: SelectedPage
+  setSelectedPage: (value: SelectedPage) => void
 }
 
-export default Link;
+const Link = ({ page, setSelectedPage }: Props) => {
+  const location = useLocation()
+
+  const routes: Record<SelectedPage, string> = {
+    Home: "/",
+    Schedule: "/schedule",
+    Division: "/division",
+    Rosters: "/teams/min",
+    "Contact Us": "/contact",
+  }
+
+  const path = routes[page]
+
+  const isSelected =
+    page === "Rosters"
+      ? location.pathname.startsWith("/teams/")
+      : location.pathname === path
+
+  return (
+    <RouterLink
+      to={path}
+      onClick={() => setSelectedPage(page)}
+      className={`
+        cursor-pointer
+        rounded-lg
+        px-5
+        py-3
+        text-xs
+        font-bold
+        uppercase
+        tracking-wider
+        transition-all
+        duration-200
+        ${
+          isSelected
+            ? "bg-white text-slate-950 shadow-sm"
+            : "text-slate-300 hover:bg-slate-800 hover:text-white"
+        }
+      `}
+    >
+      {page}
+    </RouterLink>
+  )
+}
+
+export default Link
