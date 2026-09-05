@@ -99,7 +99,7 @@ export default function ScheduleFilters({
           <span>
             {selectedTeams.length > 0
               ? `${selectedTeams.length} selected`
-              : "Clubs"}
+              : "Teams"}
           </span>
 
           <ChevronRight className="h-4 w-4 text-slate-400" />
@@ -168,7 +168,7 @@ export default function ScheduleFilters({
             </button>
 
             <h2 className="text-lg font-bold">
-              Select Clubs
+              Select Teams
             </h2>
           </div>
 
@@ -219,7 +219,7 @@ export default function ScheduleFilters({
         {/* Conference controls */}
         <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
           <span className="text-sm text-slate-400">
-            {conferenceTeams.length} clubs
+            {conferenceTeams.length} Teams
           </span>
 
           <div className="flex gap-2">
