@@ -1,4 +1,5 @@
 import { Team } from "./team"
+import { RosterStatus } from "./roster"
 
 export interface Player {
   id: number
@@ -12,4 +13,5 @@ export interface Player {
   birth_date: string | null
   college: string | null
   is_active: boolean
+  roster_status: RosterStatus
 }
