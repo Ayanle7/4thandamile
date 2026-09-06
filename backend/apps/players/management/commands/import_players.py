@@ -20,10 +20,8 @@ class Command(BaseCommand):
 
         rosters = nfl.import_seasonal_rosters([season])
 
-        ROSTER_STATUSES = ["ACT", "INA", "RES", "PUP"]
-
         rosters = rosters[
-            rosters["status"].isin(ROSTER_STATUSES)
+            rosters["status"].notna()
         ]
 
         TEAM_ABBREVIATION_MAP = {
@@ -95,6 +93,7 @@ class Command(BaseCommand):
                     "height": height,
                     "birth_date": birth_date,
                     "is_active": is_active,
+                    "roster_status": row["status"],
                     "team": team,
                     "jersey_number": jersey_number,
                     "college": (
@@ -115,28 +114,16 @@ class Command(BaseCommand):
             else:
                 updated += 1
 
-        # Players no longer present in this roster dataset
-        missing_players = Player.objects.exclude(
-            nfl_player_id__in=imported_player_ids
-        )
-
-        deactivated = missing_players.update(
-            is_active=False,
-            team=None,
-        )
-
         self.stdout.write(
             self.style.SUCCESS(
                 f"Sync complete. "
                 f"Created: {created}, "
                 f"Updated: {updated}, "
-                f"Deactivated: {deactivated}, "
                 f"Skipped: {skipped}"
             )
         )
 
-
-
-        
-
+        self.stdout.write(
+            str(rosters["status"].value_counts())
+        )
     
