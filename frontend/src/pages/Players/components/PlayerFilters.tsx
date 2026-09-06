@@ -99,7 +99,10 @@ export default function PlayerFilters({
         "
       >
         
-        <option value="active">Active</option>
+        <option value="active">Active Roster</option>
+        <option value="ir">Injured Reserve</option>
+        <option value="practice">Practice Squad</option>
+        <option value="">All Players</option>
         
       </select>
 

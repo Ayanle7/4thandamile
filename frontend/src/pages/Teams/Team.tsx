@@ -60,7 +60,9 @@ export default function Team() {
             </p>
           </div>
 
-          <TeamRoster players={players} />
+          <TeamRoster
+            players={players} 
+          />
         </div>
 
       </div>

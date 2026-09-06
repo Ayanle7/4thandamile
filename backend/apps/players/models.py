@@ -21,6 +21,12 @@ class Player(models.Model):
         LS = "LS", "Long Snapper"
         KR = "KR","Kick Returner"
 
+    class RosterStatus(models.TextChoices):
+        ACTIVE = "ACT", "Active Roster"
+        INACTIVE = "INA", "Inactive"
+        RESERVE = "RES", "Injured Reserve"
+        PUP = "PUP", "Physically Unable to Perform"
+
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     nfl_player_id = models.CharField( max_length=50, unique=True, null=True, blank=True
@@ -41,6 +47,13 @@ class Player(models.Model):
     is_active = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+    roster_status = models.CharField(
+    max_length=10,
+    choices=RosterStatus.choices,
+    default=RosterStatus.ACTIVE,
+    )
+
+   
 
     class Meta: 
         db_table = 'nfl_players'
