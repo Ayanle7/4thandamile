@@ -23,4 +23,4 @@ images
 .us-bank.webp
 
 backend/test_divisions.py
-
+backend/media/

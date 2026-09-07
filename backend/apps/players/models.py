@@ -41,6 +41,11 @@ class Player(models.Model):
     )
     jersey_number = models.PositiveSmallIntegerField(null=True, blank=True)
     headshot_url = models.URLField(blank=True, null=True)
+    local_headshot = models.ImageField(
+        upload_to="player_headshots/",
+        blank=True,
+        null=True,
+    )
     height = models.PositiveSmallIntegerField(blank=True, null=True)
     college = models.CharField(max_length=255, blank=True, null=True)
     birth_date = models.DateField(blank=True, null=True)

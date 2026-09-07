@@ -1,8 +1,9 @@
 import { useState } from "react"
+import { Sword, Shield, Zap, UserX } from "lucide-react"
 
 import { Player } from "@/types/player"
 import { RosterStatus } from "@/types/roster"
-import PlayerGrid from "@/pages/Players/components/PlayerGrid"
+import RosterPlayerList from "./RosterPlayerList"
 
 interface TeamRosterProps {
   players: Player[]
@@ -22,7 +23,7 @@ const rosterTabs: {
   },
   {
     status: "PUP",
-    label: "PUP",
+    label: "PUP List",
   },
   {
     status: "DEV",
@@ -30,20 +31,15 @@ const rosterTabs: {
   },
 ]
 
-export default function TeamRoster({
-  players,
-}: TeamRosterProps) {
-  const [selectedStatus, setSelectedStatus] =
-    useState<RosterStatus>("ACT")
+export default function TeamRoster({ players }: TeamRosterProps) {
+  const [selectedStatus, setSelectedStatus] = useState<RosterStatus>("ACT")
 
   const filteredPlayers = players.filter(
     (player) => player.roster_status === selectedStatus
   )
 
   const offense = filteredPlayers.filter((player) =>
-    ["QB", "RB", "FB", "WR", "TE", "OL"].includes(
-      player.position
-    )
+    ["QB", "RB", "FB", "WR", "TE", "OL"].includes(player.position)
   )
 
   const defense = filteredPlayers.filter((player) =>
@@ -54,90 +50,129 @@ export default function TeamRoster({
     ["K", "P", "LS", "KR"].includes(player.position)
   )
 
-  const selectedTab = rosterTabs.find(
-    (tab) => tab.status === selectedStatus
-  )
+  const selectedTab = rosterTabs.find((tab) => tab.status === selectedStatus)
 
   return (
-    <div>
-      {/* Roster status tabs */}
-      <div className="mb-10 flex flex-wrap gap-2 border-b pb-4">
+    <div className="space-y-8 text-slate-100 antialiased">
+      {/* ROSTER STATUS TABS */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-800/80 pb-5">
         {rosterTabs.map((tab) => {
           const count = players.filter(
             (player) => player.roster_status === tab.status
           ).length
 
-          const isSelected =
-            selectedStatus === tab.status
+          const isSelected = selectedStatus === tab.status
 
           return (
             <button
               key={tab.status}
-              onClick={() =>
-                setSelectedStatus(tab.status)
-              }
-              className={
+              onClick={() => setSelectedStatus(tab.status)}
+              className={`group flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 ${
                 isSelected
-                  ? "rounded-md bg-black px-4 py-2 text-sm font-medium text-white"
-                  : "rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
-              }
+                  ? "border border-blue-500/30 bg-blue-600 text-white shadow-lg shadow-blue-500/20"
+                  : "border border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 hover:bg-slate-800 hover:text-slate-200"
+              }`}
             >
-              {tab.label} ({count})
+              <span>{tab.label}</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                  isSelected
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-800 text-slate-400 group-hover:bg-slate-700 group-hover:text-slate-200"
+                }`}
+              >
+                {count}
+              </span>
             </button>
           )
         })}
       </div>
 
-      {/* Selected roster */}
-      <section>
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold">
-            {selectedTab?.label}
-          </h2>
-
-          <p className="mt-1 text-sm text-gray-500">
-            {filteredPlayers.length} players
-          </p>
+      {/* SELECTED ROSTER CONTENT */}
+      <section className="space-y-8">
+        {/* Section Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              {selectedTab?.label}
+            </h3>
+            <p className="mt-0.5 text-xs font-medium uppercase tracking-wider text-slate-400">
+              {filteredPlayers.length}{" "}
+              {filteredPlayers.length === 1 ? "Player" : "Players"} Assigned
+            </p>
+          </div>
         </div>
 
-        {/* Offense */}
+        {/* OFFENSE */}
         {offense.length > 0 && (
-          <div className="mb-10">
-            <h3 className="mb-6 text-xl font-semibold">
-              Offense
-            </h3>
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <Sword className="h-3.5 w-3.5" />
+              </span>
+              <h4 className="text-lg font-bold text-white tracking-tight">
+                Offense
+              </h4>
+              <span className="text-xs font-semibold text-slate-500">
+                ({offense.length})
+              </span>
+            </div>
 
-            <PlayerGrid players={offense} />
+            <RosterPlayerList players={offense} />
           </div>
         )}
 
-        {/* Defense */}
+        {/* DEFENSE */}
         {defense.length > 0 && (
-          <div className="mb-10">
-            <h3 className="mb-6 text-xl font-semibold">
-              Defense
-            </h3>
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <Shield className="h-3.5 w-3.5" />
+              </span>
+              <h4 className="text-lg font-bold text-white tracking-tight">
+                Defense
+              </h4>
+              <span className="text-xs font-semibold text-slate-500">
+                ({defense.length})
+              </span>
+            </div>
 
-            <PlayerGrid players={defense} />
+            <RosterPlayerList players={defense} />
           </div>
         )}
 
-        {/* Special Teams */}
+        {/* SPECIAL TEAMS */}
         {specialTeams.length > 0 && (
-          <div>
-            <h3 className="mb-6 text-xl font-semibold">
-              Special Teams
-            </h3>
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <Zap className="h-3.5 w-3.5" />
+              </span>
+              <h4 className="text-lg font-bold text-white tracking-tight">
+                Special Teams
+              </h4>
+              <span className="text-xs font-semibold text-slate-500">
+                ({specialTeams.length})
+              </span>
+            </div>
 
-            <PlayerGrid players={specialTeams} />
+            <RosterPlayerList players={specialTeams} />
           </div>
         )}
 
-        {/* No players */}
+        {/* NO PLAYERS EMPTY STATE */}
         {filteredPlayers.length === 0 && (
-          <p className="py-12 text-center text-sm text-gray-500">
-            No players found.
-          </p>
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 py-12 text-center backdrop-blur-sm">
+            <div className="mb-3 rounded-full border border-slate-800 bg-slate-900 p-3 text-slate-500">
+              <UserX className="h-6 w-6" />
+            </div>
+            <p className="text-sm font-semibold text-slate-300">
+              No players currently in this category
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Select another status tab to view assigned team members.
+            </p>
+          </div>
         )}
       </section>
     </div>
