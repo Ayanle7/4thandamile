@@ -2,7 +2,7 @@ from io import BytesIO
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageOps
+from PIL import Image
 from django.conf import settings
 from django.core.management.base import BaseCommand
 
@@ -19,8 +19,15 @@ class Command(BaseCommand):
             help="Limit the number of players processed.",
         )
 
+        parser.add_argument(
+            "--force",
+            action="store_true",
+            help="Re-download and regenerate existing headshots.",
+        )
+
     def handle(self, *args, **options):
         limit = options.get("limit")
+        force = options.get("force")
 
         players = Player.objects.filter(
             headshot_url__isnull=False
@@ -36,15 +43,14 @@ class Command(BaseCommand):
 
         downloaded = 0
         skipped = 0
-        missing = 0
         failed = 0
 
         for player in players:
+
             if not player.nfl_player_id:
                 self.stdout.write(
                     self.style.WARNING(
-                        f"Skipping {player.first_name} {player.last_name}: "
-                        "no NFL player ID."
+                        f"Skipping {player}: no NFL player ID"
                     )
                 )
                 skipped += 1
@@ -53,17 +59,14 @@ class Command(BaseCommand):
             filename = f"{player.nfl_player_id}.webp"
             output_path = output_dir / filename
 
-            # Prevent duplicate downloads
-            if output_path.exists():
-                self.stdout.write(
-                    f"Skipping {player.first_name} {player.last_name}: "
-                    "image already exists."
-                )
+            # Skip existing files unless --force was used
+            if output_path.exists() and not force:
                 skipped += 1
 
-                # Make sure the database points to the local image
                 if not player.local_headshot:
-                    player.local_headshot.name = f"player_headshots/{filename}"
+                    player.local_headshot.name = (
+                        f"player_headshots/{filename}"
+                    )
                     player.save(update_fields=["local_headshot"])
 
                 continue
@@ -75,24 +78,19 @@ class Command(BaseCommand):
 
                 response = requests.get(
                     player.headshot_url,
-                    timeout=20,
+                    timeout=(10, 60),
                 )
                 response.raise_for_status()
 
                 image = Image.open(BytesIO(response.content))
 
-                # Handle images with transparency correctly.
+                # Preserve the original aspect ratio.
                 image = image.convert("RGB")
-
-                # Crop to a square while preserving the player.
-                image = ImageOps.fit(
-                    image,
-                    (256, 256),
-                    method=Image.Resampling.LANCZOS,
-                    centering=(0.5, 0.35),
+                image.thumbnail(
+                    (512, 512),
+                    Image.Resampling.LANCZOS,
                 )
 
-                # Save as optimized WebP.
                 image.save(
                     output_path,
                     "WEBP",
@@ -105,21 +103,13 @@ class Command(BaseCommand):
                 )
                 player.save(update_fields=["local_headshot"])
 
-                size_kb = output_path.stat().st_size / 1024
-
-                self.stdout.write(
-                    self.style.SUCCESS(
-                        f"Saved {filename} ({size_kb:.1f} KB)"
-                    )
-                )
-
                 downloaded += 1
 
             except requests.RequestException as error:
                 self.stdout.write(
                     self.style.ERROR(
-                        f"Failed to download "
-                        f"{player.first_name} {player.last_name}: {error}"
+                        f"Failed {player.first_name} {player.last_name}: "
+                        f"{error}"
                     )
                 )
                 failed += 1
@@ -127,15 +117,17 @@ class Command(BaseCommand):
             except Exception as error:
                 self.stdout.write(
                     self.style.ERROR(
-                        f"Failed to process "
-                        f"{player.first_name} {player.last_name}: {error}"
+                        f"Failed {player.first_name} {player.last_name}: "
+                        f"{error}"
                     )
                 )
                 failed += 1
 
         self.stdout.write("")
-        self.stdout.write("=" * 40)
-        self.stdout.write(f"Downloaded: {downloaded}")
-        self.stdout.write(f"Skipped:    {skipped}")
-        self.stdout.write(f"Failed:     {failed}")
-        self.stdout.write("=" * 40)
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Complete. Downloaded: {downloaded}, "
+                f"Skipped: {skipped}, "
+                f"Failed: {failed}"
+            )
+        )
