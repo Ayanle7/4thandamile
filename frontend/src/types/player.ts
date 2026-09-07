@@ -14,4 +14,5 @@ export interface Player {
   college: string | null
   is_active: boolean
   roster_status: RosterStatus
+  local_headshot: string | null;
 }
