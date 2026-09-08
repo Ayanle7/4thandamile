@@ -4,11 +4,19 @@ import { Shield, Users, MapPin, AlertCircle, RefreshCw } from "lucide-react"
 import TeamRoster from "./components/TeamRoster"
 import { useTeam } from "./hooks/useTeam"
 import { getTeamLogo } from "@/assets/teamLogos"
+import { useDivisions } from "../Division/hooks/useDivisions"
 
 export default function Team() {
   const { teamAbbreviation } = useParams()
 
   const { team, players, loading, error } = useTeam(teamAbbreviation)
+  const { divisions } = useDivisions()
+
+  const currentDivision = divisions.find((division) =>
+    division.teams.some(
+      (divisionTeam) => divisionTeam.abbreviation === team?.abbreviation
+    )
+  )
 
   // Skeleton Loader State
   if (loading) {
@@ -85,9 +93,9 @@ export default function Team() {
                     <Shield className="h-3 w-3 text-sky-400" />
                     {team.abbreviation}
                   </span>
-                  {team.division && (
+                  {currentDivision && (
                     <span className="text-xs font-medium text-slate-400">
-                      • {team.division}
+                      • {currentDivision.conference} {currentDivision.region}
                     </span>
                   )}
                 </div>
@@ -131,7 +139,11 @@ export default function Team() {
 
             <div className="flex items-center gap-2 rounded-full border border-slate-800 bg-slate-950/60 px-3.5 py-1.5 text-xs font-semibold text-slate-300">
               <Users className="h-3.5 w-3.5 text-sky-400" />
-              <span>{players.length} Players</span>
+              <span>
+                {players.filter((player) =>
+                  ["ACT", "RES", "PUP", "DEV"].includes(player.roster_status)
+                ).length} Players
+              </span>
             </div>
           </div>
 
