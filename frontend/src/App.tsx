@@ -11,6 +11,7 @@ import Division from "@/pages/Division/Division";
 import Player from "@/pages/Players/Player";
 import Team from "@/pages/Teams/Team";
 import Game from "@/pages/Game/Game";
+import Roster from "@/pages/Rosters/Roster";
 
 import { SelectedPage } from "@/types/types";
 
@@ -54,6 +55,7 @@ export default function App() {
         <Route path="/players" element={<Player />} />
         <Route path="/teams/:teamAbbreviation" element={<Team />} />
         <Route path="/games/:gameId" element={<Game />} />
+        <Route path="/rosters" element={<Roster />} />
       </Routes>
 
       <Footer />
