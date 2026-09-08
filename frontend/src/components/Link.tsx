@@ -13,7 +13,7 @@ const Link = ({ page, setSelectedPage }: Props) => {
     Home: "/",
     Schedule: "/schedule",
     Division: "/division",
-    Rosters: "/teams/min",
+    Rosters: "/rosters",
     "Contact Us": "/contact",
   }
 
@@ -21,8 +21,11 @@ const Link = ({ page, setSelectedPage }: Props) => {
 
   const isSelected =
     page === "Rosters"
-      ? location.pathname.startsWith("/teams/")
+      ? location.pathname === "/rosters" ||
+        location.pathname.startsWith("/teams/")
       : location.pathname === path
+
+
 
   return (
     <RouterLink
