@@ -9,6 +9,7 @@ from django.core.management.base import BaseCommand
 from apps.players.models import Player
 
 
+
 class Command(BaseCommand):
     help = "Downloads and optimizes player headshots."
 
@@ -73,7 +74,8 @@ class Command(BaseCommand):
 
             try:
                 self.stdout.write(
-                    f"Downloading {player.first_name} {player.last_name}..."
+                    f"Downloading "
+                    f"{player.first_name} {player.last_name}..."
                 )
 
                 response = requests.get(
@@ -84,10 +86,14 @@ class Command(BaseCommand):
 
                 image = Image.open(BytesIO(response.content))
 
+                # Handle images with transparency
+                if image.mode in ("RGBA", "LA"):
+                    image = image.convert("RGBA")
+                  
                 # Preserve the original aspect ratio.
-                image = image.convert("RGB")
+                
                 image.thumbnail(
-                    (512, 512),
+                    (768, 768),
                     Image.Resampling.LANCZOS,
                 )
 
@@ -101,14 +107,18 @@ class Command(BaseCommand):
                 player.local_headshot.name = (
                     f"player_headshots/{filename}"
                 )
-                player.save(update_fields=["local_headshot"])
+
+                player.save(
+                    update_fields=["local_headshot"]
+                )
 
                 downloaded += 1
 
             except requests.RequestException as error:
                 self.stdout.write(
                     self.style.ERROR(
-                        f"Failed {player.first_name} {player.last_name}: "
+                        f"Failed "
+                        f"{player.first_name} {player.last_name}: "
                         f"{error}"
                     )
                 )
@@ -117,16 +127,19 @@ class Command(BaseCommand):
             except Exception as error:
                 self.stdout.write(
                     self.style.ERROR(
-                        f"Failed {player.first_name} {player.last_name}: "
+                        f"Failed "
+                        f"{player.first_name} {player.last_name}: "
                         f"{error}"
                     )
                 )
                 failed += 1
 
         self.stdout.write("")
+
         self.stdout.write(
             self.style.SUCCESS(
-                f"Complete. Downloaded: {downloaded}, "
+                f"Complete. "
+                f"Downloaded: {downloaded}, "
                 f"Skipped: {skipped}, "
                 f"Failed: {failed}"
             )
