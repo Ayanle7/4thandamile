@@ -3,7 +3,7 @@ export enum SelectedPage {
   Schedule = "schedule",
   Divisions = "divisions", 
   Teams = "teams",
-  Rosters = "Rosters",
+  Rosters = "rosters",
   Players = "players",
   Game = "game"
 }
