@@ -15,47 +15,41 @@ export default function TeamSelector({
   onSelect,
 }: TeamSelectorProps) {
   return (
-    <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-white shadow-sm">
-      {/* Away team */}
+    <div className="grid grid-cols-2 rounded-2xl border border-slate-800 bg-slate-900/90 p-1.5 shadow-2xl backdrop-blur-xl">
+      {/* Away Team */}
       <button
         type="button"
         onClick={() => onSelect("away")}
-        className={`flex items-center justify-center gap-3 border-b-2 p-4 transition ${
+        className={`flex items-center justify-center gap-3 rounded-xl px-4 py-3 font-extrabold transition-all ${
           selectedTeam === "away"
-            ? "border-black bg-gray-50"
-            : "border-transparent"
+            ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
+            : "text-slate-400 hover:bg-slate-800/60 hover:text-white"
         }`}
       >
         <img
           src={getTeamLogo(awayTeam.name)}
           alt={awayTeam.name}
-          className="h-10 w-10 object-contain"
+          className="h-6 w-6 object-contain"
         />
-
-        <span className="font-semibold">
-          {awayTeam.abbreviation}
-        </span>
+        <span className="text-sm tracking-wide">{awayTeam.abbreviation} Stats</span>
       </button>
 
-      {/* Home team */}
+      {/* Home Team */}
       <button
         type="button"
         onClick={() => onSelect("home")}
-        className={`flex items-center justify-center gap-3 border-b-2 p-4 transition ${
+        className={`flex items-center justify-center gap-3 rounded-xl px-4 py-3 font-extrabold transition-all ${
           selectedTeam === "home"
-            ? "border-black bg-gray-50"
-            : "border-transparent"
+            ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
+            : "text-slate-400 hover:bg-slate-800/60 hover:text-white"
         }`}
       >
         <img
           src={getTeamLogo(homeTeam.name)}
           alt={homeTeam.name}
-          className="h-10 w-10 object-contain"
+          className="h-6 w-6 object-contain"
         />
-
-        <span className="font-semibold">
-          {homeTeam.abbreviation}
-        </span>
+        <span className="text-sm tracking-wide">{homeTeam.abbreviation} Stats</span>
       </button>
     </div>
   )
