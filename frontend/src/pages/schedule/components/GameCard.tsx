@@ -3,10 +3,11 @@ import { getTeamLogo } from "@/assets/teamLogos"
 
 type Props = {
   game: Game
+  userTimeZone?: string
 }
 
-export default function GameCard({ game }: Props) {
-  const kickoff = new Date(game.kickoff)
+export default function GameCard({ game, userTimeZone }: Props) {
+  const kickoff = game.kickoff ? new Date(game.kickoff) : null
 
   return (
     <div
@@ -65,22 +66,31 @@ export default function GameCard({ game }: Props) {
 
       </div>
 
-      {/* Date */}
-      <p className="mt-1 text-xs font-medium text-slate-400">
-        {kickoff.toLocaleDateString("en-US", {
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-        })}
-      </p>
+      {kickoff ? (
+        <>
+          {/* Date */}
+          <p className="mt-1 text-xs font-medium text-slate-400">
+            {kickoff.toLocaleDateString("en-US", {
+              timeZone: userTimeZone,
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+            })}
+          </p>
 
-      {/* Time */}
-      <p className="text-xs font-semibold text-slate-300">
-        {kickoff.toLocaleTimeString("en-US", {
-          hour: "numeric",
-          minute: "2-digit",
-        })}
-      </p>
+          {/* Time (24-Hour Format) */}
+          <p className="text-xs font-semibold text-slate-300">
+            {kickoff.toLocaleTimeString("en-GB", {
+              timeZone: userTimeZone,
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })}
+          </p>
+        </>
+      ) : (
+        <p className="mt-1 text-xs font-medium text-slate-500">TBD</p>
+      )}
     </div>
   )
 }
