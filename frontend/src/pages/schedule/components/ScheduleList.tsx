@@ -8,12 +8,12 @@ type Props = {
 
 export default function ScheduleList({ games }: Props) {
   return (
-    <div>
+    <div className="divide-y divide-slate-800/80">
       {games.map((game) => (
         <Link
           key={game.id}
           to={`/games/${game.id}`}
-          className="block transition hover:opacity-95"
+          className="block transition hover:bg-slate-900/60"
         >
           <GameCard game={game} />
         </Link>

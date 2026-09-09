@@ -1,5 +1,6 @@
-import { useState } from "react"
-import { useParams } from "react-router-dom"
+import { useState, useEffect } from "react"
+import { useParams, Link } from "react-router-dom"
+import { ArrowLeft, RefreshCw, AlertCircle } from "lucide-react"
 
 import GameHeader from "./components/GameHeader"
 import TeamSelector from "./components/TeamSelector"
@@ -10,23 +11,30 @@ import { useGameStats } from "./hooks/useGameStats"
 
 export default function Game() {
   const { gameId } = useParams()
+  const [userTimeZone, setUserTimeZone] = useState<string>("UTC")
 
   const { game, loading, error } = useGame(gameId)
-
   const {
     stats,
     loading: statsLoading,
     error: statsError,
   } = useGameStats(gameId)
 
-  const [selectedTeam, setSelectedTeam] =
-    useState<"home" | "away">("home")
+  const [selectedTeam, setSelectedTeam] = useState<"home" | "away">("home")
+
+  // Auto-detect user timezone
+  useEffect(() => {
+    setUserTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
+  }, [])
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-200 px-4 pt-24 pb-12">
-        <div className="mx-auto max-w-6xl text-center">
-          Loading game...
+      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+        <div className="mx-auto max-w-5xl space-y-6">
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/80 py-24 shadow-2xl">
+            <RefreshCw className="h-8 w-8 animate-spin text-sky-400" />
+            <p className="mt-4 text-xs font-bold text-slate-400">Loading Game Details...</p>
+          </div>
         </div>
       </main>
     )
@@ -34,9 +42,19 @@ export default function Game() {
 
   if (error || !game) {
     return (
-      <main className="min-h-screen bg-gray-200 px-4 pt-24 pb-12">
-        <div className="mx-auto max-w-6xl text-center text-red-600">
-          {error ?? "Game not found."}
+      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+        <div className="mx-auto max-w-5xl space-y-6">
+          <Link
+            to="/schedule"
+            className="inline-flex items-center gap-2 text-xs font-bold text-sky-400 hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Schedule
+          </Link>
+
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-rose-500/30 bg-rose-500/10 p-12 text-center text-rose-200">
+            <AlertCircle className="h-8 w-8 text-rose-400 mb-2" />
+            <p className="text-base font-bold">{error ?? "Game not found."}</p>
+          </div>
         </div>
       </main>
     )
@@ -45,17 +63,25 @@ export default function Game() {
   const selectedStats = stats.find(
     (stat) =>
       stat.team ===
-      (selectedTeam === "home"
-        ? game.home_team.id
-        : game.away_team.id)
+      (selectedTeam === "home" ? game.home_team.id : game.away_team.id)
   )
 
   return (
-    <main className="min-h-screen bg-gray-200 px-4 pt-24 pb-12">
-      <div className="mx-auto w-full max-w-6xl space-y-6">
+    <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
 
-        <GameHeader game={game} />
+        {/* Back Link */}
+        <Link
+          to="/schedule"
+          className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-400 hover:text-sky-400 transition"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to Schedule
+        </Link>
 
+        {/* Main Header */}
+        <GameHeader game={game} userTimeZone={userTimeZone} />
+
+        {/* Team Stats Switcher */}
         <TeamSelector
           homeTeam={game.home_team}
           awayTeam={game.away_team}
@@ -63,19 +89,21 @@ export default function Game() {
           onSelect={setSelectedTeam}
         />
 
+        {/* Game Stats View */}
         {statsLoading ? (
-          <div className="rounded-xl bg-white p-6 text-center shadow-sm">
-            Loading statistics...
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/80 py-16 shadow-2xl">
+            <RefreshCw className="h-6 w-6 animate-spin text-sky-400" />
+            <p className="mt-3 text-xs font-bold text-slate-400">Loading Team Stats...</p>
           </div>
         ) : statsError ? (
-          <div className="rounded-xl bg-white p-6 text-center text-red-600 shadow-sm">
+          <div className="rounded-3xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-xs font-bold text-rose-200">
             {statsError}
           </div>
         ) : selectedStats ? (
           <GameStats stats={selectedStats} />
         ) : (
-          <div className="rounded-xl bg-white p-6 text-center text-gray-500 shadow-sm">
-            No statistics available.
+          <div className="rounded-3xl border border-slate-800/80 bg-slate-900/90 p-8 text-center text-xs font-bold text-slate-500 shadow-2xl">
+            No statistics available for this team.
           </div>
         )}
 

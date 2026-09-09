@@ -19,50 +19,45 @@ export default function ConferenceTabs({
   onConferenceChange,
 }: ConferenceTabsProps) {
   return (
-    <div className="flex items-center justify-center gap-12">
-      {conferences.map((conference) => (
-        <button
-          key={conference.name}
-          type="button"
-          onClick={() => onConferenceChange(conference.name)}
-          aria-label={`Select ${conference.name}`}
-          className={`
-            group
-            cursor-pointer
-            border-none
-            bg-transparent
-            p-2
-            outline-none
-            transition-all
-            duration-300
-            ease-out
-            hover:-translate-y-2
-            hover:scale-110
-            hover:drop-shadow-[0_12px_10px_rgba(0,0,0,0.25)]
-            focus-visible:ring-2
-            focus-visible:ring-gray-400
-            focus-visible:ring-offset-4
-            ${
-              activeConference === conference.name
-                ? "scale-105"
-                : "opacity-80"
-            }
-          `}
-        >
-          <img
-            src={conference.logo}
-            alt={conference.name}
-            className="
-              h-24
-              w-24
-              object-contain
-              transition-transform
-              duration-300
-              group-hover:rotate-1
-            "
-          />
-        </button>
-      ))}
+    <div className="flex items-center justify-center gap-6 border-b border-slate-800/80 bg-slate-950/60 p-6">
+      {conferences.map((conference) => {
+        const isActive = activeConference === conference.name
+
+        return (
+          <button
+            key={conference.name}
+            type="button"
+            onClick={() => onConferenceChange(conference.name)}
+            aria-label={`Select ${conference.name}`}
+            className={`
+              group relative flex flex-col items-center justify-center rounded-2xl border border-transparent px-8 py-4 transition-all duration-300
+              ${
+                isActive
+                  ? "bg-slate-900"
+                  : "bg-slate-900/40 opacity-50 hover:bg-slate-900/80 hover:opacity-100"
+              }
+            `}
+          >
+            <img
+              src={conference.logo}
+              alt={conference.name}
+              className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20"
+            />
+            <span
+              className={`mt-2 text-xs font-black tracking-widest ${
+                isActive ? "text-white" : "text-slate-400"
+              }`}
+            >
+              {conference.name}
+            </span>
+
+            {/* Bottom active line indicator */}
+            {isActive && (
+              <div className="absolute -bottom-px left-1/2 h-0.5 w-12 -translate-x-1/2 rounded-full bg-slate-400" />
+            )}
+          </button>
+        )
+      })}
     </div>
   )
 }

@@ -3,14 +3,16 @@ import { getTeamLogo } from "@/assets/teamLogos"
 
 type Props = {
   game: Game
+  userTimeZone?: string
 }
 
-export default function GameCard({ game }: Props) {
-  const kickoff = new Date(game.kickoff)
+export default function GameCard({ game, userTimeZone }: Props) {
+  const kickoff = game.kickoff ? new Date(game.kickoff) : null
 
   return (
     <div
       className="
+        group
         flex
         w-full
         cursor-pointer
@@ -19,13 +21,13 @@ export default function GameCard({ game }: Props) {
         justify-center
         gap-1
         border-b
-        border-slate-700
-        bg-slate-800
+        border-slate-800
+        bg-slate-900/90
         px-4
         py-5
         transition-colors
         last:border-b-0
-        hover:bg-slate-700
+        hover:bg-slate-800/80
       "
     >
       {/* Matchup */}
@@ -33,7 +35,7 @@ export default function GameCard({ game }: Props) {
 
         {/* Away */}
         <div className="flex w-32 items-center justify-end gap-3">
-          <span className="text-sm font-semibold text-white">
+          <span className="text-sm font-bold text-white group-hover:text-sky-300">
             {game.away_team.abbreviation}
           </span>
 
@@ -45,7 +47,7 @@ export default function GameCard({ game }: Props) {
         </div>
 
         {/* @ */}
-        <span className="text-sm font-bold text-orange-500">
+        <span className="text-sm font-black text-sky-400">
           @
         </span>
 
@@ -57,29 +59,38 @@ export default function GameCard({ game }: Props) {
             className="h-8 w-8 object-contain"
           />
 
-          <span className="text-sm font-semibold text-white">
+          <span className="text-sm font-bold text-white group-hover:text-sky-300">
             {game.home_team.abbreviation}
           </span>
         </div>
 
       </div>
 
-      {/* Date */}
-      <p className="text-xs text-slate-400">
-        {kickoff.toLocaleDateString("en-US", {
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-        })}
-      </p>
+      {kickoff ? (
+        <>
+          {/* Date */}
+          <p className="mt-1 text-xs font-medium text-slate-400">
+            {kickoff.toLocaleDateString("en-US", {
+              timeZone: userTimeZone,
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+            })}
+          </p>
 
-      {/* Time */}
-      <p className="text-xs font-medium text-slate-300">
-        {kickoff.toLocaleTimeString("en-US", {
-          hour: "numeric",
-          minute: "2-digit",
-        })}
-      </p>
+          {/* Time (24-Hour Format) */}
+          <p className="text-xs font-semibold text-slate-300">
+            {kickoff.toLocaleTimeString("en-GB", {
+              timeZone: userTimeZone,
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })}
+          </p>
+        </>
+      ) : (
+        <p className="mt-1 text-xs font-medium text-slate-500">TBD</p>
+      )}
     </div>
   )
 }

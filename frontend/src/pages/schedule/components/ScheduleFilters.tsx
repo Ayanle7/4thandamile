@@ -1,9 +1,12 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { createPortal } from "react-dom"
 import {
   ArrowLeft,
   X,
   ChevronRight,
   Check,
+  Filter,
+  RotateCcw,
 } from "lucide-react"
 
 import { Team } from "@/types/team"
@@ -22,6 +25,24 @@ export default function ScheduleFilters({
 }: Props) {
   const [isOpen, setIsOpen] = useState(false)
   const [conference, setConference] = useState<"AFC" | "NFC">("AFC")
+  const [mounted, setMounted] = useState(false)
+
+  // Ensure portal target exists on client side
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // Lock body scroll when drawer is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = "unset"
+    }
+    return () => {
+      document.body.style.overflow = "unset"
+    }
+  }, [isOpen])
 
   const conferenceTeams = teams.filter(
     (team) => team.conference === conference
@@ -71,320 +92,379 @@ export default function ScheduleFilters({
 
   return (
     <>
-      {/* Filter button */}
-      <div className="mt-5 flex justify-center">
+      {/* TRIGGER FILTER BUTTON */}
+      <div className="flex justify-center">
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           className="
+            group
             flex
             cursor-pointer
             items-center
             gap-3
-            rounded-lg
+            rounded-xl
             border
-            border-slate-700
-            bg-slate-800
+            border-slate-800
+            bg-slate-950/80
             px-4
-            py-3
+            py-2.5
             text-sm
-            font-semibold
+            font-bold
             text-white
-            transition
-            hover:bg-slate-700
+            shadow-sm
+            backdrop-blur-md
+            transition-all
+            duration-200
+            hover:border-sky-500/50
+            hover:bg-slate-900
+            hover:shadow-sky-950/40
           "
         >
-          <span>🏈</span>
+          <Filter className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:scale-110" />
 
-          <span>
+          <span className="tracking-tight">
             {selectedTeams.length > 0
-              ? `${selectedTeams.length} selected`
-              : "Teams"}
+              ? `${selectedTeams.length} Selected`
+              : "Filter Teams"}
           </span>
 
-          <ChevronRight className="h-4 w-4 text-slate-400" />
+          {selectedTeams.length > 0 && (
+            <span className="flex h-5 items-center justify-center rounded-full bg-sky-950 border border-sky-400/30 px-2 text-[11px] font-black text-sky-300">
+              {selectedTeams.length}
+            </span>
+          )}
+
+          <ChevronRight className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-sky-400" />
         </button>
       </div>
 
-      {/* Backdrop */}
-      <div
-        onClick={() => setIsOpen(false)}
-        className={`
-          fixed
-          inset-0
-          z-40
-          bg-black/50
-          transition-opacity
-          duration-300
-          ${
-            isOpen
-              ? "pointer-events-auto opacity-100"
-              : "pointer-events-none opacity-0"
-          }
-        `}
-      />
-
-      {/* Drawer */}
-      <aside
-        className={`
-          fixed
-          inset-y-0
-          right-0
-          z-50
-          flex
-          w-full
-          max-w-md
-          flex-col
-          bg-slate-950
-          text-white
-          shadow-2xl
-          transition-transform
-          duration-300
-          ease-in-out
-          ${
-            isOpen
-              ? "translate-x-0"
-              : "translate-x-full"
-          }
-        `}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="
-                rounded-md
-                p-2
-                text-slate-400
-                transition
-                hover:bg-slate-800
-                hover:text-white
-              "
-              aria-label="Close"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-
-            <h2 className="text-lg font-bold">
-              Select Teams
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsOpen(false)}
-            className="
-              rounded-md
-              p-2
-              text-slate-400
-              transition
-              hover:bg-slate-800
-              hover:text-white
-            "
-            aria-label="Close"
+      {/* PORTAL OVERLAY & DRAWER */}
+      {mounted &&
+        createPortal(
+          <div
+            className={`fixed inset-0 z-[100] ${
+              isOpen ? "pointer-events-auto" : "pointer-events-none"
+            }`}
           >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* AFC / NFC tabs */}
-        <div className="border-b border-slate-800 px-5">
-          <div className="grid grid-cols-2">
-            {(["AFC", "NFC"] as const).map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setConference(item)}
-                className={`
-                  border-b-2
-                  py-4
-                  text-sm
-                  font-bold
-                  transition
-                  ${
-                    conference === item
-                      ? "border-orange-500 text-orange-500"
-                      : "border-transparent text-slate-400 hover:text-white"
-                  }
-                `}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Conference controls */}
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
-          <span className="text-sm text-slate-400">
-            {conferenceTeams.length} Teams
-          </span>
-
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={handleSelectAll}
-              className="
-                cursor-pointer
-                rounded-md
-                px-3
-                py-2
-                text-xs
-                font-semibold
-                text-orange-500
-                transition
-                hover:bg-slate-800
-              "
-            >
-              Select all
-            </button>
-
-            <button
-              type="button"
-              onClick={handleClearConference}
-              className="
-                cursor-pointer
-                rounded-md
-                px-3
-                py-2
-                text-xs
-                font-semibold
-                text-slate-400
-                transition
-                hover:bg-slate-800
-                hover:text-white
-              "
-            >
-              Clear
-            </button>
-          </div>
-        </div>
-
-        {/* Teams */}
-        <div className="flex-1 overflow-y-auto px-5 py-5">
-          <div className="space-y-2">
-            {conferenceTeams.map((team) => {
-              const isSelected =
-                selectedTeams.includes(team.abbreviation)
-
-              return (
-                <button
-                  key={team.id}
-                  type="button"
-                  onClick={() =>
-                    handleTeamSelect(team.abbreviation)
-                  }
-                  className={`
-                    flex
-                    w-full
-                    cursor-pointer
-                    items-center
-                    justify-between
-                    rounded-lg
-                    border
-                    px-4
-                    py-3
-                    transition
-                    ${
-                      isSelected
-                        ? "border-orange-500 bg-orange-500/10"
-                        : "border-slate-800 bg-slate-900 hover:bg-slate-800"
-                    }
-                  `}
-                >
-                  {/* Team information */}
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center">
-                      <img
-                        src={getTeamLogo(team.name)}
-                        alt={team.name}
-                        className="h-9 w-9 object-contain"
-                      />
-                    </div>
-
-                    <div className="text-left">
-                      <p className="text-sm font-semibold text-white">
-                        {team.name}
-                      </p>
-
-                      <p className="text-xs text-slate-500">
-                        {team.abbreviation}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Selection indicator */}
-                  <div
-                    className={`
-                      flex
-                      h-5
-                      w-5
-                      items-center
-                      justify-center
-                      rounded-full
-                      border
-                      ${
-                        isSelected
-                          ? "border-orange-500 bg-orange-500"
-                          : "border-slate-600"
-                      }
-                    `}
-                  >
-                    {isSelected && (
-                      <Check className="h-3 w-3 text-white" />
-                    )}
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Bottom controls */}
-        <div className="border-t border-slate-800 bg-slate-950 px-5 py-4">
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={handleReset}
-              className="
-                cursor-pointer
-                rounded-lg
-                px-4
-                py-3
-                text-sm
-                font-semibold
-                text-slate-400
-                transition
-                hover:bg-slate-800
-                hover:text-white
-              "
-            >
-              Reset filters
-            </button>
-
-            <button
-              type="button"
+            {/* BACKDROP OVERLAY */}
+            <div
               onClick={() => setIsOpen(false)}
-              className="
-                cursor-pointer
-                rounded-lg
-                bg-orange-500
-                px-5
-                py-3
-                text-sm
-                font-bold
-                text-white
-                transition
-                hover:bg-orange-600
-              "
+              className={`
+                absolute
+                inset-0
+                bg-slate-950/80
+                backdrop-blur-sm
+                transition-opacity
+                duration-300
+                ${
+                  isOpen
+                    ? "opacity-100"
+                    : "opacity-0"
+                }
+              `}
+            />
+
+            {/* DRAWER PANEL */}
+            <aside
+              className={`
+                absolute
+                inset-y-0
+                right-0
+                flex
+                w-full
+                max-w-md
+                flex-col
+                border-l
+                border-slate-800/80
+                bg-slate-950
+                text-slate-100
+                shadow-2xl
+                transition-transform
+                duration-300
+                ease-in-out
+                ${
+                  isOpen
+                    ? "translate-x-0"
+                    : "translate-x-full"
+                }
+              `}
             >
-              Done
-            </button>
-          </div>
-        </div>
-      </aside>
+              {/* DRAWER HEADER */}
+              <div className="flex items-center justify-between border-b border-slate-800/80 px-6 py-5">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="
+                      rounded-xl
+                      border
+                      border-slate-800
+                      bg-slate-900
+                      p-2
+                      text-slate-400
+                      transition
+                      hover:border-slate-700
+                      hover:text-white
+                    "
+                    aria-label="Close"
+                  >
+                    <ArrowLeft className="h-5 w-5" />
+                  </button>
+
+                  <h2 className="text-xl font-black tracking-tight text-white">
+                    Filter By Team
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="
+                    rounded-xl
+                    border
+                    border-slate-800
+                    bg-slate-900
+                    p-2
+                    text-slate-400
+                    transition
+                    hover:border-slate-700
+                    hover:text-white
+                  "
+                  aria-label="Close"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              {/* CONFERENCE TABS */}
+              <div className="border-b border-slate-800/80 bg-slate-950 px-6">
+                <div className="grid grid-cols-2 gap-2 pt-3">
+                  {(["AFC", "NFC"] as const).map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setConference(item)}
+                      className={`
+                        relative
+                        pb-3
+                        pt-2
+                        text-center
+                        text-sm
+                        font-black
+                        uppercase
+                        tracking-wider
+                        transition-all
+                        ${
+                          conference === item
+                            ? "text-sky-400"
+                            : "text-slate-400 hover:text-slate-200"
+                        }
+                      `}
+                    >
+                      {item}
+                      {conference === item && (
+                        <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-sky-400 shadow-sm shadow-sky-400/50" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* CONFERENCE CONTROLS */}
+              <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/50 px-6 py-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  {conferenceTeams.length} {conference} Teams
+                </span>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSelectAll}
+                    className="
+                      cursor-pointer
+                      rounded-lg
+                      border
+                      border-sky-400/30
+                      bg-sky-950/80
+                      px-3
+                      py-1.5
+                      text-xs
+                      font-extrabold
+                      text-sky-300
+                      transition
+                      hover:bg-sky-900/80
+                    "
+                  >
+                    Select All
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleClearConference}
+                    className="
+                      cursor-pointer
+                      rounded-lg
+                      border
+                      border-slate-800
+                      bg-slate-900
+                      px-3
+                      py-1.5
+                      text-xs
+                      font-bold
+                      text-slate-400
+                      transition
+                      hover:bg-slate-800
+                      hover:text-white
+                    "
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              {/* TEAMS LIST */}
+              <div className="flex-1 overflow-y-auto px-6 py-5">
+                <div className="space-y-2.5">
+                  {conferenceTeams.map((team) => {
+                    const isSelected =
+                      selectedTeams.includes(team.abbreviation)
+
+                    return (
+                      <button
+                        key={team.id}
+                        type="button"
+                        onClick={() =>
+                          handleTeamSelect(team.abbreviation)
+                        }
+                        className={`
+                          group
+                          flex
+                          w-full
+                          cursor-pointer
+                          items-center
+                          justify-between
+                          rounded-2xl
+                          border
+                          p-3.5
+                          transition-all
+                          duration-200
+                          ${
+                            isSelected
+                              ? "border-sky-500/60 bg-sky-950/40 shadow-sm shadow-sky-950"
+                              : "border-slate-800/80 bg-slate-900/80 hover:border-slate-700 hover:bg-slate-900"
+                          }
+                        `}
+                      >
+                        {/* Team information */}
+                        <div className="flex items-center gap-3.5">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 p-1.5 shadow-inner">
+                            <img
+                              src={getTeamLogo(team.name)}
+                              alt={team.name}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+
+                          <div className="text-left">
+                            <p className="text-sm font-extrabold text-white transition-colors group-hover:text-sky-300">
+                              {team.name}
+                            </p>
+
+                            <p className="text-xs font-black uppercase tracking-wider text-sky-400">
+                              {team.abbreviation}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Selection indicator */}
+                        <div
+                          className={`
+                            flex
+                            h-6
+                            w-6
+                            items-center
+                            justify-center
+                            rounded-full
+                            border
+                            transition-all
+                            ${
+                              isSelected
+                                ? "border-sky-400 bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/50"
+                                : "border-slate-700 bg-slate-950"
+                            }
+                          `}
+                        >
+                          {isSelected && (
+                            <Check className="h-3.5 w-3.5 stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* BOTTOM CONTROLS */}
+              <div className="border-t border-slate-800/80 bg-slate-950/90 px-6 py-4 backdrop-blur-md">
+                <div className="flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="
+                      flex
+                      cursor-pointer
+                      items-center
+                      gap-1.5
+                      rounded-xl
+                      px-4
+                      py-3
+                      text-xs
+                      font-extrabold
+                      uppercase
+                      tracking-wider
+                      text-slate-400
+                      transition
+                      hover:bg-slate-900
+                      hover:text-white
+                    "
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Reset
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="
+                      flex-1
+                      cursor-pointer
+                      rounded-xl
+                      border
+                      border-sky-400/40
+                      bg-sky-500
+                      px-5
+                      py-3
+                      text-xs
+                      font-black
+                      uppercase
+                      tracking-wider
+                      text-slate-950
+                      shadow-lg
+                      shadow-sky-500/20
+                      transition
+                      hover:bg-sky-400
+                      active:scale-98
+                    "
+                  >
+                    Done ({selectedTeams.length})
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>,
+          document.body
+        )}
     </>
   )
 }
