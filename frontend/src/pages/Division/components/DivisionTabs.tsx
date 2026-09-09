@@ -10,55 +10,29 @@ export default function DivisionTabs({
   onDivisionChange,
 }: DivisionTabsProps) {
   return (
-    <div className="flex justify-center overflow-x-auto border-b">
-      {divisions.map((division) => (
-        <button
-            key={division}
-            onClick={() => onDivisionChange(division)}
-            className="
-              group
-              relative
-              px-6
-              py-3
-              transition-all
-              duration-300
-              "
-            >
-            <span
+    <div className="flex justify-center overflow-x-auto border-b border-slate-800/80 bg-slate-950/40 px-4 py-3 no-scrollbar">
+      <div className="flex gap-2">
+        {divisions.map((division) => {
+          const isActive = activeDivision === division
+
+          return (
+            <button
+              key={division}
+              onClick={() => onDivisionChange(division)}
               className={`
-                relative
-                z-10
-                inline-block
-                transition-transform
-                duration-300
+                relative rounded-xl px-5 py-2.5 text-xs font-black uppercase tracking-wider transition-all duration-200
                 ${
-                  activeDivision === division
-                    ? "translate-y-0 font-bold"
-                    : "group-hover:-translate-y-2"
+                  isActive
+                    ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
+                    : "text-slate-400 hover:bg-slate-800/60 hover:text-white"
                 }
               `}
             >
               {division}
-            </span>
-
-            
-            {activeDivision === division && (
-              <div
-                className="
-                  absolute
-                  bottom-0
-                  left-1/2
-                  h-1
-                  w-10
-                  -translate-x-1/2
-                  rounded-full
-                  bg-black
-                "
-              />
-            )}
-          </button>
-        
-      ))}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }

@@ -1,6 +1,6 @@
-import { useState } from "react"
-
+import { useState, useEffect } from "react"
 import { Card } from "@/components/ui/card"
+import { RefreshCw, Trophy, AlertCircle } from "lucide-react"
 
 import ConferenceTabs from "./components/ConferenceTabs"
 import DivisionTabs from "./components/DivisionTabs"
@@ -13,59 +13,70 @@ export default function Division() {
   const [activeConference, setActiveConference] = useState("NFC")
   const [activeDivision, setActiveDivision] = useState("North")
 
+  // Sync active division selection when switching conferences
+  const conferenceDivisions = divisions.filter(
+    (division) => division.conference === activeConference
+  )
+
+  const divisionNames = conferenceDivisions.map((division) => division.region)
+
+  useEffect(() => {
+    if (divisionNames.length > 0 && !divisionNames.includes(activeDivision)) {
+      setActiveDivision(divisionNames[0])
+    }
+  }, [activeConference, divisionNames, activeDivision])
+
+  const selectedDivision = conferenceDivisions.find(
+    (division) => division.region === activeDivision
+  )
+
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-200 px-4 pt-24">
-        <p className="text-center">
-          Loading standings...
-        </p>
+      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/80 py-24 shadow-2xl">
+            <RefreshCw className="h-8 w-8 animate-spin text-sky-400" />
+            <p className="mt-4 text-xs font-bold text-slate-400">
+              Loading Division Standings...
+            </p>
+          </div>
+        </div>
       </main>
     )
   }
 
   if (error) {
     return (
-      <main className="min-h-screen bg-gray-200 px-4 pt-24">
-        <p className="text-center">
-          {error}
-        </p>
+      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-rose-500/30 bg-rose-500/10 p-12 text-center text-rose-200">
+            <AlertCircle className="mb-2 h-8 w-8 text-rose-400" />
+            <p className="text-base font-bold">{error}</p>
+          </div>
+        </div>
       </main>
     )
   }
 
-  const conferenceDivisions = divisions.filter(
-    (division) =>
-      division.conference === activeConference
-  )
-
-  const divisionNames = conferenceDivisions.map(
-    (division) => division.region
-  )
-
-  const selectedDivision = conferenceDivisions.find(
-    (division) =>
-      division.region === activeDivision
-  )
-
   return (
-    <main className="min-h-screen bg-gray-200 px-4 pt-24 pb-12">
-      <div className="mx-auto w-full max-w-5xl min-h-[500px] p-10">
-
-        {/* Page heading */}
+    <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+      <div className="mx-auto w-full max-w-5xl">
+        {/* Page Heading */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold">
+          <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-black tracking-widest text-sky-400 uppercase">
+            <Trophy className="h-3.5 w-3.5" /> Divsion Standings
+          </div>
+          <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl">
             Division Standings
           </h1>
-
-          <p className="mt-2 text-gray-600">
-            View NFL standings by conference and division.
+          <p className="mt-2 text-xs font-semibold text-slate-400 sm:text-sm">
+            Track real-time division leadership across the AFC and NFC.
           </p>
         </div>
 
-        {/* Main card */}
-        <Card className="overflow-hidden bg-white shadow-lg">
-
-         <ConferenceTabs
+        {/* Main Glass Card */}
+        <Card className="overflow-hidden border-slate-800/80 bg-slate-900/90 shadow-2xl backdrop-blur-xl">
+          <ConferenceTabs
             activeConference={activeConference}
             onConferenceChange={setActiveConference}
           />
@@ -76,24 +87,27 @@ export default function Division() {
             onDivisionChange={setActiveDivision}
           />
 
-          <div className="p-6">
-
-            {selectedDivision && (
+          <div className="p-6 sm:p-8">
+            {selectedDivision ? (
               <>
-                <h2 className="mb-5 text-center text-xl font-bold">
-                  {activeConference} {activeDivision}
-                </h2>
+                <div className="mb-6 flex items-center justify-between border-b border-slate-800/80 pb-4">
+                  <h2 className="text-xl font-black text-white">
+                    {activeConference} {activeDivision}
+                  </h2>
+                  <span className="text-xs font-bold text-slate-400">
+                    {selectedDivision.teams.length} Teams
+                  </span>
+                </div>
 
-                <StandingsTable
-                  teams={selectedDivision.teams}
-                />
+                <StandingsTable teams={selectedDivision.teams} />
               </>
+            ) : (
+              <div className="py-12 text-center text-xs font-bold text-slate-500">
+                No division data available.
+              </div>
             )}
-
           </div>
-
         </Card>
-
       </div>
     </main>
   )
