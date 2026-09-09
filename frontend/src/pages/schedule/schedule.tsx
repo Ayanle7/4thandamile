@@ -27,22 +27,18 @@ function getTimeSlot(game: Game): string {
   const date = new Date(game.kickoff)
   const utcHours = date.getUTCHours()
 
-  // European / London games kickoff around 13:30 UTC (14:30 BST / 9:30 AM ET)
   if (utcHours >= 12 && utcHours <= 14) {
     return SLOTS.EUROPE_1430
   }
 
-  // Early Sunday Slate kickoff around 17:00 UTC (18:00 BST / 1:00 PM ET)
   if (utcHours >= 16 && utcHours <= 18) {
     return SLOTS.UK_1800
   }
 
-  // Late Sunday Slate kickoff around 20:00–21:00 UTC (21:05 / 21:25 BST / 4:05 / 4:25 PM ET)
   if (utcHours >= 19 && utcHours <= 22) {
     return SLOTS.UK_2125
   }
 
-  // Overnight / Primetime games (TNF, SNF, MNF starting at 00:15 or 01:15 BST / ~23:00 or 00:00 UTC)
   return SLOTS.PRIMETIME
 }
 
@@ -53,6 +49,12 @@ export default function Schedule() {
 
   const { games, loading: gamesLoading } = useSchedule(week)
   const { teams, loading: teamsLoading } = useTeams()
+
+  // Helper handler when team selection changes
+  const handleTeamsChange = (teams: string[]) => {
+    setSelectedTeams(teams)
+    setActiveSlot(SLOTS.ALL) // Reset time slot filter on team change
+  }
 
   // Filter games by Selected Teams
   const filteredGames = useMemo(() => {
@@ -156,7 +158,7 @@ export default function Schedule() {
               <div className="flex items-center gap-2">
                 {selectedTeams.length > 0 && (
                   <button
-                    onClick={() => setSelectedTeams([])}
+                    onClick={() => handleTeamsChange([])}
                     className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-400 hover:bg-slate-800 hover:text-white transition"
                   >
                     <X className="h-3.5 w-3.5" /> Clear ({selectedTeams.length})
@@ -166,43 +168,45 @@ export default function Schedule() {
                 <ScheduleFilters
                   teams={teams}
                   selectedTeams={selectedTeams}
-                  setSelectedTeams={setSelectedTeams}
+                  setSelectedTeams={handleTeamsChange}
                 />
               </div>
             </div>
 
-            {/* UK TIME QUICK FILTER TABS */}
-            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/60">
-              <span className="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" /> UK Time:
-              </span>
+            {/* UK TIME QUICK FILTER TABS - HIDDEN WHEN TEAMS ARE FILTERED */}
+            {selectedTeams.length === 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/60">
+                <span className="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" /> UK Time:
+                </span>
 
-              {[
-                { label: "All Games", key: SLOTS.ALL },
-                { label: "18:00", key: SLOTS.UK_1800 },
-                { label: "21:25", key: SLOTS.UK_2125 },
-                { label: "Primetime (Overnight)", key: SLOTS.PRIMETIME },
-              ].map((slot) => {
-                const isActive = activeSlot === slot.key
-                return (
-                  <button
-                    key={slot.key}
-                    type="button"
-                    onClick={() => setActiveSlot(slot.key)}
-                    className={`
-                      cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-all
-                      ${
-                        isActive
-                          ? "bg-sky-500 text-slate-950 font-black shadow-sm shadow-sky-500/20"
-                          : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800"
-                      }
-                    `}
-                  >
-                    {slot.label}
-                  </button>
-                )
-              })}
-            </div>
+                {[
+                  { label: "All Games", key: SLOTS.ALL },
+                  { label: "18:00", key: SLOTS.UK_1800 },
+                  { label: "21:25", key: SLOTS.UK_2125 },
+                  { label: "Primetime (Overnight)", key: SLOTS.PRIMETIME },
+                ].map((slot) => {
+                  const isActive = activeSlot === slot.key
+                  return (
+                    <button
+                      key={slot.key}
+                      type="button"
+                      onClick={() => setActiveSlot(slot.key)}
+                      className={`
+                        cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-all
+                        ${
+                          isActive
+                            ? "bg-sky-500 text-slate-950 font-black shadow-sm shadow-sky-500/20"
+                            : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800"
+                        }
+                      `}
+                    >
+                      {slot.label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
 
           </div>
 
@@ -233,11 +237,10 @@ export default function Schedule() {
               {filteredGames.length > 0 ? (
                 <div className="space-y-6">
                   {Object.entries(groupedGames).map(([slotTitle, slotGames]) => {
-                    // 1. Skip empty groups
                     if (slotGames.length === 0) return null
 
-                    // 2. Strict Filter: hide slots if a filter button is clicked
-                    if (activeSlot !== SLOTS.ALL && activeSlot !== slotTitle) {
+                    // If time slot filters are hidden (when team filter is active), render all game groups
+                    if (selectedTeams.length === 0 && activeSlot !== SLOTS.ALL && activeSlot !== slotTitle) {
                       return null
                     }
 
