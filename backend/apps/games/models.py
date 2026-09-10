@@ -2,7 +2,6 @@ from django.db import models
 from django.db.models import Q, F
 from apps.teams.models import Team
 
-
 class Game(models.Model):
 
     class Status(models.TextChoices):
