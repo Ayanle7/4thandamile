@@ -5,7 +5,7 @@ import nflreadpy as nfl
 import pandas as pd
 
 from apps.games.models import Game
-from apps.games.models import GameStats
+from apps.game_stats.models  import GameStats
 from apps.teams.models import Team
 
 
