@@ -1,13 +1,11 @@
-# apps/games/management/commands/import_nfl_schedule.py
 from django.core.management.base import BaseCommand
-import nfl_data_py as nfl
+import nflreadpy as nfl
 from apps.teams.models import Team
 from apps.games.models import Game
 from datetime import datetime
 import pandas as pd
 from django.utils import timezone
 import pytz
-
 
 
 class Command(BaseCommand):
@@ -18,30 +16,35 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         season = options["season"]
-        
+
         # 1. Fetch schedule
-
         self.stdout.write(f"Fetching schedule for {season}...")
-        schedule = nfl.import_schedules([season])
+        schedule = nfl.load_schedules([season]).to_pandas()
 
-        
         # 2. Define game_type mapping
-        GAME_TYPE_MAP = { 'REG': 'regular_season', 'WK':'wildcard_weekend', 'DIV': 'divisional_round', 
-                         'CON': 'conference_championship', 'SB': 'super_bowl'}
-        
-        # 3. Track counters (created, skipped)
+        GAME_TYPE_MAP = {
+            "REG": "regular_season",
+            "WK": "wildcard_weekend",
+            "DIV": "divisional_round",
+            "CON": "conference_championship",
+            "SB": "super_bowl",
+        }
+
+        # 3. Track counters
         created_games = 0
         updated_games = 0
         skipped_games = 0
-       
-        
-        # 4. Loop through each row
 
+        # 4. Loop through each row
         for _, row in schedule.iterrows():
 
             try:
-                home_team = Team.objects.get(abbreviation=row["home_team"])
-                away_team = Team.objects.get(abbreviation=row["away_team"])
+                home_team = Team.objects.get(
+                    abbreviation=row["home_team"]
+                )
+                away_team = Team.objects.get(
+                    abbreviation=row["away_team"]
+                )
             except Team.DoesNotExist:
 
                 self.stdout.write(
@@ -54,14 +57,25 @@ class Command(BaseCommand):
             # Map game type
             game_type = GAME_TYPE_MAP[row["game_type"]]
 
-            # Create kickoff datetime (handle TBD kickoff times)
+            # Create kickoff datetime
             if pd.isna(row["gametime"]):
                 kickoff = None
             else:
-                game_date = datetime.strptime(row["gameday"], "%Y-%m-%d").date()
-                game_time = datetime.strptime(row["gametime"], "%H:%M").time()
-                eastern = pytz.timezone('America/New_York')
-                kickoff = datetime.combine(game_date, game_time)
+                game_date = datetime.strptime(
+                    row["gameday"], "%Y-%m-%d"
+                ).date()
+
+                game_time = datetime.strptime(
+                    row["gametime"], "%H:%M"
+                ).time()
+
+                eastern = pytz.timezone("America/New_York")
+
+                kickoff = datetime.combine(
+                    game_date,
+                    game_time
+                )
+
                 kickoff = eastern.localize(kickoff)
 
             # Determine status
@@ -87,7 +101,7 @@ class Command(BaseCommand):
                     "kickoff": kickoff,
                     "status": status,
                     "game_type": game_type,
-                }
+                },
             )
 
             if created:
@@ -95,25 +109,12 @@ class Command(BaseCommand):
             else:
                 updated_games += 1
 
-        #summary    
+        # Summary
         self.stdout.write(
-        self.style.SUCCESS(
-            f"Schedule import complete.\n"
-            f"Created games: {created_games}\n"
-            f"Updated games: {updated_games}\n"
-            f"Skipped games: {skipped_games}"
+            self.style.SUCCESS(
+                f"Schedule import complete.\n"
+                f"Created games: {created_games}\n"
+                f"Updated games: {updated_games}\n"
+                f"Skipped games: {skipped_games}"
             )
         )
-
-            
-
-        
-            
-
-
-
-
-
-
-
-   

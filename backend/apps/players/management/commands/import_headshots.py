@@ -5,9 +5,7 @@ import requests
 from PIL import Image
 from django.conf import settings
 from django.core.management.base import BaseCommand
-
 from apps.players.models import Player
-
 
 
 class Command(BaseCommand):
