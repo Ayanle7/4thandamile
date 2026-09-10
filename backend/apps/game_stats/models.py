@@ -2,6 +2,7 @@ from django.db import models
 from django.db.models import Q, F
 from apps.teams.models import Team
 from apps.games.models import Game
+from datetime import timedelta
 
 
 class GameStats(models.Model):
@@ -27,7 +28,7 @@ class GameStats(models.Model):
         passing_touchdowns = models.PositiveSmallIntegerField(default=0)
         interceptions_thrown = models.PositiveSmallIntegerField(default=0)
         times_sacked = models.PositiveSmallIntegerField(default=0)
-        sack_yards_lost = models.PositiveSmallIntegerField(default=0)
+        sack_yards_lost = models.SmallIntegerField(default=0)
 
         rush_attempts = models.PositiveSmallIntegerField(default=0)
         rushing_yards = models.SmallIntegerField(default=0)
@@ -52,7 +53,7 @@ class GameStats(models.Model):
         third_down_conversions = models.PositiveSmallIntegerField(default=0)
         fourth_down_attempts = models.PositiveSmallIntegerField(default=0)
         fourth_down_conversions = models.PositiveSmallIntegerField(default=0)
-        time_of_possession = models.DurationField(default=0)
+        time_of_possession = models.DurationField(default=timedelta)
         red_zone_attempts = models.PositiveSmallIntegerField(default=0)
         red_zone_conversions = models.PositiveSmallIntegerField(default=0)
         penalties = models.PositiveSmallIntegerField(default=0)
