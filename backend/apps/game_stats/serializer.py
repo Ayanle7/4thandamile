@@ -11,7 +11,7 @@ class GameStatSerializer(serializers.ModelSerializer):
                     'sacks', 'interceptions', 'forced_fumbles', 'fumbles_recovered', 'defensive_touchdowns', 'field_goals_made', 'field_goals_attempted',
                     'extra_points_made', 'extra_points_attempted', 'punts', 'punt_yards', 'first_downs', 'third_down_attempts', 'third_down_conversions',
                     'fourth_down_attempts', 'fourth_down_conversions', 'time_of_possession', 'red_zone_attempts', 'red_zone_conversions', 'penalties',
-                    'penalty_yards', 'created', 'updated'
+                    'penalty_yards', 'total_yards', 'created', 'updated'
                     
                 ]  
 
