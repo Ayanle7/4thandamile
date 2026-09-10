@@ -10,3 +10,5 @@ django-filter==25.2
 nfl-data-py==0.3.3
 requests==2.34.2
 Pillow==12.3.0
+nflreadpy==0.1.5
+pyarrow==25.0.1

@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-import nfl_data_py as nfl
+import nflreadpy as nfl
 import pandas as pd
 
 from apps.players.models import Player
@@ -9,8 +9,9 @@ from apps.teams.models import Team
 
 
 class Command(BaseCommand):
-    help = "Synchronises NFL players"
 
+    help = "Synchronises NFL players"
+    
     def add_arguments(self, parser):
         parser.add_argument("--season", type=int, required=True)
 
@@ -18,7 +19,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         season = options["season"]
 
-        rosters = nfl.import_seasonal_rosters([season])
+        rosters = nfl.load_rosters([season]).to_pandas()
 
         rosters = rosters[
             rosters["status"].notna()
@@ -36,7 +37,7 @@ class Command(BaseCommand):
 
         for _, row in rosters.iterrows():
 
-            player_id = row["player_id"]
+            player_id = row["gsis_id"]
 
             if pd.isna(player_id):
                 skipped += 1
@@ -126,4 +127,3 @@ class Command(BaseCommand):
         self.stdout.write(
             str(rosters["status"].value_counts())
         )
-    
