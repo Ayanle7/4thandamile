@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom"
 import { ChevronRight, User } from "lucide-react"
 
 import { Player } from "@/types/player"
@@ -11,8 +10,7 @@ export default function RosterPlayerRow({
   player,
 }: RosterPlayerRowProps) {
   return (
-    <Link
-      to={`/players/${player.id}`}
+    <div
       className="
         group
         block
@@ -21,7 +19,6 @@ export default function RosterPlayerRow({
         bg-slate-900/90
         px-4
         py-3
-        hover:bg-slate-800
         last:border-b-0
         sm:px-6
       "
@@ -81,6 +78,6 @@ export default function RosterPlayerRow({
         </div>
 
       </div>
-    </Link>
+    </div>
   )
 }
