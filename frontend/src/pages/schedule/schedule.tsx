@@ -121,7 +121,7 @@ export default function Schedule() {
       <div className="mx-auto w-full max-w-5xl space-y-6 sm:space-y-8">
 
         {/* HERO HEADER */}
-        <header className="relative mt-4 overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/80 px-4 py-6 shadow-2xl backdrop-blur-xl sm:mt-6 sm:rounded-3xl sm:px-10 sm:py-10 text-center">
+        <header className="relative mt-12 overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/80 px-4 py-6 shadow-2xl backdrop-blur-xl sm:mt-16 sm:rounded-3xl sm:px-10 sm:py-10 text-center">
           <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-96 -translate-x-1/2 rounded-full bg-sky-500/10 opacity-40 blur-3xl" />
           <div className="relative z-10 mx-auto max-w-2xl">
             <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-950/80 px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-sky-300 shadow-sm">
