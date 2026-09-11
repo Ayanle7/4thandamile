@@ -105,8 +105,8 @@ export default function Schedule() {
 
   if (teamsLoading) {
     return (
-      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 sm:pt-36">
-        <div className="mx-auto w-full max-w-5xl space-y-8">
+      <main className="min-h-screen bg-slate-950 px-3 pt-24 pb-12 text-slate-100 sm:px-6 sm:pt-36">
+        <div className="mx-auto w-full max-w-5xl space-y-6 sm:space-y-8">
           <div className="mx-auto flex flex-col items-center space-y-3 text-center">
             <div className="h-6 w-32 animate-pulse rounded-full bg-slate-900" />
             <div className="h-10 w-64 animate-pulse rounded-2xl bg-slate-900" />
@@ -117,40 +117,40 @@ export default function Schedule() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
-      <div className="mx-auto w-full max-w-5xl space-y-8">
+    <main className="min-h-screen bg-slate-950 px-3 pt-24 pb-12 text-slate-100 antialiased sm:px-6 sm:pt-36">
+      <div className="mx-auto w-full max-w-5xl space-y-6 sm:space-y-8">
 
         {/* HERO HEADER */}
-        <header className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-900/80 px-6 py-8 shadow-2xl backdrop-blur-xl sm:px-10 sm:py-10 text-center">
+        <header className="relative mt-4 overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/80 px-4 py-6 shadow-2xl backdrop-blur-xl sm:mt-6 sm:rounded-3xl sm:px-10 sm:py-10 text-center">
           <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-96 -translate-x-1/2 rounded-full bg-sky-500/10 opacity-40 blur-3xl" />
           <div className="relative z-10 mx-auto max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-950/80 px-3.5 py-1 text-xs font-black uppercase tracking-widest text-sky-300 shadow-sm">
-              <Calendar className="h-3.5 w-3.5 text-sky-400" />
+            <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-950/80 px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-sky-300 shadow-sm">
+              <Calendar className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-sky-400" />
               2026 Season
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-white sm:text-5xl">
+            <h1 className="text-2xl font-black tracking-tight text-white sm:text-5xl">
               NFL Schedule
             </h1>
           </div>
         </header>
 
         {/* SCHEDULE CONTAINER */}
-        <Card className="rounded-3xl border border-slate-800/80 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+        <Card className="rounded-2xl border border-slate-800/80 bg-slate-900/90 p-4 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-8">
 
           {/* WEEK NAVIGATION */}
-          <div className="mb-6 flex justify-center">
+          <div className="mb-4 sm:mb-6 flex justify-center">
             <WeekNavigation week={week} setWeek={setWeek} />
           </div>
 
           {/* FILTER & TIME SLOT BUTTONS */}
-          <div className="mb-6 space-y-3 rounded-2xl border border-slate-800 bg-slate-950/80 p-4 shadow-inner sm:px-6">
+          <div className="mb-6 space-y-3 rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 shadow-inner sm:px-6 sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-sky-400 shadow-sm shadow-sky-400/50" />
                 <span className="text-xs font-black uppercase tracking-wider text-slate-300">
                   Week {week} Matchups
                 </span>
-                <span className="ml-2 rounded-full border border-slate-800 bg-slate-900 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-400">
+                <span className="ml-1 rounded-full border border-slate-800 bg-slate-900 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-400">
                   {gamesLoading ? "..." : filteredGames.length}
                 </span>
               </div>
@@ -159,7 +159,7 @@ export default function Schedule() {
                 {selectedTeams.length > 0 && (
                   <button
                     onClick={() => handleTeamsChange([])}
-                    className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-400 hover:bg-slate-800 hover:text-white transition"
+                    className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-400 hover:bg-slate-800 hover:text-white transition"
                   >
                     <X className="h-3.5 w-3.5" /> Clear ({selectedTeams.length})
                   </button>
@@ -175,8 +175,8 @@ export default function Schedule() {
 
             {/* UK TIME QUICK FILTER TABS - HIDDEN WHEN TEAMS ARE FILTERED */}
             {selectedTeams.length === 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/60">
-                <span className="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
+              <div className="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-slate-800/60 no-scrollbar sm:flex-wrap">
+                <span className="hidden text-xs font-bold text-slate-500 mr-1 sm:flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" /> UK Time:
                 </span>
 
@@ -184,7 +184,7 @@ export default function Schedule() {
                   { label: "All Games", key: SLOTS.ALL },
                   { label: "18:00", key: SLOTS.UK_1800 },
                   { label: "21:25", key: SLOTS.UK_2125 },
-                  { label: "Primetime (Overnight)", key: SLOTS.PRIMETIME },
+                  { label: "Primetime", key: SLOTS.PRIMETIME },
                 ].map((slot) => {
                   const isActive = activeSlot === slot.key
                   return (
@@ -193,7 +193,7 @@ export default function Schedule() {
                       type="button"
                       onClick={() => setActiveSlot(slot.key)}
                       className={`
-                        cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-all
+                        shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-all sm:py-1
                         ${
                           isActive
                             ? "bg-sky-500 text-slate-950 font-black shadow-sm shadow-sky-500/20"
@@ -220,13 +220,13 @@ export default function Schedule() {
 
               {/* BYE WARNING */}
               {selectedTeams.length > 0 && teamsOnBye.length > 0 && (
-                <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-amber-200">
+                <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-amber-200 sm:p-5">
                   <AlertCircle className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" />
                   <div>
-                    <h3 className="text-sm font-bold text-white">
+                    <h3 className="text-xs font-bold text-white sm:text-sm">
                       Some selected teams are on a bye this week.
                     </h3>
-                    <p className="mt-1 text-xs text-slate-300">
+                    <p className="mt-1 text-[11px] text-slate-300 sm:text-xs">
                       {byeTeamNames.join(", ")} do not have games scheduled for Week {week}.
                     </p>
                   </div>
@@ -239,7 +239,6 @@ export default function Schedule() {
                   {Object.entries(groupedGames).map(([slotTitle, slotGames]) => {
                     if (slotGames.length === 0) return null
 
-                    // If time slot filters are hidden (when team filter is active), render all game groups
                     if (selectedTeams.length === 0 && activeSlot !== SLOTS.ALL && activeSlot !== slotTitle) {
                       return null
                     }
@@ -248,7 +247,7 @@ export default function Schedule() {
                       <div key={slotTitle} className="space-y-3">
                         <div className="flex items-center gap-2 border-b border-slate-800/80 pb-2">
                           <span className="h-2 w-2 rounded-full bg-sky-400" />
-                          <h2 className="text-xs font-black uppercase tracking-wider text-sky-400">
+                          <h2 className="text-[11px] font-black uppercase tracking-wider text-sky-400 sm:text-xs">
                             {slotTitle}
                           </h2>
                           <span className="text-xs text-slate-500 font-semibold">
@@ -266,7 +265,7 @@ export default function Schedule() {
               ) : (
                 <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/80 bg-slate-950/50 py-16 text-center">
                   <Sparkles className="h-8 w-8 text-slate-600 mb-2" />
-                  <p className="text-base font-bold text-white">No Matchups Found</p>
+                  <p className="text-sm font-bold text-white sm:text-base">No Matchups Found</p>
                 </div>
               )}
 

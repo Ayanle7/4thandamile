@@ -27,12 +27,10 @@ export default function ScheduleFilters({
   const [conference, setConference] = useState<"AFC" | "NFC">("AFC")
   const [mounted, setMounted] = useState(false)
 
-  // Ensure portal target exists on client side
   useEffect(() => {
     setMounted(true)
   }, [])
 
-  // Lock body scroll when drawer is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden"
@@ -102,14 +100,14 @@ export default function ScheduleFilters({
             flex
             cursor-pointer
             items-center
-            gap-3
+            gap-2
             rounded-xl
             border
             border-slate-800
             bg-slate-950/80
-            px-4
-            py-2.5
-            text-sm
+            px-3.5
+            py-2
+            text-xs
             font-bold
             text-white
             shadow-sm
@@ -119,6 +117,9 @@ export default function ScheduleFilters({
             hover:border-sky-500/50
             hover:bg-slate-900
             hover:shadow-sky-950/40
+            sm:px-4
+            sm:py-2.5
+            sm:text-sm
           "
         >
           <Filter className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:scale-110" />
@@ -130,7 +131,7 @@ export default function ScheduleFilters({
           </span>
 
           {selectedTeams.length > 0 && (
-            <span className="flex h-5 items-center justify-center rounded-full bg-sky-950 border border-sky-400/30 px-2 text-[11px] font-black text-sky-300">
+            <span className="flex h-5 items-center justify-center rounded-full border border-sky-400/30 bg-sky-950 px-2 text-[11px] font-black text-sky-300">
               {selectedTeams.length}
             </span>
           )}
@@ -191,7 +192,7 @@ export default function ScheduleFilters({
               `}
             >
               {/* DRAWER HEADER */}
-              <div className="flex items-center justify-between border-b border-slate-800/80 px-6 py-5">
+              <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-4 sm:px-6 sm:py-5">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
@@ -212,7 +213,7 @@ export default function ScheduleFilters({
                     <ArrowLeft className="h-5 w-5" />
                   </button>
 
-                  <h2 className="text-xl font-black tracking-tight text-white">
+                  <h2 className="text-lg font-black tracking-tight text-white sm:text-xl">
                     Filter By Team
                   </h2>
                 </div>
@@ -238,7 +239,7 @@ export default function ScheduleFilters({
               </div>
 
               {/* CONFERENCE TABS */}
-              <div className="border-b border-slate-800/80 bg-slate-950 px-6">
+              <div className="border-b border-slate-800/80 bg-slate-950 px-4 sm:px-6">
                 <div className="grid grid-cols-2 gap-2 pt-3">
                   {(["AFC", "NFC"] as const).map((item) => (
                     <button
@@ -250,11 +251,12 @@ export default function ScheduleFilters({
                         pb-3
                         pt-2
                         text-center
-                        text-sm
+                        text-xs
                         font-black
                         uppercase
                         tracking-wider
                         transition-all
+                        sm:text-sm
                         ${
                           conference === item
                             ? "text-sky-400"
@@ -272,8 +274,8 @@ export default function ScheduleFilters({
               </div>
 
               {/* CONFERENCE CONTROLS */}
-              <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/50 px-6 py-3">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/50 px-4 py-3 sm:px-6">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 sm:text-xs">
                   {conferenceTeams.length} {conference} Teams
                 </span>
 
@@ -324,7 +326,7 @@ export default function ScheduleFilters({
               </div>
 
               {/* TEAMS LIST */}
-              <div className="flex-1 overflow-y-auto px-6 py-5">
+              <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
                 <div className="space-y-2.5">
                   {conferenceTeams.map((team) => {
                     const isSelected =
@@ -346,9 +348,10 @@ export default function ScheduleFilters({
                           justify-between
                           rounded-2xl
                           border
-                          p-3.5
+                          p-3
                           transition-all
                           duration-200
+                          sm:p-3.5
                           ${
                             isSelected
                               ? "border-sky-500/60 bg-sky-950/40 shadow-sm shadow-sky-950"
@@ -357,8 +360,8 @@ export default function ScheduleFilters({
                         `}
                       >
                         {/* Team information */}
-                        <div className="flex items-center gap-3.5">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 p-1.5 shadow-inner">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 p-1.5 shadow-inner sm:h-11 sm:w-11">
                             <img
                               src={getTeamLogo(team.name)}
                               alt={team.name}
@@ -367,11 +370,11 @@ export default function ScheduleFilters({
                           </div>
 
                           <div className="text-left">
-                            <p className="text-sm font-extrabold text-white transition-colors group-hover:text-sky-300">
+                            <p className="text-xs font-extrabold text-white transition-colors group-hover:text-sky-300 sm:text-sm">
                               {team.name}
                             </p>
 
-                            <p className="text-xs font-black uppercase tracking-wider text-sky-400">
+                            <p className="text-[11px] font-black uppercase tracking-wider text-sky-400 sm:text-xs">
                               {team.abbreviation}
                             </p>
                           </div>
@@ -406,7 +409,7 @@ export default function ScheduleFilters({
               </div>
 
               {/* BOTTOM CONTROLS */}
-              <div className="border-t border-slate-800/80 bg-slate-950/90 px-6 py-4 backdrop-blur-md">
+              <div className="border-t border-slate-800/80 bg-slate-950/90 px-4 py-4 sm:px-6 backdrop-blur-md">
                 <div className="flex items-center justify-between gap-3">
                   <button
                     type="button"
@@ -417,7 +420,7 @@ export default function ScheduleFilters({
                       items-center
                       gap-1.5
                       rounded-xl
-                      px-4
+                      px-3
                       py-3
                       text-xs
                       font-extrabold
