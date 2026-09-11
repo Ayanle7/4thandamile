@@ -7,7 +7,7 @@ import pandas as pd
 from apps.games.models import Game
 from apps.game_stats.models  import GameStats
 from apps.teams.models import Team
-
+from apps.game_stats.services import get_advanced_team_stats
 
 class Command(BaseCommand):
     help = "Synchronises NFL team game statistics"
@@ -27,6 +27,7 @@ class Command(BaseCommand):
             [season],
             summary_level="week",
         ).to_pandas()
+        pbp = nfl.load_pbp([season]).to_pandas()
 
         created = 0
         updated = 0
@@ -84,6 +85,11 @@ class Command(BaseCommand):
                 int(row["passing_first_downs"])
                 + int(row["rushing_first_downs"])
             )
+            advanced_stats = get_advanced_team_stats(
+                pbp,
+                row["game_id"],
+                team_abbreviation,
+            )
 
             _, created_flag = GameStats.objects.update_or_create(
                 game=game,
@@ -122,7 +128,14 @@ class Command(BaseCommand):
                     "first_downs": first_downs,
                     "penalties": int(row["penalties"]),
                     "penalty_yards": int(row["penalty_yards"]),
-                }
+                    "third_down_attempts": advanced_stats["third_down_attempts"],
+                    "third_down_conversions": advanced_stats["third_down_conversions"],
+                    "fourth_down_attempts": advanced_stats["fourth_down_attempts"],
+                    "fourth_down_conversions": advanced_stats["fourth_down_conversions"],
+                    "time_of_possession": advanced_stats["time_of_possession"],
+                    "red_zone_attempts": advanced_stats["red_zone_attempts"],
+                    "red_zone_conversions": advanced_stats["red_zone_conversions"],
+                    }
             )
 
             if created_flag:
@@ -138,3 +151,5 @@ class Command(BaseCommand):
                 f"Skipped: {skipped}"
             )
         )
+
+        
