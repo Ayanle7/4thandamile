@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
 
 import { Player } from "@/types/player"
 import { getTeamLogo } from "@/assets/teamLogos"
@@ -12,14 +11,12 @@ export default function PlayerCard({ player }: PlayerCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false)
 
   return (
-    <Link
-      to={`/players/${player.id}`}
+    <div
       className="
         group
         block
         w-full
         max-w-sm
-        cursor-pointer
       "
     >
       <div
@@ -32,8 +29,6 @@ export default function PlayerCard({ player }: PlayerCardProps) {
           transition-all
           duration-300
           ease-out
-          group-hover:-translate-y-3
-          group-hover:shadow-xl
         "
       >
 
@@ -72,9 +67,6 @@ export default function PlayerCard({ player }: PlayerCardProps) {
                 rounded-lg
                 bg-white
                 shadow-md
-                transition-transform
-                duration-300
-                group-hover:scale-110
               "
             >
               <img
@@ -105,7 +97,7 @@ export default function PlayerCard({ player }: PlayerCardProps) {
             </div>
           )}
 
-          {player.local_headshotl ? (
+          {player.local_headshot ? (
             <img
               src={player.local_headshot}
               alt={`${player.first_name} ${player.last_name}`}
@@ -119,7 +111,6 @@ export default function PlayerCard({ player }: PlayerCardProps) {
                 transition-opacity
                 duration-300
                 ${imageLoaded ? "opacity-100" : "opacity-0"}
-                group-hover:scale-105
               `}
             />
           ) : (
@@ -161,6 +152,6 @@ export default function PlayerCard({ player }: PlayerCardProps) {
         </div>
 
       </div>
-    </Link>
+    </div>
   )
 }
