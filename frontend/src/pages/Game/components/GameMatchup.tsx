@@ -14,7 +14,7 @@ export default function GameMatchup({ game, userTimeZone }: GameMatchupProps) {
     <div className="grid grid-cols-3 items-center">
       {/* Away team */}
       <div className="flex flex-col items-center text-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-800 bg-slate-950/60 p-3 shadow-inner sm:h-28 sm:w-28">
+        <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 shadow-inner sm:h-28 sm:w-28 sm:rounded-2xl sm:p-3">
           <img
             src={getTeamLogo(away_team.name)}
             alt={away_team.name}
@@ -22,28 +22,28 @@ export default function GameMatchup({ game, userTimeZone }: GameMatchupProps) {
           />
         </div>
 
-        <h2 className="mt-3 text-base font-black text-white sm:text-2xl">
+        <h2 className="mt-2 text-xs font-black text-white sm:mt-3 sm:text-2xl">
           {away_team.name}
         </h2>
 
-        <span className="mt-0.5 text-xs font-bold text-slate-500">
+        <span className="mt-0.5 text-[10px] font-bold text-slate-500 sm:text-xs">
           {away_team.abbreviation}
         </span>
 
-        <p className="mt-3 text-3xl font-black text-sky-400 sm:text-5xl">
+        <p className="mt-2 text-2xl font-black text-sky-400 sm:mt-3 sm:text-5xl">
           {away_score ?? "-"}
         </p>
       </div>
 
       {/* Center Details / VS */}
       <div className="flex flex-col items-center justify-center text-center">
-        <span className="rounded-full border border-slate-800 bg-slate-950 px-3 py-1 text-xs font-black text-slate-500">
+        <span className="rounded-full border border-slate-800 bg-slate-950 px-2.5 py-0.5 text-[10px] font-black text-slate-500 sm:px-3 sm:py-1 sm:text-xs">
           VS
         </span>
 
         {kickoffDate && (
-          <div className="mt-4 flex flex-col items-center gap-0.5">
-            <span className="text-xs font-bold text-slate-400">
+          <div className="mt-3 flex flex-col items-center gap-0.5 sm:mt-4">
+            <span className="text-[10px] font-bold text-slate-400 sm:text-xs">
               {kickoffDate.toLocaleDateString("en-US", {
                 timeZone: userTimeZone,
                 weekday: "short",
@@ -51,7 +51,7 @@ export default function GameMatchup({ game, userTimeZone }: GameMatchupProps) {
                 day: "numeric",
               })}
             </span>
-            <span className="text-sm font-black text-slate-200">
+            <span className="text-xs font-black text-slate-200 sm:text-sm">
               {kickoffDate.toLocaleTimeString("en-GB", {
                 timeZone: userTimeZone,
                 hour: "2-digit",
@@ -65,7 +65,7 @@ export default function GameMatchup({ game, userTimeZone }: GameMatchupProps) {
 
       {/* Home team */}
       <div className="flex flex-col items-center text-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-800 bg-slate-950/60 p-3 shadow-inner sm:h-28 sm:w-28">
+        <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 shadow-inner sm:h-28 sm:w-28 sm:rounded-2xl sm:p-3">
           <img
             src={getTeamLogo(home_team.name)}
             alt={home_team.name}
@@ -73,15 +73,15 @@ export default function GameMatchup({ game, userTimeZone }: GameMatchupProps) {
           />
         </div>
 
-        <h2 className="mt-3 text-base font-black text-white sm:text-2xl">
+        <h2 className="mt-2 text-xs font-black text-white sm:mt-3 sm:text-2xl">
           {home_team.name}
         </h2>
 
-        <span className="mt-0.5 text-xs font-bold text-slate-500">
+        <span className="mt-0.5 text-[10px] font-bold text-slate-500 sm:text-xs">
           {home_team.abbreviation}
         </span>
 
-        <p className="mt-3 text-3xl font-black text-sky-400 sm:text-5xl">
+        <p className="mt-2 text-2xl font-black text-sky-400 sm:mt-3 sm:text-5xl">
           {home_score ?? "-"}
         </p>
       </div>

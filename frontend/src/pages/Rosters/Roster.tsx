@@ -1,4 +1,5 @@
-import { Shield, AlertCircle, RefreshCw } from "lucide-react"
+import { useState, useMemo } from "react"
+import { Shield, AlertCircle, RefreshCw, Search, X } from "lucide-react"
 
 import { Card } from "@/components/ui/card"
 import RosterTeam from "./components/RosterTeam"
@@ -8,27 +9,62 @@ const conferences = ["AFC", "NFC"]
 
 export default function Roster() {
   const { divisions, loading, error } = useDivisions()
+  const [searchQuery, setSearchQuery] = useState("")
+  const [selectedConference, setSelectedConference] = useState<string>("ALL")
+
+  // Filter divisions and teams based on search query and conference selection
+  const filteredDivisions = useMemo(() => {
+    return divisions
+      .filter((division) => {
+        if (selectedConference !== "ALL" && division.conference !== selectedConference) {
+          return false
+        }
+        return true
+      })
+      .map((division) => {
+        const matchingTeams = division.teams.filter((team) =>
+          team.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          team.abbreviation.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+        return {
+          ...division,
+          teams: matchingTeams,
+        }
+      })
+      .filter((division) => division.teams.length > 0)
+  }, [divisions, searchQuery, selectedConference])
+
+  // Dynamic theme accents based on selected conference
+  const isAfc = selectedConference === "AFC"
+  const glowColor = isAfc ? "bg-red-500/10" : "bg-sky-500/10"
+  const badgeBorder = isAfc ? "border-red-400/30 bg-red-950/80 text-red-300" : "border-sky-400/30 bg-sky-950/80 text-sky-300"
+  const badgeIconColor = isAfc ? "text-red-400" : "text-sky-400"
+  const searchFocusStyles = isAfc
+    ? "focus:border-red-500 focus:ring-red-500"
+    : "focus:border-sky-500 focus:ring-sky-500"
 
   // Skeleton Loader State
   if (loading) {
     return (
-      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 sm:pt-36">
-        <div className="mx-auto w-full max-w-7xl space-y-8 p-2 sm:p-6">
+      <main className="min-h-screen bg-slate-950 px-4 pt-28 pb-12 text-slate-100 sm:pt-36">
+        <div className="mx-auto w-full max-w-7xl space-y-6 sm:space-y-8">
           {/* Header Skeleton */}
           <div className="mx-auto flex flex-col items-center space-y-3 text-center">
-            <div className="h-10 w-56 animate-pulse rounded-2xl bg-slate-900" />
-            <div className="h-5 w-80 animate-pulse rounded-xl bg-slate-900" />
+            <div className="h-8 w-44 animate-pulse rounded-2xl bg-slate-900 sm:h-10 sm:w-56" />
+            <div className="h-4 w-72 animate-pulse rounded-xl bg-slate-900 sm:h-5 sm:w-80" />
           </div>
 
-          {/* Main Content Skeleton */}
-          <Card className="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {Array.from({ length: 8 }).map((_, index) => (
-                <div key={index} className="space-y-4">
-                  <div className="h-7 w-36 animate-pulse rounded-lg bg-slate-800" />
+          {/* Search & Filter Skeleton */}
+          <div className="h-12 w-full animate-pulse rounded-2xl bg-slate-900" />
 
+          {/* Main Content Skeleton */}
+          <Card className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-4 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-8">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div key={index} className="space-y-4">
+                  <div className="h-6 w-32 animate-pulse rounded-lg bg-slate-800" />
                   <div className="space-y-2">
-                    {Array.from({ length: 4 }).map((_, teamIndex) => (
+                    {Array.from({ length: 3 }).map((_, teamIndex) => (
                       <div
                         key={teamIndex}
                         className="h-14 animate-pulse rounded-xl bg-slate-950/80 border border-slate-800/50"
@@ -47,18 +83,18 @@ export default function Roster() {
   // Error State
   if (error) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 pt-32 pb-12 text-slate-100 sm:pt-36">
-        <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-red-500/20 bg-red-500/5 p-8 text-center backdrop-blur-md">
+      <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 pt-28 pb-12 text-slate-100 sm:pt-36">
+        <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-red-500/20 bg-red-500/5 p-6 text-center backdrop-blur-md sm:p-8">
           <div className="mb-4 rounded-full bg-red-500/10 p-3 text-red-400">
             <AlertCircle className="h-8 w-8" />
           </div>
-          <h2 className="text-xl font-bold text-white">Failed to Load Rosters</h2>
-          <p className="mt-2 text-sm text-slate-400">
+          <h2 className="text-lg font-bold text-white sm:text-xl">Failed to Load Rosters</h2>
+          <p className="mt-2 text-xs text-slate-400 sm:text-sm">
             {error ?? "Unable to retrieve NFL division roster data at this time."}
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-6 flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-700"
+            className="mt-6 flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-700 active:scale-95"
           >
             <RefreshCw className="h-4 w-4" /> Try Again
           </button>
@@ -68,80 +104,158 @@ export default function Roster() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
-      <div className="mx-auto w-full max-w-7xl space-y-8">
+    <main className="min-h-screen bg-slate-950 px-3 pt-28 pb-12 text-slate-100 antialiased sm:px-4 sm:pt-36">
+      <div className="mx-auto w-full max-w-7xl space-y-6 sm:space-y-8">
 
         {/* HERO PAGE HEADING */}
-        <header className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-900/80 px-6 py-8 shadow-2xl backdrop-blur-xl sm:px-10 sm:py-10 text-center">
-          {/* Ambient Lighting Glow */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-96 -translate-x-1/2 rounded-full bg-sky-500/10 opacity-40 blur-3xl" />
+        <header className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/80 px-4 py-6 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:px-10 sm:py-10 text-center">
+          {/* Ambient Lighting Glow (Dynamic transition between Red and Sky) */}
+          <div className={`pointer-events-none absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full opacity-45 blur-3xl transition-all duration-500 sm:h-72 sm:w-96 ${glowColor}`} />
 
           <div className="relative z-10 mx-auto max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-950/80 px-3.5 py-1 text-xs font-black uppercase tracking-widest text-sky-300 shadow-sm">
-              <Shield className="h-3.5 w-3.5 text-sky-400" />
+            <div className={`mb-3 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-black uppercase tracking-widest shadow-sm transition-all duration-300 ${badgeBorder}`}>
+              <Shield className={`h-3.5 w-3.5 ${badgeIconColor}`} />
               League Directory
             </div>
 
-            <h1 className="text-3xl font-black tracking-tight text-white sm:text-5xl">
+            <h1 className="text-2xl font-black tracking-tight text-white sm:text-5xl">
               NFL Rosters
             </h1>
 
-            <p className="mt-2 text-base font-medium text-slate-400">
+            <p className="mt-2 text-xs font-medium text-slate-400 sm:text-base">
               Select any team to explore active player rosters, positions, and details.
             </p>
           </div>
         </header>
 
-        {/* ROSTERS CONTAINER */}
-        <Card className="rounded-3xl border border-slate-800/80 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
-
-          {conferences.map((conference) => {
-            const conferenceDivisions = divisions.filter(
-              (division) => division.conference === conference
-            )
-
-            return (
-              <section
-                key={conference}
-                className="mb-12 last:mb-0"
+        {/* FILTER & SEARCH CONTROLS (MOBILE-FIRST) */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          
+          {/* SEARCH BAR */}
+          <div className="relative flex-1">
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search team name or abbreviation..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={`w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-10 pr-10 text-sm text-white placeholder-slate-500 shadow-inner backdrop-blur transition outline-none ring-1 ring-transparent ${searchFocusStyles}`}
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-white"
+                aria-label="Clear search"
               >
-                {/* CONFERENCE HEADER */}
-                <div className="mb-6 flex items-center gap-3 border-b border-slate-800/80 pb-3">
-                  <div className="h-6 w-1.5 rounded-full bg-sky-400 shadow-sm shadow-sky-400/50" />
-                  <h2 className="text-2xl font-black tracking-wider text-white sm:text-3xl">
-                    {conference}
-                  </h2>
-                  <span className="ml-auto rounded-full border border-slate-800 bg-slate-950/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    4 Divisions
-                  </span>
-                </div>
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
 
-                {/* DIVISIONS GRID */}
-                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                  {conferenceDivisions.map((division) => (
-                    <div key={division.region} className="space-y-3">
+          {/* CONFERENCE FILTER PILLS */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            {["ALL", ...conferences].map((conf) => {
+              const isSelected = selectedConference === conf
+              let activeStyles = "border-sky-500 bg-sky-500 text-slate-950 shadow-md shadow-sky-950/50"
+              
+              if (isSelected) {
+                if (conf === "AFC") {
+                  activeStyles = "border-red-500 bg-red-500 text-white shadow-md shadow-red-950/50"
+                } else if (conf === "NFC") {
+                  activeStyles = "border-sky-500 bg-sky-500 text-slate-950 shadow-md shadow-sky-950/50"
+                }
+              }
 
-                      {/* DIVISION HEADING */}
-                      <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-400">
-                        {conference} {division.region}
-                      </h3>
+              return (
+                <button
+                  key={conf}
+                  onClick={() => setSelectedConference(conf)}
+                  className={`rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border ${
+                    isSelected
+                      ? activeStyles
+                      : "border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 hover:text-white"
+                  }`}
+                >
+                  {conf === "ALL" ? "All Conferences" : conf}
+                </button>
+              )
+            })}
+          </div>
+        </div>
 
-                      {/* TEAMS LIST */}
-                      <div className="space-y-2">
-                        {division.teams.map((team) => (
-                          <RosterTeam
-                            key={team.abbreviation}
-                            team={team}
-                          />
-                        ))}
+        {/* ROSTERS CONTAINER */}
+        <Card className="rounded-2xl border border-slate-800/80 bg-slate-900/90 p-4 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-10">
+
+          {filteredDivisions.length === 0 ? (
+            <div className="py-16 text-center">
+              <p className="text-base font-bold text-slate-300">No teams found</p>
+              <p className="mt-1 text-xs text-slate-500">
+                Try adjusting your search query or conference filter.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery("")
+                  setSelectedConference("ALL")
+                }}
+                className="mt-4 rounded-lg bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            conferences.map((conference) => {
+              const conferenceDivisions = filteredDivisions.filter(
+                (division) => division.conference === conference
+              )
+
+              if (conferenceDivisions.length === 0) return null
+
+              const indicatorColor = conference === "AFC" ? "bg-red-500 shadow-red-500/50" : "bg-sky-400 shadow-sky-400/50"
+              const headingColor = conference === "AFC" ? "text-red-400" : "text-sky-400"
+
+              return (
+                <section
+                  key={conference}
+                  className="mb-10 last:mb-0"
+                >
+                  {/* CONFERENCE HEADER */}
+                  <div className="mb-5 flex items-center gap-3 border-b border-slate-800/80 pb-3">
+                    <div className={`h-5 w-1.5 rounded-full shadow-sm sm:h-6 ${indicatorColor}`} />
+                    <h2 className="text-xl font-black tracking-wider text-white sm:text-3xl">
+                      {conference}
+                    </h2>
+                    <span className="ml-auto rounded-full border border-slate-800 bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:px-3 sm:py-1 sm:text-xs">
+                      {conferenceDivisions.length} {conferenceDivisions.length === 1 ? "Division" : "Divisions"}
+                    </span>
+                  </div>
+
+                  {/* DIVISIONS GRID */}
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 sm:gap-8">
+                    {conferenceDivisions.map((division) => (
+                      <div key={division.region} className="space-y-3">
+
+                        {/* DIVISION HEADING */}
+                        <h3 className={`text-xs font-extrabold uppercase tracking-wider sm:text-sm ${headingColor}`}>
+                          {conference} {division.region}
+                        </h3>
+
+                        {/* TEAMS LIST */}
+                        <div className="space-y-2">
+                          {division.teams.map((team) => (
+                            <RosterTeam
+                              key={team.abbreviation}
+                              team={team}
+                            />
+                          ))}
+                        </div>
+
                       </div>
-
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )
-          })}
+                    ))}
+                  </div>
+                </section>
+              )
+            })
+          )}
 
         </Card>
 

@@ -81,29 +81,7 @@ const Navbar = ({
                 </div>
 
                 {/* AUTH BUTTONS */}
-                <div className="flex items-center gap-6">
-                  <button
-                    type="button"
-                    className="
-                      cursor-pointer
-                      text-xs
-                      font-bold
-                      uppercase
-                      tracking-wider
-                      text-slate-300
-                      transition-colors
-                      hover:text-white
-                    "
-                  >
-                    Sign In
-                  </button>
-
-                  <div className="transition-transform duration-200 hover:scale-105 active:scale-95">
-                    <ActionButton setSelectedPage={setSelectedPage}>
-                      Register
-                    </ActionButton>
-                  </div>
-                </div>
+            
               </div>
             ) : (
 
@@ -234,40 +212,7 @@ const Navbar = ({
             </div>
 
             {/* MOBILE AUTH */}
-            <div className="flex flex-col gap-3 border-t border-slate-800/80 pt-6">
-              <button
-                type="button"
-                className="
-                  w-full
-                  cursor-pointer
-                  rounded-xl
-                  border
-                  border-slate-800
-                  bg-slate-900
-                  py-3.5
-                  text-center
-                  text-xs
-                  font-bold
-                  uppercase
-                  tracking-wider
-                  text-slate-200
-                  transition
-                  hover:bg-slate-800
-                  hover:text-white
-                "
-              >
-                Sign In
-              </button>
-
-              <div
-                onClick={() => setIsMenuToggled(false)}
-                className="w-full"
-              >
-                <ActionButton setSelectedPage={setSelectedPage}>
-                  Register
-                </ActionButton>
-              </div>
-            </div>
+            
           </aside>
         </>
       )}
