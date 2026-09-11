@@ -1,57 +1,54 @@
 import type { SelectedPage } from "@/types/types";
-import useMediaQuery from "@/hooks/useMediaQuery";
 import { Button } from "@/components/ui/button";
 import HomeHero from "@/assets/hero.jpg";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   setSelectedPage: (value: SelectedPage) => void;
 };
 
 const Home = ({ setSelectedPage }: Props) => {
-  const isAboveMediumScreens = useMediaQuery("(min-width: 1060px)");
+  const navigate = useNavigate();
 
   return (
     <>
       {/* HOME SECTION */}
       <section
         id="home"
-        className="relative w-full h-[640px] sm:min-h-[100dvh] flex flex-col items-center justify-center text-center text-white px-4 pt-16 pb-12 sm:px-6 sm:pt-0 overflow-hidden bg-slate-950 mt-24 sm:mt-0"
+        className="relative mt-24 flex h-[640px] w-full flex-col items-end justify-end overflow-hidden bg-slate-950 pl-4 pr-8 pt-16 pb-60 text-right sm:mt-0 sm:min-h-[100dvh] sm:items-center sm:justify-center sm:px-6 sm:pt-24 sm:pb-8 sm:text-center"
       >
         {/* Background Image Container */}
-        <div className="absolute inset-0 z-0 w-full h-full">
-          <img 
-            src={HomeHero} 
-            alt="Hero background" 
-            className="w-full h-full object-cover object-[20%_center] sm:object-center"
+        <div className="absolute inset-0 z-0 h-full w-full">
+          <img
+            src={HomeHero}
+            alt="Hero background"
+            className="h-full w-full object-cover object-[20%_center] sm:object-center"
           />
+
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-black/60 to-black/40 sm:bg-black/50"></div>
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center">
-          <h1 className="text-3xl sm:text-6xl font-extrabold tracking-tight mb-3 sm:mb-4 drop-shadow-xl">
-            Welcome to <span className="text-sky-400">4thandamile</span>
+        <div className="relative z-20 flex w-full max-w-3xl flex-col items-end sm:mx-auto sm:items-center">
+          <h1 className="mb-0 text-3xl font-extrabold tracking-tight text-white drop-shadow-xl sm:mb-1 sm:text-6xl">
+            Welcome to <span className="text-white">4thandamile</span>
           </h1>
-          
-          <p className="text-sm sm:text-xl font-medium mb-6 sm:mb-8 text-gray-200 max-w-xl text-balance drop-shadow-md">
-            NFL stats, schedules, and insights — all in one place.
+
+          <p className="mb-6 max-w-xl text-balance text-sm font-medium text-gray-200 drop-shadow-md sm:mb-8 sm:text-xl">
+            Dive into NFL stats, teams, games, and more.
           </p>
 
-          <Button
-            variant="default"
-            size="lg"
-            className="w-auto px-8 shadow-xl text-sm sm:text-base font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-all transform active:scale-95"
-            onClick={() => setSelectedPage(SelectedPage.Division)}
-          >
-            Get Started
-          </Button>
-        </div>
-
-        {isAboveMediumScreens && (
-          <div className="absolute bottom-10 z-10 text-sm font-medium text-gray-300 animate-bounce">
-            Scroll down for more ↓
+          <div className="flex w-full justify-end pr-18 sm:justify-center sm:pr-0">
+            <Button
+              variant="default"
+              size="lg"
+              className="w-auto cursor-pointer border border-white/20 bg-white px-8 text-sm font-bold text-slate-950 shadow-xl transition-all hover:bg-slate-200 active:scale-95 sm:text-base"
+              onClick={() => navigate("/schedule")}
+            >
+              Get Started
+            </Button>
           </div>
-        )}
+        </div>
       </section>
     </>
   );
