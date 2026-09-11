@@ -1,4 +1,3 @@
-// Game.tsx
 import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
 import { ChevronLeft, RefreshCw, AlertCircle } from "lucide-react"
