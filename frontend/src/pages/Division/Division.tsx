@@ -6,6 +6,7 @@ import ConferenceTabs from "./components/ConferenceTabs"
 import DivisionTabs from "./components/DivisionTabs"
 import StandingsTable from "./components/StandingsTable"
 import { useDivisions } from "./hooks/useDivisions"
+import { useDivisionStandings } from "./hooks/useDivisionStandings"
 
 export default function Division() {
   const { divisions, loading, error } = useDivisions()
@@ -18,10 +19,15 @@ export default function Division() {
     (division) => division.conference === activeConference
   )
 
-  const divisionNames = conferenceDivisions.map((division) => division.region)
+  const divisionNames = conferenceDivisions.map(
+    (division) => division.region
+  )
 
   useEffect(() => {
-    if (divisionNames.length > 0 && !divisionNames.includes(activeDivision)) {
+    if (
+      divisionNames.length > 0 &&
+      !divisionNames.includes(activeDivision)
+    ) {
       setActiveDivision(divisionNames[0])
     }
   }, [activeConference, divisionNames, activeDivision])
@@ -30,12 +36,23 @@ export default function Division() {
     (division) => division.region === activeDivision
   )
 
+  // Fetch standings for the selected division
+  const {
+    teams,
+    loading: standingsLoading,
+    error: standingsError,
+  } = useDivisionStandings(
+    selectedDivision?.id,
+    2026
+  )
+
   if (loading) {
     return (
       <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/80 py-24 shadow-2xl">
             <RefreshCw className="h-8 w-8 animate-spin text-sky-400" />
+
             <p className="mt-4 text-xs font-bold text-slate-400">
               Loading Division Standings...
             </p>
@@ -51,7 +68,10 @@ export default function Division() {
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col items-center justify-center rounded-3xl border border-rose-500/30 bg-rose-500/10 p-12 text-center text-rose-200">
             <AlertCircle className="mb-2 h-8 w-8 text-rose-400" />
-            <p className="text-base font-bold">{error}</p>
+
+            <p className="text-base font-bold">
+              {error}
+            </p>
           </div>
         </div>
       </main>
@@ -61,14 +81,18 @@ export default function Division() {
   return (
     <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
       <div className="mx-auto w-full max-w-5xl">
+
         {/* Page Heading */}
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-black tracking-widest text-sky-400 uppercase">
-            <Trophy className="h-3.5 w-3.5" /> Divsion Standings
+            <Trophy className="h-3.5 w-3.5" />
+            Division Standings
           </div>
+
           <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl">
             Division Standings
           </h1>
+
           <p className="mt-2 text-xs font-semibold text-slate-400 sm:text-sm">
             Track real-time division leadership across the AFC and NFC.
           </p>
@@ -76,6 +100,7 @@ export default function Division() {
 
         {/* Main Glass Card */}
         <Card className="overflow-hidden border-slate-800/80 bg-slate-900/90 shadow-2xl backdrop-blur-xl">
+
           <ConferenceTabs
             activeConference={activeConference}
             onConferenceChange={setActiveConference}
@@ -94,12 +119,31 @@ export default function Division() {
                   <h2 className="text-xl font-black text-white">
                     {activeConference} {activeDivision}
                   </h2>
+
                   <span className="text-xs font-bold text-slate-400">
                     {selectedDivision.teams.length} Teams
                   </span>
                 </div>
 
-                <StandingsTable teams={selectedDivision.teams} />
+                {standingsLoading ? (
+                  <div className="flex flex-col items-center justify-center py-16">
+                    <RefreshCw className="h-6 w-6 animate-spin text-sky-400" />
+
+                    <p className="mt-3 text-xs font-bold text-slate-500">
+                      Loading standings...
+                    </p>
+                  </div>
+                ) : standingsError ? (
+                  <div className="flex flex-col items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-rose-200">
+                    <AlertCircle className="mb-2 h-6 w-6 text-rose-400" />
+
+                    <p className="text-sm font-bold">
+                      {standingsError}
+                    </p>
+                  </div>
+                ) : (
+                  <StandingsTable teams={teams} />
+                )}
               </>
             ) : (
               <div className="py-12 text-center text-xs font-bold text-slate-500">

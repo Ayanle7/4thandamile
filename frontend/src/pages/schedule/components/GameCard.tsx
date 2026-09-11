@@ -19,47 +19,63 @@ export default function GameCard({ game, userTimeZone }: Props) {
         flex-col
         items-center
         justify-center
-        gap-1
+        gap-1.5
         border-b
         border-slate-800
         bg-slate-900/90
-        px-4
-        py-5
+        px-3
+        py-4
         transition-colors
         last:border-b-0
         hover:bg-slate-800/80
+        sm:px-4
+        sm:py-5
       "
     >
       {/* Matchup */}
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex w-full items-center justify-between sm:justify-center sm:gap-4">
 
         {/* Away */}
-        <div className="flex w-32 items-center justify-end gap-3">
-          <span className="text-sm font-bold text-white group-hover:text-sky-300">
+        <div className="flex flex-1 items-center justify-end gap-2 sm:w-32 sm:flex-initial sm:gap-3">
+          <span className="truncate text-xs font-bold text-white group-hover:text-sky-300 sm:text-sm">
             {game.away_team.abbreviation}
           </span>
 
           <img
             src={getTeamLogo(game.away_team.name)}
             alt={game.away_team.name}
-            className="h-8 w-8 object-contain"
+            className="h-7 w-7 object-contain sm:h-8 sm:w-8"
           />
         </div>
 
-        {/* @ */}
-        <span className="text-sm font-black text-sky-400">
-          @
-        </span>
+        {/* Score or @ */}
+        <div className="mx-2 shrink-0 sm:mx-0">
+          {game.status === "final" ? (
+            <div className="flex flex-col items-center">
+              <span className="text-xs font-black text-white sm:text-sm">
+                {game.away_score} - {game.home_score}
+              </span>
+
+              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 sm:text-[10px]">
+                Final
+              </span>
+            </div>
+          ) : (
+            <span className="text-xs font-black text-sky-400 sm:text-sm">
+              @
+            </span>
+          )}
+        </div>
 
         {/* Home */}
-        <div className="flex w-32 items-center gap-3">
+        <div className="flex flex-1 items-center gap-2 sm:w-32 sm:flex-initial sm:gap-3">
           <img
             src={getTeamLogo(game.home_team.name)}
             alt={game.home_team.name}
-            className="h-8 w-8 object-contain"
+            className="h-7 w-7 object-contain sm:h-8 sm:w-8"
           />
 
-          <span className="text-sm font-bold text-white group-hover:text-sky-300">
+          <span className="truncate text-xs font-bold text-white group-hover:text-sky-300 sm:text-sm">
             {game.home_team.abbreviation}
           </span>
         </div>
@@ -69,7 +85,7 @@ export default function GameCard({ game, userTimeZone }: Props) {
       {kickoff ? (
         <>
           {/* Date */}
-          <p className="mt-1 text-xs font-medium text-slate-400">
+          <p className="mt-0.5 text-[11px] font-medium text-slate-400 sm:mt-1 sm:text-xs">
             {kickoff.toLocaleDateString("en-US", {
               timeZone: userTimeZone,
               weekday: "short",
@@ -79,7 +95,7 @@ export default function GameCard({ game, userTimeZone }: Props) {
           </p>
 
           {/* Time (24-Hour Format) */}
-          <p className="text-xs font-semibold text-slate-300">
+          <p className="text-[11px] font-semibold text-slate-300 sm:text-xs">
             {kickoff.toLocaleTimeString("en-GB", {
               timeZone: userTimeZone,
               hour: "2-digit",
@@ -89,7 +105,7 @@ export default function GameCard({ game, userTimeZone }: Props) {
           </p>
         </>
       ) : (
-        <p className="mt-1 text-xs font-medium text-slate-500">TBD</p>
+        <p className="mt-0.5 text-[11px] font-medium text-slate-500 sm:mt-1 sm:text-xs">TBD</p>
       )}
     </div>
   )

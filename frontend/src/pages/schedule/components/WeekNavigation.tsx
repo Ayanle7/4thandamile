@@ -7,8 +7,8 @@ type Props = {
 
 export default function WeekNavigation({ week, setWeek }: Props) {
   return (
-    <div className="flex w-full justify-center px-4 py-2">
-      <div className="relative flex items-center gap-4 sm:gap-6 rounded-3xl border border-slate-800/90 bg-slate-900/95 p-2 sm:p-2.5 shadow-2xl backdrop-blur-2xl">
+    <div className="flex w-full justify-center px-2 py-2 sm:px-4">
+      <div className="relative flex w-full max-w-md items-center justify-between gap-2 rounded-2xl border border-slate-800/90 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-2xl sm:max-w-none sm:justify-center sm:gap-6 sm:rounded-3xl sm:p-2.5">
         
         {/* Ambient Top Glow */}
         <div className="pointer-events-none absolute -top-12 left-1/2 h-20 w-48 -translate-x-1/2 rounded-full bg-sky-500/20 blur-2xl" />
@@ -22,15 +22,16 @@ export default function WeekNavigation({ week, setWeek }: Props) {
             group
             relative
             flex
-            h-12
-            w-12
+            h-11
+            w-11
             sm:h-14
             sm:w-14
             shrink-0
             cursor-pointer
             items-center
             justify-center
-            rounded-2xl
+            rounded-xl
+            sm:rounded-2xl
             border
             border-slate-800
             bg-slate-950/80
@@ -52,21 +53,21 @@ export default function WeekNavigation({ week, setWeek }: Props) {
             disabled:hover:scale-100
           "
         >
-          <ChevronLeft className="h-6 w-6 stroke-[2.5] transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.5] transition-transform duration-200 group-hover:-translate-x-0.5" />
         </button>
 
         {/* CENTERED WEEK BRANDING */}
-        <div className="flex min-w-[170px] sm:min-w-[210px] flex-col items-center justify-center rounded-2xl border border-slate-800/80 bg-slate-950/90 px-6 py-2.5 shadow-inner">
-          <div className="mb-0.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-950/80 px-2.5 py-0.5 text-[10px] sm:text-xs font-black uppercase tracking-widest text-sky-400 shadow-sm">
-            <Flame className="h-3 w-3 text-sky-400 animate-pulse" />
+        <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-slate-800/80 bg-slate-950/90 px-4 py-2 shadow-inner sm:min-w-[210px] sm:flex-initial sm:rounded-2xl sm:px-6 sm:py-2.5">
+          <div className="mb-0.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-950/80 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-sky-400 shadow-sm sm:px-2.5 sm:text-xs">
+            <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-sky-400 animate-pulse" />
             Week
           </div>
 
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-4xl font-black tracking-tight text-white drop-shadow-md">
+          <div className="flex items-baseline gap-1.5 sm:gap-2">
+            <span className="text-xl font-black tracking-tight text-white drop-shadow-md sm:text-4xl">
               {week}
             </span>
-            <span className="text-xs sm:text-sm font-extrabold text-slate-500 uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider sm:text-sm">
               / 18
             </span>
           </div>
@@ -81,15 +82,16 @@ export default function WeekNavigation({ week, setWeek }: Props) {
             group
             relative
             flex
-            h-12
-            w-12
+            h-11
+            w-11
             sm:h-14
             sm:w-14
             shrink-0
             cursor-pointer
             items-center
             justify-center
-            rounded-2xl
+            rounded-xl
+            sm:rounded-2xl
             border
             border-slate-800
             bg-slate-950/80
@@ -111,7 +113,7 @@ export default function WeekNavigation({ week, setWeek }: Props) {
             disabled:hover:scale-100
           "
         >
-          <ChevronRight className="h-6 w-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+          <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
         </button>
 
       </div>

@@ -7,14 +7,58 @@ interface GameStatsProps {
 
 export default function GameStats({ stats }: GameStatsProps) {
   const statRows = [
-    { label: "First Downs", value: stats.first_downs, max: 35 },
-    { label: "Passing Yards", value: stats.passing_yards, max: 400 },
-    { label: "Rushing Yards", value: stats.rushing_yards, max: 250 },
+    {
+      label: "First Downs",
+      value: stats.first_downs,
+      max: 35,
+    },
+    {
+      label: "Passing",
+      value: stats.pass_completions,
+      formatted: `${stats.pass_completions} / ${stats.pass_attempts}`,
+      max: 40,
+    },
+    {
+      label: "Passing Yards",
+      value: stats.passing_yards,
+      max: 400,
+    },
+    {
+      label: "Rushing Yards",
+      value: stats.rushing_yards,
+      max: 250,
+    },
     {
       label: "Turnovers",
       value: stats.interceptions_thrown + stats.fumbles_lost,
       formatted: `${stats.interceptions_thrown + stats.fumbles_lost} (${stats.interceptions_thrown} INT, ${stats.fumbles_lost} FUM)`,
       max: 5,
+    },
+    {
+      label: "Third Down",
+      value: stats.third_down_conversions,
+      formatted: `${stats.third_down_conversions} / ${stats.third_down_attempts}`,
+      max: 15,
+    },
+    {
+      label: "Fourth Down",
+      value: stats.fourth_down_conversions,
+      formatted: `${stats.fourth_down_conversions} / ${stats.fourth_down_attempts}`,
+      max: 5,
+    },
+    {
+      label: "Time of Possession",
+      value: stats.time_of_possession
+        ? stats.time_of_possession / 60
+        : 0,
+      formatted: formatDuration(stats.time_of_possession),
+      max: 45,
+    },
+    {
+      label: "Red Zone",
+      value: stats.red_zone_conversions,
+      formatted: `${stats.red_zone_conversions} / ${stats.red_zone_attempts}`,
+      max: 8,
     },
     {
       label: "Penalties",
@@ -28,7 +72,9 @@ export default function GameStats({ stats }: GameStatsProps) {
     <div className="rounded-3xl border border-slate-800/80 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
       <div className="mb-6 flex items-center gap-2 border-b border-slate-800/80 pb-4">
         <BarChart3 className="h-5 w-5 text-sky-400" />
-        <h2 className="text-lg font-black text-white">Team Statistics</h2>
+        <h2 className="text-lg font-black text-white">
+          Team Statistics
+        </h2>
       </div>
 
       <div className="space-y-5">
@@ -41,13 +87,15 @@ export default function GameStats({ stats }: GameStatsProps) {
           return (
             <div key={row.label} className="space-y-1.5">
               <div className="flex justify-between text-xs font-bold">
-                <span className="text-slate-400">{row.label}</span>
+                <span className="text-slate-400">
+                  {row.label}
+                </span>
+
                 <span className="text-sky-300">
                   {row.formatted ?? row.value}
                 </span>
               </div>
 
-              {/* Stat visual bar */}
               <div className="h-2 w-full overflow-hidden rounded-full bg-slate-950">
                 <div
                   className="h-full rounded-full bg-sky-500 transition-all duration-500"
@@ -60,4 +108,30 @@ export default function GameStats({ stats }: GameStatsProps) {
       </div>
     </div>
   )
+}
+
+function formatDuration(duration: string | number | null | undefined) {
+  if (!duration) return "0:00"
+
+  if (typeof duration === "number") {
+    const totalSeconds = Math.floor(duration)
+    const minutes = Math.floor(totalSeconds / 60)
+    const seconds = totalSeconds % 60
+
+    return `${minutes}:${seconds.toString().padStart(2, "0")}`
+  }
+
+  const match = duration.match(/(\d+):(\d+):(\d+)/)
+
+  if (match) {
+    const hours = Number(match[1])
+    const minutes = Number(match[2])
+    const seconds = Number(match[3])
+
+    return `${hours * 60 + minutes}:${seconds
+      .toString()
+      .padStart(2, "0")}`
+  }
+
+  return duration
 }
