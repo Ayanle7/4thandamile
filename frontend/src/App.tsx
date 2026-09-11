@@ -52,7 +52,6 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/division" element={<Division />} />
-        <Route path="/players" element={<Player />} />
         <Route path="/teams/:teamAbbreviation" element={<Team />} />
         <Route path="/games/:gameId" element={<Game />} />
         <Route path="/rosters" element={<Roster />} />
