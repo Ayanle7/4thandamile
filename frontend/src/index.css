@@ -1,9 +1,7 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&family=Montserrat:ital@0;1&display=swap');
 
-@plugin 'tailwindcss-animate';
 @import "tailwindcss";
-
+@plugin 'tailwindcss-animate';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -13,9 +11,7 @@ body,
 .app {
     height: 100%;
     width: 100%;
-    font-family: "Dm Sans", sans-serif;
-    @apply text-orange-500;
-
+    font-family: "DM Sans", sans-serif;
 }
 
 @theme inline {
@@ -57,7 +53,6 @@ body,
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
-
 }
 
 :root {
@@ -93,7 +88,6 @@ body,
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
-
 }
 
 .dark {
@@ -126,9 +120,8 @@ body,
     --sidebar-primary-foreground: oklch(0.985 0 0);
     --sidebar-accent: oklch(0.269 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-border: oklch(1.0 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
-
 }
 
 @layer base {
@@ -138,6 +131,12 @@ body,
 
   body {
     @apply bg-background text-foreground;
+  }
+  
+  /* If you want default text color to be orange where not overridden, handle it here or via standard CSS */
+  #root,
+  .app {
+    color: var(--color-orange-500, #f97316);
   }
 }
 
@@ -150,3 +149,19 @@ body,
   display: none;
 }
 
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%; 
+}
+
+html,
+body,
+#root {
+  background-color: #030712; /* Matches bg-slate-950 */
+  color: #f97316;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
