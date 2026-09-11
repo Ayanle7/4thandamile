@@ -29,7 +29,7 @@ export default function StandingsTable({ teams }: StandingsTableProps) {
 
         return (
           <div
-            key={team.name}
+            key={team.team}
             className="grid grid-cols-[1fr_50px_50px_70px_80px] sm:grid-cols-[1fr_60px_60px_80px_120px] items-center border-b border-slate-800/60 px-4 py-3.5 transition-colors last:border-b-0 hover:bg-slate-800/50"
           >
             {/* Team Info */}
@@ -42,14 +42,14 @@ export default function StandingsTable({ teams }: StandingsTableProps) {
               </span>
 
               <img
-                src={getTeamLogo(team.name)}
-                alt={team.name}
+                src={getTeamLogo(team.team)}
+                alt={team.team}
                 className="h-8 w-8 object-contain transition-transform group-hover:scale-110"
               />
 
               <div className="flex flex-col truncate">
                 <span className="truncate text-sm font-bold text-white group-hover:text-sky-300">
-                  {team.name}
+                  {team.team}
                 </span>
                 <span className="text-[10px] font-bold text-slate-500 sm:hidden">
                   {team.abbreviation}
