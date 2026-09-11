@@ -28,7 +28,6 @@ const Navbar = ({
     "Schedule",
     "Division",
     "Rosters",
-    "Contact Us",
   ] as const
 
   return (

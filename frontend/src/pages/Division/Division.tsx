@@ -56,7 +56,7 @@ export default function Division() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+      <main className="min-h-screen bg-slate-950 px-4 pt-40 pb-12 text-slate-100 antialiased sm:pt-36">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/80 py-24 shadow-2xl">
             <RefreshCw className="h-8 w-8 animate-spin text-sky-400" />
@@ -72,7 +72,7 @@ export default function Division() {
 
   if (error) {
     return (
-      <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+      <main className="min-h-screen bg-slate-950 px-4 pt-40 pb-12 text-slate-100 antialiased sm:pt-36">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col items-center justify-center rounded-3xl border border-rose-500/30 bg-rose-500/10 p-12 text-center text-rose-200">
             <AlertCircle className="mb-2 h-8 w-8 text-rose-400" />
@@ -87,7 +87,7 @@ export default function Division() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
+    <main className="min-h-screen bg-slate-950 px-4 pt-40 pb-12 text-slate-100 antialiased sm:pt-36">
       <div className="mx-auto w-full max-w-5xl relative">
 
         {/* Ambient Lighting Glow (Dynamic transition between Red and Sky) */}

@@ -14,7 +14,6 @@ const Link = ({ page, setSelectedPage }: Props) => {
     Schedule: "/schedule",
     Division: "/division",
     Rosters: "/rosters",
-    "Contact Us": "/contact",
   }
 
   const path = routes[page]

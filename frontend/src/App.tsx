@@ -5,10 +5,10 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
 
 import Home from "@/pages/index";
-import Login from "@/pages/Login";
+//import Login from "@/pages/Login";
 import Schedule from "@/pages/Schedule/Schedule";
 import Division from "@/pages/Division/Division";
-import Player from "@/pages/Players/Player";
+//import Player from "@/pages/Players/Player";
 import Team from "@/pages/Teams/Team";
 import Game from "@/pages/Game/Game";
 import Roster from "@/pages/Rosters/Roster";
@@ -49,7 +49,6 @@ export default function App() {
           path="/"
           element={<Home setSelectedPage={setSelectedPage} />}
         />
-        <Route path="/login" element={<Login />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/division" element={<Division />} />
         <Route path="/teams/:teamAbbreviation" element={<Team />} />
