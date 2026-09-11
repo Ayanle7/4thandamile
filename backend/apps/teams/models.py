@@ -6,6 +6,7 @@ class Team(models.Model):
     name = models.CharField(max_length=100, unique=True)
     abbreviation = models.CharField(max_length=5, unique=True)
     city = models.CharField(max_length=100)
+    primary_color = models.CharField(max_length=7, default="#FFFFFF")
 
     division = models.ForeignKey(
         Division,
