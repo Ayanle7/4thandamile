@@ -69,15 +69,15 @@ export default function GameStats({ stats }: GameStatsProps) {
   ]
 
   return (
-    <div className="rounded-3xl border border-slate-800/80 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-      <div className="mb-6 flex items-center gap-2 border-b border-slate-800/80 pb-4">
-        <BarChart3 className="h-5 w-5 text-sky-400" />
-        <h2 className="text-lg font-black text-white">
+    <div className="rounded-2xl border border-slate-800/80 bg-slate-900/90 p-4 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-8">
+      <div className="mb-4 flex items-center gap-2 border-b border-slate-800/80 pb-3 sm:mb-6 sm:pb-4">
+        <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5 text-sky-400" />
+        <h2 className="text-base font-black text-white sm:text-lg">
           Team Statistics
         </h2>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         {statRows.map((row) => {
           const percentage = Math.min(
             100,
@@ -85,8 +85,8 @@ export default function GameStats({ stats }: GameStatsProps) {
           )
 
           return (
-            <div key={row.label} className="space-y-1.5">
-              <div className="flex justify-between text-xs font-bold">
+            <div key={row.label} className="space-y-1 sm:space-y-1.5">
+              <div className="flex justify-between text-[11px] sm:text-xs font-bold">
                 <span className="text-slate-400">
                   {row.label}
                 </span>
@@ -96,7 +96,7 @@ export default function GameStats({ stats }: GameStatsProps) {
                 </span>
               </div>
 
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-950">
+              <div className="h-1.5 sm:h-2 w-full overflow-hidden rounded-full bg-slate-950">
                 <div
                   className="h-full rounded-full bg-sky-500 transition-all duration-500"
                   style={{ width: `${percentage}%` }}
