@@ -24,7 +24,7 @@ export default function ScheduleFilters({
   setSelectedTeams,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false)
-  const [conference, setConference] = useState<"AFC" | "NFC">("AFC")
+  const [conference, setConference] = useState<"AFC" | "NFC">("NFC")
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -88,6 +88,25 @@ export default function ScheduleFilters({
     setSelectedTeams([])
   }
 
+  // Dynamic theme accents based on active conference inside the filter drawer
+  const isAfc = conference === "AFC"
+  const themeAccentText = isAfc ? "text-red-400" : "text-sky-400"
+  const themeHoverBorder = isAfc ? "hover:border-red-500/50" : "hover:border-sky-500/50"
+  const themeHoverShadow = isAfc ? "hover:shadow-red-950/40" : "hover:shadow-sky-950/40"
+  const badgeBorder = isAfc ? "border-red-400/30 bg-red-950 text-red-300" : "border-sky-400/30 bg-sky-950 text-sky-300"
+  const selectAllBtnStyles = isAfc
+    ? "border-red-400/30 bg-red-950/80 text-red-300 hover:bg-red-900/80"
+    : "border-sky-400/30 bg-sky-950/80 text-sky-300 hover:bg-sky-900/80"
+  const selectedTeamCard = isAfc
+    ? "border-red-500/60 bg-red-950/40 shadow-sm shadow-red-950"
+    : "border-sky-500/60 bg-sky-950/40 shadow-sm shadow-sky-950"
+  const selectedCheckbox = isAfc
+    ? "border-red-400 bg-red-500 text-slate-950 shadow-sm shadow-red-400/50"
+    : "border-sky-400 bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/50"
+  const doneButtonStyles = isAfc
+    ? "border-red-400/40 bg-red-500 shadow-red-500/20 hover:bg-red-400 text-white"
+    : "border-sky-400/40 bg-sky-500 shadow-sky-500/20 hover:bg-sky-400 text-slate-950"
+
   return (
     <>
       {/* TRIGGER FILTER BUTTON */}
@@ -95,7 +114,7 @@ export default function ScheduleFilters({
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="
+          className={`
             group
             flex
             cursor-pointer
@@ -114,15 +133,15 @@ export default function ScheduleFilters({
             backdrop-blur-md
             transition-all
             duration-200
-            hover:border-sky-500/50
-            hover:bg-slate-900
-            hover:shadow-sky-950/40
             sm:px-4
             sm:py-2.5
             sm:text-sm
-          "
+            ${themeHoverBorder}
+            ${themeHoverShadow}
+            hover:bg-slate-900
+          `}
         >
-          <Filter className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:scale-110" />
+          <Filter className={`h-4 w-4 transition-transform duration-200 group-hover:scale-110 ${themeAccentText}`} />
 
           <span className="tracking-tight">
             {selectedTeams.length > 0
@@ -131,12 +150,12 @@ export default function ScheduleFilters({
           </span>
 
           {selectedTeams.length > 0 && (
-            <span className="flex h-5 items-center justify-center rounded-full border border-sky-400/30 bg-sky-950 px-2 text-[11px] font-black text-sky-300">
+            <span className={`flex h-5 items-center justify-center rounded-full border px-2 text-[11px] font-black ${badgeBorder}`}>
               {selectedTeams.length}
             </span>
           )}
 
-          <ChevronRight className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-sky-400" />
+          <ChevronRight className={`h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:${themeAccentText}`} />
         </button>
       </div>
 
@@ -241,35 +260,42 @@ export default function ScheduleFilters({
               {/* CONFERENCE TABS */}
               <div className="border-b border-slate-800/80 bg-slate-950 px-4 sm:px-6">
                 <div className="grid grid-cols-2 gap-2 pt-3">
-                  {(["AFC", "NFC"] as const).map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setConference(item)}
-                      className={`
-                        relative
-                        pb-3
-                        pt-2
-                        text-center
-                        text-xs
-                        font-black
-                        uppercase
-                        tracking-wider
-                        transition-all
-                        sm:text-sm
-                        ${
-                          conference === item
-                            ? "text-sky-400"
-                            : "text-slate-400 hover:text-slate-200"
-                        }
-                      `}
-                    >
-                      {item}
-                      {conference === item && (
-                        <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-sky-400 shadow-sm shadow-sky-400/50" />
-                      )}
-                    </button>
-                  ))}
+                  {(["AFC", "NFC"] as const).map((item) => {
+                    const isItemActive = conference === item
+                    const isItemAfc = item === "AFC"
+                    const tabActiveText = isItemAfc ? "text-red-400" : "text-sky-400"
+                    const tabIndicator = isItemAfc ? "bg-red-500 shadow-sm shadow-red-500/50" : "bg-sky-400 shadow-sm shadow-sky-400/50"
+
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setConference(item)}
+                        className={`
+                          relative
+                          pb-3
+                          pt-2
+                          text-center
+                          text-xs
+                          font-black
+                          uppercase
+                          tracking-wider
+                          transition-all
+                          sm:text-sm
+                          ${
+                            isItemActive
+                              ? tabActiveText
+                              : "text-slate-400 hover:text-slate-200"
+                          }
+                        `}
+                      >
+                        {item}
+                        {isItemActive && (
+                          <span className={`absolute bottom-0 left-0 h-0.5 w-full rounded-full ${tabIndicator}`} />
+                        )}
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -283,20 +309,17 @@ export default function ScheduleFilters({
                   <button
                     type="button"
                     onClick={handleSelectAll}
-                    className="
+                    className={`
                       cursor-pointer
                       rounded-lg
                       border
-                      border-sky-400/30
-                      bg-sky-950/80
                       px-3
                       py-1.5
                       text-xs
                       font-extrabold
-                      text-sky-300
                       transition
-                      hover:bg-sky-900/80
-                    "
+                      ${selectAllBtnStyles}
+                    `}
                   >
                     Select All
                   </button>
@@ -354,7 +377,7 @@ export default function ScheduleFilters({
                           sm:p-3.5
                           ${
                             isSelected
-                              ? "border-sky-500/60 bg-sky-950/40 shadow-sm shadow-sky-950"
+                              ? selectedTeamCard
                               : "border-slate-800/80 bg-slate-900/80 hover:border-slate-700 hover:bg-slate-900"
                           }
                         `}
@@ -370,11 +393,11 @@ export default function ScheduleFilters({
                           </div>
 
                           <div className="text-left">
-                            <p className="text-xs font-extrabold text-white transition-colors group-hover:text-sky-300 sm:text-sm">
+                            <p className={`text-xs font-extrabold text-white transition-colors sm:text-sm group-hover:${themeAccentText}`}>
                               {team.name}
                             </p>
 
-                            <p className="text-[11px] font-black uppercase tracking-wider text-sky-400 sm:text-xs">
+                            <p className={`text-[11px] font-black uppercase tracking-wider sm:text-xs ${themeAccentText}`}>
                               {team.abbreviation}
                             </p>
                           </div>
@@ -393,7 +416,7 @@ export default function ScheduleFilters({
                             transition-all
                             ${
                               isSelected
-                                ? "border-sky-400 bg-sky-400 text-slate-950 shadow-sm shadow-sky-400/50"
+                                ? selectedCheckbox
                                 : "border-slate-700 bg-slate-950"
                             }
                           `}
@@ -439,26 +462,22 @@ export default function ScheduleFilters({
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="
+                    className={`
                       flex-1
                       cursor-pointer
                       rounded-xl
                       border
-                      border-sky-400/40
-                      bg-sky-500
                       px-5
                       py-3
                       text-xs
                       font-black
                       uppercase
                       tracking-wider
-                      text-slate-950
                       shadow-lg
-                      shadow-sky-500/20
                       transition
-                      hover:bg-sky-400
                       active:scale-98
-                    "
+                      ${doneButtonStyles}
+                    `}
                   >
                     Done ({selectedTeams.length})
                   </button>

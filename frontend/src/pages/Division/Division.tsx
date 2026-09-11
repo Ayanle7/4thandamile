@@ -46,6 +46,14 @@ export default function Division() {
     2026
   )
 
+  // Dynamic theme accents based on active conference
+  const isAfc = activeConference === "AFC"
+  const glowColor = isAfc ? "bg-red-500/10" : "bg-sky-500/10"
+  const badgeBorder = isAfc ? "border-red-400/30 bg-red-950/80 text-red-300" : "border-sky-400/30 bg-sky-950/80 text-sky-300"
+  const badgeIconColor = isAfc ? "text-red-400" : "text-sky-400"
+  const spinnerColor = isAfc ? "text-red-500" : "text-sky-400"
+  const headingColor = isAfc ? "text-red-400" : "text-sky-400"
+
   if (loading) {
     return (
       <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
@@ -80,12 +88,15 @@ export default function Division() {
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 pt-32 pb-12 text-slate-100 antialiased sm:pt-36">
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full max-w-5xl relative">
+
+        {/* Ambient Lighting Glow (Dynamic transition between Red and Sky) */}
+        <div className={`pointer-events-none absolute -top-12 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full opacity-40 blur-3xl transition-all duration-500 sm:h-72 sm:w-96 ${glowColor}`} />
 
         {/* Page Heading */}
-        <div className="mb-8 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-black tracking-widest text-sky-400 uppercase">
-            <Trophy className="h-3.5 w-3.5" />
+        <div className="relative z-10 mb-8 text-center">
+          <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-black tracking-widest uppercase shadow-sm transition-all duration-300 ${badgeBorder}`}>
+            <Trophy className={`h-3.5 w-3.5 ${badgeIconColor}`} />
             Division Standings
           </div>
 
@@ -99,7 +110,7 @@ export default function Division() {
         </div>
 
         {/* Main Glass Card */}
-        <Card className="overflow-hidden border-slate-800/80 bg-slate-900/90 shadow-2xl backdrop-blur-xl">
+        <Card className="relative z-10 overflow-hidden border-slate-800/80 bg-slate-900/90 shadow-2xl backdrop-blur-xl">
 
           <ConferenceTabs
             activeConference={activeConference}
@@ -110,13 +121,14 @@ export default function Division() {
             divisions={divisionNames}
             activeDivision={activeDivision}
             onDivisionChange={setActiveDivision}
+            activeConference={activeConference}
           />
 
           <div className="p-6 sm:p-8">
             {selectedDivision ? (
               <>
                 <div className="mb-6 flex items-center justify-between border-b border-slate-800/80 pb-4">
-                  <h2 className="text-xl font-black text-white">
+                  <h2 className={`text-xl font-black ${headingColor}`}>
                     {activeConference} {activeDivision}
                   </h2>
 
@@ -127,7 +139,7 @@ export default function Division() {
 
                 {standingsLoading ? (
                   <div className="flex flex-col items-center justify-center py-16">
-                    <RefreshCw className="h-6 w-6 animate-spin text-sky-400" />
+                    <RefreshCw className={`h-6 w-6 animate-spin ${spinnerColor}`} />
 
                     <p className="mt-3 text-xs font-bold text-slate-500">
                       Loading standings...
