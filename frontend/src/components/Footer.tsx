@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const Footer = () => {
   return (
     <footer className="border-t border-slate-800 bg-slate-950 text-white">
@@ -12,10 +14,26 @@ const Footer = () => {
           </div>
 
           <div className="flex gap-6 text-sm text-slate-400">
-            <a className="cursor-pointer hover:text-white">Schedule</a>
-            <a className="cursor-pointer hover:text-white">Division</a>
-            <a className="cursor-pointer hover:text-white">Rosters</a>
-            <a className="cursor-pointer hover:text-white">Contact</a>
+            <Link
+              to="/schedule"
+              className="hover:text-white"
+            >
+              Schedule
+            </Link>
+
+            <Link
+              to="/division"
+              className="hover:text-white"
+            >
+              Division
+            </Link>
+
+            <Link
+              to="/rosters"
+              className="hover:text-white"
+            >
+              Rosters
+            </Link>
           </div>
 
         </div>
