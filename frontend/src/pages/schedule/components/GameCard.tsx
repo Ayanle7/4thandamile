@@ -47,9 +47,21 @@ export default function GameCard({ game, userTimeZone }: Props) {
         </div>
 
         {/* @ */}
-        <span className="text-sm font-black text-sky-400">
-          @
-        </span>
+        {game.status === "final" ? (
+          <div className="flex flex-col items-center">
+            <span className="text-sm font-black text-white">
+              {game.away_score} - {game.home_score}
+            </span>
+
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              Final
+            </span>
+          </div>
+        ) : (
+          <span className="text-sm font-black text-sky-400">
+            @
+          </span>
+        )}
 
         {/* Home */}
         <div className="flex w-32 items-center gap-3">
