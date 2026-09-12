@@ -3,17 +3,16 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: nfl_frontend # this goes outside the build or it will result in Additional property error
+    container_name: nfl_frontend
     ports:
-      - "4000:5173"   # host 4000 → container 5173 (vite dev server)
+      - "4000:5173"
     depends_on:
       - backend
     environment:
-      - CHOKIDAR_USEPOLLING=true  
+      - CHOKIDAR_USEPOLLING=true
     volumes:
-      - ./frontend:/app           # bind mount source
-      - /app/node_modules         # anonymous volume for node_modules
-      
+      - ./frontend:/app
+      - /app/node_modules
 
   backend:
     build:
@@ -27,10 +26,7 @@ services:
       - ./backend:/app
     env_file:
       - .env
-    environment:
-      - DEBUG=1
     command: python manage.py runserver 0.0.0.0:4001
-    
 
   db:
     image: postgres:15
