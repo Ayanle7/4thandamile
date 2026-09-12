@@ -18,12 +18,6 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-
-)
-
 from apps.users.views import EmailTokenObtainPairView
 
 
@@ -37,7 +31,6 @@ urlpatterns = [
     path('api/', include('apps.players.urls')),
     path('api/', include('apps.player_stats.urls')),
     path('api/', include('apps.game_stats.urls')),
-    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/', EmailTokenObtainPairView.as_view()),
 ]
 
