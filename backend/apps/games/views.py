@@ -11,12 +11,12 @@ from apps.player_stats.serializer import PlayerStatSerializer
 from rest_framework import status
 from apps.game_stats.models import GameStats
 from apps.game_stats.serializer import GameStatSerializer
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import AllowAny
 
 
 
 class GameViewSet(viewsets.ModelViewSet):
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [AllowAny]
     queryset = Game.objects.select_related('home_team', 'away_team').all()
     serializer_class = GameSerializer
     

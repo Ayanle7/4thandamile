@@ -1,5 +1,5 @@
 from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import AllowAny
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 from apps.divisions.models import Division
@@ -14,7 +14,7 @@ from apps.teams.models import Team
 class DivisionViewSet(viewsets.ModelViewSet):
     queryset = Division.objects.all().prefetch_related("teams")
     serializer_class = DivisionSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [AllowAny]
 
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
 
