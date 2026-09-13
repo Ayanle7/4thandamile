@@ -37,6 +37,8 @@ ALLOWED_HOSTS = os.getenv(
 ).split(",")
 
 
+blob_base_url = os.getenv("BLOB_PUBLIC_URL")
+
 # Application definition
 
 INSTALLED_APPS = [

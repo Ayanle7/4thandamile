@@ -62,8 +62,8 @@ class Command(BaseCommand):
             if output_path.exists() and not force:
                 skipped += 1
 
-                if not player.local_headshot:
-                    player.local_headshot.name = (
+                if not player.headshot_blob_url:
+                    player.headshot_blob_url.name = (
                         f"player_headshots/{filename}"
                     )
                     player.save(update_fields=["local_headshot"])
@@ -102,12 +102,12 @@ class Command(BaseCommand):
                     method=6,
                 )
 
-                player.local_headshot.name = (
+                player.headshot_blob_url.name = (
                     f"player_headshots/{filename}"
                 )
 
                 player.save(
-                    update_fields=["local_headshot"]
+                    update_fields=["headshot_blob_url"]
                 )
 
                 downloaded += 1
