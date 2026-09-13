@@ -91,15 +91,15 @@ export default function PlayerCard({ player }: PlayerCardProps) {
           "
         >
           {/* Loading state */}
-          {!imageLoaded && player.local_headshot && (
+          {!imageLoaded && player.headshot_blob_url && (
             <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
               Loading...
             </div>
           )}
 
-          {player.local_headshot ? (
+          {player.headshot_blob_url ? (
             <img
-              src={player.local_headshot}
+              src={player.headshot_blob_url}
               alt={`${player.first_name} ${player.last_name}`}
               loading="lazy"
               decoding="async"

@@ -34,9 +34,9 @@ export default function RosterPlayerRow({
 
         {/* Headshot */}
         <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-          {player.local_headshot ? (
+          {player.headshot_blob_url ? (
             <img
-              src={player.local_headshot}
+              src={player.headshot_blob_url}
               alt={`${player.first_name} ${player.last_name}`}
               loading="lazy"
               decoding="async"
