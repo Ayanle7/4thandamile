@@ -24,3 +24,5 @@ images
 
 backend/test_divisions.py
 
+.vite/
+
