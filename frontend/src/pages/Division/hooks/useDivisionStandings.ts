@@ -4,7 +4,7 @@ import { getDivisionStandings } from "@/api/divisions/divisionsApi"
 import { DivisionTeam } from "@/types/division"
 
 export function useDivisionStandings(
-  divisionId: number,
+  divisionId: number | undefined,
   season: number
 ) {
   const [teams, setTeams] = useState<DivisionTeam[]>([])
@@ -12,6 +12,11 @@ export function useDivisionStandings(
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    // Wait until a division has been selected
+    if (divisionId === undefined) {
+      return
+    }
+
     const fetchStandings = async () => {
       try {
         setLoading(true)
@@ -40,3 +45,4 @@ export function useDivisionStandings(
     error,
   }
 }
+
