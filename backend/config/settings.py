@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'apps.player_stats',
     'apps.game_stats',
     'django_filters',
+    'corsheaders',
 ]
 
 # X_FRAME_OPTIONS = "SAMEORIGIN"
@@ -77,7 +78,7 @@ MIDDLEWARE = [
 
 CORS_ALLOWED_ORIGINS = os.getenv(
     "CORS_ALLOWED_ORIGINS",
-    "http://localhost:4000"
+    "https://4thandamile.vercel.app",
 ).split(",")
 
 
