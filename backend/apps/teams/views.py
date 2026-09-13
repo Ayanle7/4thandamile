@@ -1,13 +1,13 @@
 from rest_framework import viewsets
 from apps.teams.models import Team
 from apps.teams.serializer import TeamSerializer
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import AllowAny
 from rest_framework.filters import OrderingFilter
 
 
 
 class TeamViewSet(viewsets.ModelViewSet):
-    permission_classes = [IsAuthenticatedOrReadOnly]  # at production: IsAdminOrReadOnly
+    permission_classes = [AllowAny]  # at production: IsAdminOrReadOnly
 
     queryset = Team.objects.select_related('division')
     serializer_class = TeamSerializer
