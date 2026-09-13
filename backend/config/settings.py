@@ -106,15 +106,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv("POSTGRES_DB", "devdb"),
-        'USER': os.getenv("POSTGRES_USER", "devuser"),
-        'PASSWORD': os.getenv("POSTGRES_PASSWORD", "devpass"),
-        'HOST': os.getenv("DB_HOST", "db"),
-        'PORT': "5432",
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("POSTGRES_DB", "devdb"),
+        "USER": os.getenv("POSTGRES_USER", "devuser"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", "devpass"),
+        "HOST": os.getenv("DB_HOST", "db"),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
 }
+
+if os.getenv("DATABASE_URL"):
+    import dj_database_url
+
+    DATABASES["default"] = dj_database_url.parse(
+        os.getenv("DATABASE_URL"),
+        conn_max_age=600,
+        ssl_require=True,
+    )
 
 AUTH_USER_MODEL = 'users.User'
 
