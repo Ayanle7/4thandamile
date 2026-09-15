@@ -6,6 +6,7 @@ export interface Player {
   position: string
   first_name: string
   last_name: string
+  nfl_player_id: string | null
   jersey_number: number | null
   team: Team | null
   headshot_url: string | null
