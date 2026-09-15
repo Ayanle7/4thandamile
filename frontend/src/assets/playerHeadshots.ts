@@ -1,5 +1,5 @@
 const playerHeadshots = import.meta.glob(
-  "/src/assets/player_headshots/*.webp",
+  "./player_headshots/*.webp",
   {
     eager: true,
     import: "default",
