@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 import { ChevronRight, User } from "lucide-react"
 
 import { Player } from "@/types/player"
-import { getPlayerHeadshot } from "@/utils/playerHeadshots"
+import { getPlayerHeadshot } from "@/assets/playerHeadshots"
 
 interface RosterPlayerRowProps {
   player: Player
