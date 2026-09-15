@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom"
 import { ChevronRight, User } from "lucide-react"
 
 import { Player } from "@/types/player"
+import { getPlayerHeadshot } from "@/utils/playerHeadshots"
 
 interface RosterPlayerRowProps {
   player: Player
@@ -9,8 +11,11 @@ interface RosterPlayerRowProps {
 export default function RosterPlayerRow({
   player,
 }: RosterPlayerRowProps) {
+  const headshot = getPlayerHeadshot(player.nfl_player_id)
+
   return (
-    <div
+    <Link
+      to={`/players/${player.id}`}
       className="
         group
         block
@@ -19,6 +24,7 @@ export default function RosterPlayerRow({
         bg-slate-900/90
         px-4
         py-3
+        hover:bg-slate-800
         last:border-b-0
         sm:px-6
       "
@@ -34,9 +40,9 @@ export default function RosterPlayerRow({
 
         {/* Headshot */}
         <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-          {player.headshot_blob_url ? (
+          {headshot ? (
             <img
-              src={player.headshot_blob_url}
+              src={headshot}
               alt={`${player.first_name} ${player.last_name}`}
               loading="lazy"
               decoding="async"
@@ -78,6 +84,6 @@ export default function RosterPlayerRow({
         </div>
 
       </div>
-    </div>
+    </Link>
   )
 }
