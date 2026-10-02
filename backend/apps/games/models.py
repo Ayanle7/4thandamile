@@ -9,7 +9,7 @@ class Game(models.Model):
         FINAL = "final", "Final"
     
     class GameType(models.TextChoices):
-        REGULAR_SEASON = "regular_season", "Regular Season" # "regular_season" stored in DB "Regular Season" shown in admin/API
+        REGULAR_SEASON = "regular_season", "Regular Season" 
         WILDCARD_WEEKEND = "wildcard_weekend",  "Wildcard Weekend"
         DIVISIONAL_ROUND = "divisional_round", "Divisional Round"
         CONFERENCE_CHAMPIONSHIP = "conference_championship", "Conference Championship"
@@ -62,8 +62,7 @@ class Game(models.Model):
                 name='prevent_same_team_game'
             ),
             models.CheckConstraint(
-                # season__gte  where season is greater than or equal to
-                check=Q(week__gte=1) & Q(week__lte=22), # week__lte → where week is less than or equal to
+                check=Q(week__gte=1) & Q(week__lte=22), 
                 name="valid_week_range"
             ),
             models.CheckConstraint(
@@ -71,7 +70,6 @@ class Game(models.Model):
                 name="valid_season_range"
             ),
             models.CheckConstraint(
-                # game_type__in → where game_type is in this list
                 check=Q(game_type__in=["regular_season", "wildcard_weekend", "divisional_round", "conference_championship", "super_bowl"]),
                 name="valid_seasonal_games"
             )

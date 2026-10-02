@@ -17,7 +17,6 @@ class Command(BaseCommand):
 
         teams = [
 
-            # AFC NORTH
             Team(
                 name="Ravens",
                 abbreviation="BAL",
@@ -50,8 +49,6 @@ class Command(BaseCommand):
                 division=division_map[("AFC", "North")],
             ),
 
-
-            # AFC SOUTH
             Team(
                 name="Jaguars",
                 abbreviation="JAX",
@@ -84,8 +81,6 @@ class Command(BaseCommand):
                 division=division_map[("AFC", "South")],
             ),
 
-
-            # AFC EAST
             Team(
                 name="Bills",
                 abbreviation="BUF",
@@ -118,8 +113,6 @@ class Command(BaseCommand):
                 division=division_map[("AFC", "East")],
             ),
 
-
-            # AFC WEST
             Team(
                 name="Chiefs",
                 abbreviation="KC",
@@ -152,8 +145,6 @@ class Command(BaseCommand):
                 division=division_map[("AFC", "West")],
             ),
 
-
-            # NFC NORTH
             Team(
                 name="Vikings",
                 abbreviation="MIN",
@@ -186,8 +177,6 @@ class Command(BaseCommand):
                 division=division_map[("NFC", "North")],
             ),
 
-
-            # NFC SOUTH
             Team(
                 name="Buccaneers",
                 abbreviation="TB",
@@ -220,8 +209,6 @@ class Command(BaseCommand):
                 division=division_map[("NFC", "South")],
             ),
 
-
-            # NFC EAST
             Team(
                 name="Eagles",
                 abbreviation="PHI",
@@ -254,8 +241,6 @@ class Command(BaseCommand):
                 division=division_map[("NFC", "East")],
             ),
 
-
-            # NFC WEST
             Team(
                 name="49ers",
                 abbreviation="SF",

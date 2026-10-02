@@ -31,7 +31,6 @@ def create_player_stat(game, player, stats_data):
     Creates a PlayerStats entry after validating the game and player.
     """
     validate_player_stat_entry(game, player)
-    # Create the PlayerStats entry
     player_stat = PlayerStats.objects.create(
         game=game,
         player=player,
