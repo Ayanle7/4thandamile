@@ -58,7 +58,6 @@ class Command(BaseCommand):
             filename = f"{player.nfl_player_id}.webp"
             output_path = output_dir / filename
 
-            # Skip existing files unless --force was used
             if output_path.exists() and not force:
                 skipped += 1
 
@@ -84,12 +83,9 @@ class Command(BaseCommand):
 
                 image = Image.open(BytesIO(response.content))
 
-                # Handle images with transparency
                 if image.mode in ("RGBA", "LA"):
                     image = image.convert("RGBA")
-                  
-                # Preserve the original aspect ratio.
-                
+  
                 image.thumbnail(
                     (768, 768),
                     Image.Resampling.LANCZOS,

@@ -14,17 +14,12 @@ def finalize_game(game_id: int, home_score: int, away_score: int) -> Game:
     """
     game = Game.objects.select_for_update().get(id=game_id)
 
-
-    # --- Guard Clauses ---
-
     if game.status == Game.Status.FINAL:
 
         raise ValidationError("Game is already finalized.")
 
     if home_score < 0 or away_score < 0:
         raise ValidationError("Scores cannot be negative.")
-
-    # --- Core Logic ---
 
     game.home_score = home_score
     game.away_score = away_score

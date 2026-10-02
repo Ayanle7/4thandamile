@@ -17,11 +17,11 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         season = options["season"]
 
-        # 1. Fetch schedule
+        
         self.stdout.write(f"Fetching schedule for {season}...")
         schedule = nfl.load_schedules([season]).to_pandas()
 
-        # 2. Define game_type mapping
+        
         GAME_TYPE_MAP = {
             "REG": "regular_season",
             "WK": "wildcard_weekend",
@@ -30,12 +30,10 @@ class Command(BaseCommand):
             "SB": "super_bowl",
         }
 
-        # 3. Track counters
         created_games = 0
         updated_games = 0
         skipped_games = 0
 
-        # 4. Loop through each row
         for _, row in schedule.iterrows():
 
             try:
@@ -54,10 +52,8 @@ class Command(BaseCommand):
                 skipped_games += 1
                 continue
 
-            # Map game type
             game_type = GAME_TYPE_MAP[row["game_type"]]
 
-            # Create kickoff datetime
             if pd.isna(row["gametime"]):
                 kickoff = None
             else:
@@ -78,7 +74,6 @@ class Command(BaseCommand):
 
                 kickoff = eastern.localize(kickoff)
 
-            # Determine status
             if pd.isna(row["home_score"]) and pd.isna(row["away_score"]):
                 status = Game.Status.SCHEDULED
                 home_score = None
@@ -88,7 +83,6 @@ class Command(BaseCommand):
                 home_score = row["home_score"]
                 away_score = row["away_score"]
 
-            # Create or update game
             game, created = Game.objects.update_or_create(
                 season=row["season"],
                 week=row["week"],
@@ -109,7 +103,6 @@ class Command(BaseCommand):
             else:
                 updated_games += 1
 
-        # Summary
         self.stdout.write(
             self.style.SUCCESS(
                 f"Schedule import complete.\n"
