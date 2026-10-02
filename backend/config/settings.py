@@ -78,10 +78,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-CORS_ALLOWED_ORIGINS = os.getenv(
-    "CORS_ALLOWED_ORIGINS",
+CORS_ALLOWED_ORIGINS = [
     "https://4thandamile.vercel.app",
-).split(",")
+]
 
 
 ROOT_URLCONF = 'config.urls'
