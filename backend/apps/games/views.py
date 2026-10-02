@@ -11,12 +11,10 @@ from apps.player_stats.serializer import PlayerStatSerializer
 from rest_framework import status
 from apps.game_stats.models import GameStats
 from apps.game_stats.serializer import GameStatSerializer
-from rest_framework.permissions import AllowAny
-
-
+from apps.users.permissions import IsAdminOrReadOnly
 
 class GameViewSet(viewsets.ModelViewSet):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAdminOrReadOnly]
     queryset = Game.objects.select_related('home_team', 'away_team').all()
     serializer_class = GameSerializer
     
@@ -102,7 +100,6 @@ class GameViewSet(viewsets.ModelViewSet):
 
         away_players = player_stats.filter(team=game.away_team)
 
-        # serialize each section
         home_team_data = GameStatSerializer(home_team_stats).data if home_team_stats else None
 
         away_team_data = GameStatSerializer(away_team_stats).data if away_team_stats else None

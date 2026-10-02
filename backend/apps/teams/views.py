@@ -1,19 +1,17 @@
 from rest_framework import viewsets
 from apps.teams.models import Team
 from apps.teams.serializer import TeamSerializer
-from rest_framework.permissions import AllowAny
+from apps.users.permissions import IsAdminOrReadOnly
 from rest_framework.filters import OrderingFilter
 
-
-
 class TeamViewSet(viewsets.ModelViewSet):
-    permission_classes = [AllowAny]  # at production: IsAdminOrReadOnly
+    permission_classes = [IsAdminOrReadOnly] 
 
     queryset = Team.objects.select_related('division')
     serializer_class = TeamSerializer
     filter_backends = [OrderingFilter]
     ordering_fields = ['name', 'city']
-    ordering = ['city', 'name']  # default when no ?ordering= is given
+    ordering = ['city', 'name'] 
 
     def get_queryset(self):
 
@@ -23,8 +21,6 @@ class TeamViewSet(viewsets.ModelViewSet):
         conference = self.request.query_params.get('conference')
         region = self.request.query_params.get('region')
   
-
-
         if division:
             queryset = queryset.filter(division_id=division)
 

@@ -1,12 +1,12 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
-from rest_framework.permissions import AllowAny
+from apps.users.permissions import IsAdminOrReadOnly
 from rest_framework.filters import OrderingFilter
 from apps.game_stats.models import GameStats
 from apps.game_stats.serializer import GameStatSerializer
 
 class GameStatsViewSet(viewsets.ModelViewSet):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAdminOrReadOnly]
     queryset = GameStats.objects.select_related('game', 'team')
     serializer_class = GameStatSerializer
 
