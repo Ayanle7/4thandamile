@@ -13,6 +13,6 @@ export const getGames = async (
 }
 
 export const getGameById = async (id: number): Promise<Game> => {
-    const response = await api.get<Game>(`/games/${id}/`)  // can inject variables with ${}
+    const response = await api.get<Game>(`/games/${id}/`)  
     return response.data
 }

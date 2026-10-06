@@ -9,7 +9,6 @@ type Props = {
 }
 
 export default function WeekNavigation({ week, setWeek, selectedTeams = [], teams = [] }: Props) {
-  // Determine if all selected teams belong exclusively to the AFC conference
   const isAfcFilter = (() => {
     if (!selectedTeams || selectedTeams.length === 0) return false
     return selectedTeams.every((abbreviation) => {
@@ -18,7 +17,6 @@ export default function WeekNavigation({ week, setWeek, selectedTeams = [], team
     })
   })()
 
-  // Dynamic theme variables based on conference filter state
   const glowStyles = isAfcFilter ? "bg-red-500/20" : "bg-sky-500/20"
   const hoverBorder = isAfcFilter ? "hover:border-red-500/50" : "hover:border-sky-500/50"
   const hoverText = isAfcFilter ? "hover:text-red-400" : "hover:text-sky-400"

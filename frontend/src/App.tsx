@@ -3,12 +3,9 @@ import { useEffect, useState } from "react";
 
 import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
-
 import Home from "@/pages/index";
-//import Login from "@/pages/Login";
 import Schedule from "@/pages/Schedule/Schedule";
 import Division from "@/pages/Division/Division";
-//import Player from "@/pages/Players/Player";
 import Team from "@/pages/Teams/Team";
 import Game from "@/pages/Game/Game";
 import Roster from "@/pages/Rosters/Roster";

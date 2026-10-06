@@ -2,7 +2,6 @@ import { useState } from "react"
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid"
 
 import Logo from "@/assets/Logo.png"
-import ActionButton from "@/components/ActionButton"
 import Link from "@/components/Link"
 import useMediaQuery from "@/hooks/useMediaQuery"
 import { SelectedPage } from "@/types/types"
@@ -78,8 +77,6 @@ const Navbar = ({
                     />
                   ))}
                 </div>
-
-                {/* AUTH BUTTONS */}
             
               </div>
             ) : (
@@ -209,9 +206,6 @@ const Navbar = ({
                 </div>
               ))}
             </div>
-
-            {/* MOBILE AUTH */}
-            
           </aside>
         </>
       )}

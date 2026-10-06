@@ -18,6 +18,4 @@ const ActionButton = ({ children, setSelectedPage }: Props) => {
   )
 }
 
-// Export the component so it can be used elsewhere
-
 export default ActionButton;

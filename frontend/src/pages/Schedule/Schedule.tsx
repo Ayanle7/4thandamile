@@ -11,7 +11,6 @@ import WeekNavigation from "./components/WeekNavigation"
 import ScheduleFilters from "./components/ScheduleFilters"
 import ScheduleList from "./components/ScheduleList"
 
-// 1. Define distinct slot keys
 const SLOTS = {
   ALL: "ALL",
   UK_1800: "18:00 Slate",
@@ -20,7 +19,6 @@ const SLOTS = {
   EUROPE_1430: "14:30 Europe Slate",
 } as const
 
-// 2. Map UTC hours directly from game.kickoff
 function getTimeSlot(game: Game): string {
   if (!game.kickoff) return SLOTS.UK_1800
 
@@ -50,7 +48,6 @@ export default function Schedule() {
   const { games, loading: gamesLoading } = useSchedule(week)
   const { teams, loading: teamsLoading } = useTeams()
 
-  // Determine if all selected teams belong exclusively to the AFC conference
   const isAfcFilter = useMemo(() => {
     if (selectedTeams.length === 0) return false
     return selectedTeams.every((abbreviation) => {
@@ -59,7 +56,6 @@ export default function Schedule() {
     })
   }, [selectedTeams, teams])
 
-  // Dynamic theme variables based on conference filter state
   const themeAccentText = isAfcFilter ? "text-red-400" : "text-sky-400"
   const badgeBorder = isAfcFilter ? "border-red-400/35 bg-red-950/80 text-red-300 shadow-sm shadow-red-950" : "border-sky-400/30 bg-sky-950/80 text-sky-300 shadow-sm"
   const themeDot = isAfcFilter ? "bg-red-500 shadow-sm shadow-red-500/50" : "bg-sky-400 shadow-sm shadow-sky-400/50"
@@ -67,13 +63,11 @@ export default function Schedule() {
     ? "bg-red-500 text-white font-black shadow-sm shadow-red-500/20"
     : "bg-sky-500 text-slate-950 font-black shadow-sm shadow-sky-500/20"
 
-  // Helper handler when team selection changes
   const handleTeamsChange = (teams: string[]) => {
     setSelectedTeams(teams)
-    setActiveSlot(SLOTS.ALL) // Reset time slot filter on team change
+    setActiveSlot(SLOTS.ALL) 
   }
 
-  // Filter games by Selected Teams
   const filteredGames = useMemo(() => {
     return games.filter((game) => {
       if (selectedTeams.length === 0) return true
@@ -84,7 +78,6 @@ export default function Schedule() {
     })
   }, [games, selectedTeams])
 
-  // Group games dynamically into time slot buckets
   const groupedGames = useMemo(() => {
     const groups: Record<string, Game[]> = {
       [SLOTS.EUROPE_1430]: [],

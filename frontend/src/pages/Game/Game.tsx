@@ -22,7 +22,6 @@ export default function Game() {
 
   const [selectedTeam, setSelectedTeam] = useState<"home" | "away">("home")
 
-  // Auto-detect user timezone
   useEffect(() => {
     setUserTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
   }, [])

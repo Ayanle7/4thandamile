@@ -13,7 +13,6 @@ export default function DivisionTabs({
 }: DivisionTabsProps) {
   const isAfc = activeConference === "AFC"
   
-  // Dynamic active background and shadow based on conference
   const activeStyles = isAfc
     ? "bg-red-500 text-white shadow-md shadow-red-500/20"
     : "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"

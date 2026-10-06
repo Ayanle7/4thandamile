@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react"
 import { Card } from "@/components/ui/card"
 import { RefreshCw, Trophy, AlertCircle } from "lucide-react"
-
 import ConferenceTabs from "./components/ConferenceTabs"
 import DivisionTabs from "./components/DivisionTabs"
 import StandingsTable from "./components/StandingsTable"
@@ -14,7 +13,6 @@ export default function Division() {
   const [activeConference, setActiveConference] = useState("NFC")
   const [activeDivision, setActiveDivision] = useState("North")
 
-  // Sync active division selection when switching conferences
   const conferenceDivisions = divisions.filter(
     (division) => division.conference === activeConference
   )
@@ -36,7 +34,7 @@ export default function Division() {
     (division) => division.region === activeDivision
   )
 
-  // Fetch standings for the selected division
+
   const {
     teams,
     loading: standingsLoading,
@@ -46,7 +44,6 @@ export default function Division() {
     2026
   )
 
-  // Dynamic theme accents based on active conference
   const isAfc = activeConference === "AFC"
   const glowColor = isAfc ? "bg-red-500/10" : "bg-sky-500/10"
   const badgeBorder = isAfc ? "border-red-400/30 bg-red-950/80 text-red-300" : "border-sky-400/30 bg-sky-950/80 text-sky-300"
@@ -90,7 +87,6 @@ export default function Division() {
     <main className="min-h-screen bg-slate-950 px-4 pt-40 pb-12 text-slate-100 antialiased sm:pt-36">
       <div className="mx-auto w-full max-w-5xl relative">
 
-        {/* Ambient Lighting Glow (Dynamic transition between Red and Sky) */}
         <div className={`pointer-events-none absolute -top-12 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full opacity-40 blur-3xl transition-all duration-500 sm:h-72 sm:w-96 ${glowColor}`} />
 
         {/* Page Heading */}

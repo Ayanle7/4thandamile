@@ -12,7 +12,6 @@ export default function Roster() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedConference, setSelectedConference] = useState<string>("ALL")
 
-  // Filter divisions and teams based on search query and conference selection
   const filteredDivisions = useMemo(() => {
     return divisions
       .filter((division) => {
@@ -34,7 +33,6 @@ export default function Roster() {
       .filter((division) => division.teams.length > 0)
   }, [divisions, searchQuery, selectedConference])
 
-  // Dynamic theme accents based on selected conference
   const isAfc = selectedConference === "AFC"
   const glowColor = isAfc ? "bg-red-500/10" : "bg-sky-500/10"
   const badgeBorder = isAfc ? "border-red-400/30 bg-red-950/80 text-red-300" : "border-sky-400/30 bg-sky-950/80 text-sky-300"
@@ -43,7 +41,6 @@ export default function Roster() {
     ? "focus:border-red-500 focus:ring-red-500"
     : "focus:border-sky-500 focus:ring-sky-500"
 
-  // Skeleton Loader State
   if (loading) {
     return (
       <main className="min-h-screen bg-slate-950 px-3 pt-40 pb-8 text-slate-100 antialiased sm:px-6 sm:pt-36 sm:pb-12">
@@ -80,7 +77,6 @@ export default function Roster() {
     )
   }
 
-  // Error State
   if (error) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-3 pt-40 pb-8 text-slate-100 antialiased sm:px-6 sm:pt-36 sm:pb-12">

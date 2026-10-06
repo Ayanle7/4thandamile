@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-
 import { getDivisionStandings } from "@/api/divisions/divisionsApi"
 import { DivisionTeam } from "@/types/division"
 
@@ -12,7 +11,6 @@ export function useDivisionStandings(
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    // Wait until a division has been selected
     if (divisionId === undefined) {
       return
     }

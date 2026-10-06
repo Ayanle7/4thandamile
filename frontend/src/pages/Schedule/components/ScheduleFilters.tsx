@@ -88,7 +88,6 @@ export default function ScheduleFilters({
     setSelectedTeams([])
   }
 
-  // Dynamic theme accents based on active conference inside the filter drawer
   const isAfc = conference === "AFC"
   const themeAccentText = isAfc ? "text-red-400" : "text-sky-400"
   const themeHoverBorder = isAfc ? "hover:border-red-500/50" : "hover:border-sky-500/50"
