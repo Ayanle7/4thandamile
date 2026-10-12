@@ -1,3 +1,5 @@
+import { getConferenceLogo } from "@/assets/conferenceLogos"
+
 type ConferenceTabsProps = {
   activeConference: string
   onConferenceChange: (conference: string) => void
@@ -6,11 +8,11 @@ type ConferenceTabsProps = {
 const conferences = [
   {
     name: "AFC",
-    logo: "/src/assets/logos/AFC.png",
+    logo: getConferenceLogo("AFC"),
   },
   {
     name: "NFC",
-    logo: "/src/assets/logos/NFC.png",
+    logo: getConferenceLogo("NFC"),
   },
 ]
 
@@ -43,6 +45,7 @@ export default function ConferenceTabs({
               alt={conference.name}
               className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20"
             />
+
             <span
               className={`mt-2 text-xs font-black tracking-widest ${
                 isActive ? "text-white" : "text-slate-400"
@@ -51,7 +54,6 @@ export default function ConferenceTabs({
               {conference.name}
             </span>
 
-            {/* Bottom active line indicator */}
             {isActive && (
               <div className="absolute -bottom-px left-1/2 h-0.5 w-12 -translate-x-1/2 rounded-full bg-slate-400" />
             )}

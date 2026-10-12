@@ -34,7 +34,6 @@ export default function Division() {
     (division) => division.region === activeDivision
   )
 
-
   const {
     teams,
     loading: standingsLoading,
