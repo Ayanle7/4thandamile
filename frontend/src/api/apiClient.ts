@@ -6,7 +6,6 @@ const api = axios.create({
     "http://localhost:4001/api",
 })
 
-// request interceptor → attach token
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("access")
 

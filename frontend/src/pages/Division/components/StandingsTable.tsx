@@ -7,7 +7,6 @@ type StandingsTableProps = {
 }
 
 export default function StandingsTable({ teams }: StandingsTableProps) {
-  // Sort teams by wins descending
   const sortedTeams = [...teams].sort((a, b) => b.wins - a.wins)
 
   return (

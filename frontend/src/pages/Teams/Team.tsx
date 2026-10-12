@@ -18,7 +18,6 @@ export default function Team() {
     )
   )
 
-  // Skeleton Loader State
   if (loading) {
     return (
       <main className="min-h-screen bg-slate-950 px-3 pt-40 pb-8 text-slate-100 antialiased sm:px-6 sm:pt-36 sm:pb-12">
@@ -32,7 +31,6 @@ export default function Team() {
     )
   }
 
-  // Error State
   if (error || !team) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-3 pt-40 pb-8 text-slate-100 antialiased sm:px-6 sm:pt-36 sm:pb-12">
@@ -55,7 +53,6 @@ export default function Team() {
     )
   }
 
-  // Extract primary team color if available, or fallback to default primary accent
   const teamColor = team.primaryColor || "#3b82f6"
 
   return (

@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
 import { ChevronLeft, RefreshCw, AlertCircle } from "lucide-react"
-
 import GameHeader from "./components/GameHeader"
 import TeamSelector from "./components/TeamSelector"
 import GameStats from "./components/GameStats"
-
 import { useGame } from "./hooks/useGame"
 import { useGameStats } from "./hooks/useGameStats"
 
@@ -22,7 +20,6 @@ export default function Game() {
 
   const [selectedTeam, setSelectedTeam] = useState<"home" | "away">("home")
 
-  // Auto-detect user timezone
   useEffect(() => {
     setUserTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
   }, [])

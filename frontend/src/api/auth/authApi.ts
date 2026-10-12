@@ -1,4 +1,3 @@
-// src/api/auth/authApi.ts
 import api from "../apiClient"
 
 export const handleLogin = async (email: string, password: string) => {

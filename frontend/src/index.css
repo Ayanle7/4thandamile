@@ -133,7 +133,6 @@ body,
     @apply bg-background text-foreground;
   }
   
-  /* If you want default text color to be orange where not overridden, handle it here or via standard CSS */
   #root,
   .app {
     color: var(--color-orange-500, #f97316);
@@ -160,7 +159,7 @@ body,
 html,
 body,
 #root {
-  background-color: #030712; /* Matches bg-slate-950 */
+  background-color: #030712; 
   color: #f97316;
   width: 100%;
   margin: 0;
