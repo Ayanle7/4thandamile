@@ -79,7 +79,12 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "https://4thandamile.vercel.app",
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "https://4thandamile.vercel.app",
+    ).split(",")
+    if origin.strip()
 ]
 
 
