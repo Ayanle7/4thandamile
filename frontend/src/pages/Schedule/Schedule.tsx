@@ -1,15 +1,14 @@
 import { useState, useMemo } from "react"
 import { Calendar, RefreshCw, AlertCircle, Sparkles, X, Clock } from "lucide-react"
-
 import { Card } from "@/components/ui/card"
 import { Game } from "@/types/game"
-
 import { useSchedule } from "./hooks/useSchedule"
 import { useTeams } from "./hooks/useTeams"
-
 import WeekNavigation from "./components/WeekNavigation"
 import ScheduleFilters from "./components/ScheduleFilters"
 import ScheduleList from "./components/ScheduleList"
+import { useCurrentScheduleWeek } from "./hooks/useCurrentScheduleWeek"
+
 
 const SLOTS = {
   ALL: "ALL",
@@ -41,11 +40,28 @@ function getTimeSlot(game: Game): string {
 }
 
 export default function Schedule() {
-  const [week, setWeek] = useState(1)
+  const {
+    currentWeek,
+    currentSeason,
+    error: currentWeekError,
+  } = useCurrentScheduleWeek()
+
+  const [week, setWeek] = useState<number | null>(null)
+
   const [selectedTeams, setSelectedTeams] = useState<string[]>([])
   const [activeSlot, setActiveSlot] = useState<string>(SLOTS.ALL)
 
-  const { games, loading: gamesLoading } = useSchedule(week)
+  useEffect(() => {
+    if (currentWeek !== null) {
+      setWeek(currentWeek)
+    }
+  }, [currentWeek])
+
+  const { games, loading: gamesLoading } = useSchedule(
+    currentSeason,
+    week
+  )
+
   const { teams, loading: teamsLoading } = useTeams()
 
   const isAfcFilter = useMemo(() => {
@@ -113,7 +129,7 @@ export default function Schedule() {
     .filter((team) => teamsOnBye.includes(team.abbreviation))
     .map((team) => team.name)
 
-  if (teamsLoading) {
+  if (teamsLoading || currentSeason === null || week === null) {
     return (
       <main className="min-h-screen bg-slate-950 px-2 pt-36 pb-8 text-slate-100 sm:px-6 sm:pt-28 sm:pb-12">
         <div className="mx-auto w-full max-w-5xl space-y-3 sm:space-y-6">
