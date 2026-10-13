@@ -12,6 +12,8 @@ from rest_framework import status
 from apps.game_stats.models import GameStats
 from apps.game_stats.serializer import GameStatSerializer
 from apps.users.permissions import IsAdminOrReadOnly
+from django.db.models import Count, Q
+from django.utils import timezone
 
 class GameViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
@@ -123,4 +125,38 @@ class GameViewSet(viewsets.ModelViewSet):
                 "stats": away_team_data,
                 "players": away_player_data,
             },
+        })
+
+    @action(detail=False, methods=["get"], url_path="current-week")
+    def current_week(self, request):
+        today = timezone.localdate()
+
+        season = today.year - 1 if today.month <= 2 else today.year
+
+        weeks = (
+            Game.objects.filter(
+                season=season,
+                game_type=Game.GameType.REGULAR_SEASON,
+            )
+            .values("week")
+            .annotate(
+                total_games=Count("id"),
+                unfinished_games=Count(
+                    "id",
+                    filter=~Q(status=Game.Status.FINAL),
+                ),
+            )
+            .order_by("week")
+        )
+
+        for week_data in weeks:
+            if week_data["unfinished_games"] > 0:
+                return Response({
+                    "season": season,
+                    "week": week_data["week"],
+                })
+
+        return Response({
+            "season": season + 1,
+            "week": 1,
         })
