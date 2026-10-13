@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect} from "react"
 import { Calendar, RefreshCw, AlertCircle, Sparkles, X, Clock } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Game } from "@/types/game"
