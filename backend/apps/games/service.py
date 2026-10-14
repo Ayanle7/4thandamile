@@ -101,13 +101,12 @@ def validate_game_is_final(game):
         )
 
 def get_team_record(team, season):
-    games = (
-        Game.objects.filter(
-            status=Game.Status.FINAL,
-            season=season,
-        )
-        .filter(Q(home_team=team) | Q(away_team=team))
-        .select_related("home_team__division", "away_team__division")
+    games = Game.objects.filter(
+        status=Game.Status.FINAL,
+        season=season,
+        game_type=Game.GameType.REGULAR_SEASON,
+    ).filter(
+        Q(home_team=team) | Q(away_team=team)
     )
 
     wins = losses = ties = 0
