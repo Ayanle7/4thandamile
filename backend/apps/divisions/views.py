@@ -9,6 +9,8 @@ from rest_framework.decorators import action
 from apps.games.service import get_team_record
 from rest_framework.response import Response
 from apps.teams.models import Team
+from apps.divisions.service import sort_division_standings
+
 
 
 class DivisionViewSet(viewsets.ModelViewSet):
@@ -48,10 +50,10 @@ class DivisionViewSet(viewsets.ModelViewSet):
             })
 
 
-        standings = sorted(
-            standings,
-            key=lambda x: x["wins"],
-            reverse=True
+        standings = sort_division_standings(
+            teams=teams,
+            standings=standings,
+            season=season
         )
 
         return Response({
