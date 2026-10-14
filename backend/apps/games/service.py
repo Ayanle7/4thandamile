@@ -101,68 +101,74 @@ def validate_game_is_final(game):
         )
 
 def get_team_record(team, season):
-
-    games = Game.objects.filter(
-
-        status=Game.Status.FINAL,
-
-        season=season
-
-    ).filter(
-
-        Q(home_team=team) | Q(away_team=team)
-
+    games = (
+        Game.objects.filter(
+            status=Game.Status.FINAL,
+            season=season,
+        )
+        .filter(Q(home_team=team) | Q(away_team=team))
+        .select_related("home_team__division", "away_team__division")
     )
 
-    wins = 0
+    wins = losses = ties = 0
+    points_for = points_against = 0
 
-    losses = 0
-
-    ties = 0
-
-    points_for = 0
-    points_against = 0
+    division_wins = division_losses = division_ties = 0
+    conference_wins = conference_losses = conference_ties = 0
 
     for game in games:
-
-        if game.home_team == team:
-
+        if game.home_team_id == team.id:
             team_score = game.home_score
-
             opponent_score = game.away_score
-
+            opponent = game.away_team
         else:
             team_score = game.away_score
-
             opponent_score = game.home_score
-        
+            opponent = game.home_team
+
         points_for += team_score
         points_against += opponent_score
 
         if team_score > opponent_score:
-
+            result = "win"
             wins += 1
-
         elif team_score < opponent_score:
-
+            result = "loss"
             losses += 1
-
         else:
-
+            result = "tie"
             ties += 1
 
+        # Division record
+        if opponent.division_id == team.division_id:
+            if result == "win":
+                division_wins += 1
+            elif result == "loss":
+                division_losses += 1
+            else:
+                division_ties += 1
+
+        # Conference record
+        if opponent.division.conference == team.division.conference:
+            if result == "win":
+                conference_wins += 1
+            elif result == "loss":
+                conference_losses += 1
+            else:
+                conference_ties += 1
+
     return {
-
         "wins": wins,
-
         "losses": losses,
-
         "ties": ties,
-
         "points_for": points_for,
-
-        "points_against": points_against
-
+        "points_against": points_against,
+        "division_wins": division_wins,
+        "division_losses": division_losses,
+        "division_ties": division_ties,
+        "conference_wins": conference_wins,
+        "conference_losses": conference_losses,
+        "conference_ties": conference_ties,
     }
 
 
