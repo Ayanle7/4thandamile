@@ -32,7 +32,7 @@ export default function ConferenceTabs({
             onClick={() => onConferenceChange(conference.name)}
             aria-label={`Select ${conference.name}`}
             className={`
-              group relative flex flex-col items-center justify-center rounded-2xl border border-transparent px-8 py-4 transition-all duration-300
+              group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-transparent px-8 py-4 transition-all duration-300
               ${
                 isActive
                   ? "bg-slate-900"
