@@ -28,7 +28,7 @@ export default function DivisionTabs({
               key={division}
               onClick={() => onDivisionChange(division)}
               className={`
-                relative rounded-xl px-5 py-2.5 text-xs font-black uppercase tracking-wider transition-all duration-200
+                relative cursor-pointer rounded-xl px-5 py-2.5 text-xs font-black uppercase tracking-wider transition-all duration-200
                 ${
                   isActive
                     ? activeStyles

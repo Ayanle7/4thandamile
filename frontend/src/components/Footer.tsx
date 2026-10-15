@@ -7,7 +7,7 @@ const Footer = () => {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
 
           <div>
-            <h2 className="text-lg font-bold">4TH & MILE</h2>
+            <h2 className="text-lg font-bold">4TH & A MILE</h2>
             <p className="mt-1 text-sm text-slate-400">
               NFL stats, schedules and team information.
             </p>
@@ -39,7 +39,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
-          © 2026 4th & Mile
+          © 2026 4th & A Mile
         </div>
       </div>
     </footer>

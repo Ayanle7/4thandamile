@@ -31,7 +31,7 @@ const Home = ({ setSelectedPage }: Props) => {
         {/* Content */}
         <div className="relative z-20 flex w-full max-w-3xl flex-col items-end sm:mx-auto sm:items-center">
           <h1 className="mb-0 text-3xl font-extrabold tracking-tight text-white drop-shadow-xl sm:mb-1 sm:text-6xl">
-            Welcome to <span className="text-white">4thandamile</span>
+            Welcome to <span className="text-white">4th & A Mile</span>
           </h1>
 
           <p className="mb-6 max-w-xl text-balance text-sm font-medium text-gray-200 drop-shadow-md sm:mb-8 sm:text-xl">
