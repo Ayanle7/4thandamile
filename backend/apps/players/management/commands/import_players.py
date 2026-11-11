@@ -1,9 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
-
 import nflreadpy as nfl
 import pandas as pd
-
 from apps.players.models import Player
 from apps.teams.models import Team
 
