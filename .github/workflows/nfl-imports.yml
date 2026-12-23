@@ -2,7 +2,7 @@ name: NFL Data Imports
 
 on:
   schedule:
-    - cron: "57 19 23 12 *"  # Temporary test: 23 December at 19:57 UTC
+    - cron: "20 20 23 12 *"  # Temporary test: 23 December at 20:20 UTC
 
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
       - name: Import game statistics
-        if: github.event.schedule == '57 19 23 12 *' || (github.event_name == 'workflow_dispatch' && inputs.task == 'game_stats')
+        if: github.event.schedule == '20 20 23 12 *' || (github.event_name == 'workflow_dispatch' && inputs.task == 'game_stats')
         run: python manage.py import_game_stats --season 2026
         env:
           DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
