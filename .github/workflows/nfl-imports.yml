@@ -2,11 +2,7 @@ name: NFL Data Imports
 
 on:
   schedule:
-    - cron: "0 8 * * 5"   # Friday - Thursday Night Football
-    - cron: "0 14 * * 0"  # Sunday - Player roster refresh
-    - cron: "0 8 * * 0"   # Sunday - Saturday game statistics
-    - cron: "0 8 * * 1"   # Monday - Sunday game statistics
-    - cron: "0 8 * * 2"   # Tuesday - Monday Night Football
+    - cron: "57 19 23 12 *"  # Temporary test: 23 December at 19:57 UTC
 
   workflow_dispatch:
     inputs:
@@ -41,14 +37,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: Import players
-        if: github.event.schedule == '0 14 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.task == 'players')
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'players'
         run: python manage.py import_players --season 2026
         env:
           DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
       - name: Import game statistics
-        if: contains(fromJSON('["0 8 * * 5", "0 8 * * 0", "0 8 * * 1", "0 8 * * 2"]'), github.event.schedule) || (github.event_name == 'workflow_dispatch' && inputs.task == 'game_stats')
+        if: github.event.schedule == '57 19 23 12 *' || (github.event_name == 'workflow_dispatch' && inputs.task == 'game_stats')
         run: python manage.py import_game_stats --season 2026
         env:
           DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
